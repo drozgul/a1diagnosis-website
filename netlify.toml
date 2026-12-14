@@ -166,6 +166,32 @@
   to = "/"
   status = 301
 
+# Internal working files live in the repo but must not be readable on the site.
+# force = true makes the redirect win even though the file exists in the deploy.
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/A1_Diagnosis_Model_Performance_Analysis.md"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/A1-Market-Sizing-FINAL.md"
+  to = "/"
+  status = 301
+  force = true
+
 # SPA fallback (must be last)
 [[redirects]]
   from = "/*"
