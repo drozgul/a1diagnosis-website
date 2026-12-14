@@ -1,7 +1,7 @@
 // Netlify Function to proxy chat messages to Claude API
 // Uses CLAUDE_API_KEY_4 environment variable (set in Netlify dashboard)
 
-const SYSTEM_PROMPT = `You are the A1 Diagnosis AI Assistant. A1 Diagnosis is developing the first blood-based AMD (Age-related Macular Degeneration) risk assessment test with 94-95% accuracy.
+const SYSTEM_PROMPT = `You are the A1 Diagnosis AI Assistant. A1 Diagnosis is developing the first blood-based AMD (Age-related Macular Degeneration) risk assessment test with >95% accuracy in a 12-sample proof-of-concept study.
 
 Key facts:
 - Founded by Dr. Mustafa Ozgul, UC Irvine AMD researcher (6 years)

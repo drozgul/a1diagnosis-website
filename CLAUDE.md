@@ -14,7 +14,7 @@
 - **Market**: $42.3 billion total addressable market
 - **Target**: 169 million Americans 35+
 - **Innovation**: First blood-based AMD risk assessment test
-- **Accuracy**: 94-95% test accuracy rate
+- **Accuracy**: >95% cross-validated accuracy in a 12-sample proof-of-concept (6 wet AMD, 6 controls). Do not use 94-95%, 97.8% or ROC AUC 0.987: on 2026-12-14 the founder chose ">95%" as the one figure for every surface
 - **Business Model**: Inspired by Exact Sciences ($9.9B market cap, $2.76B revenue)
 
 ### **Team & Leadership**
