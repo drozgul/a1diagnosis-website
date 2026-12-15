@@ -8,6 +8,7 @@
 - **Hosting**: Netlify
 - **Current State**: Contains sophisticated medical technology presentation
 - **Design**: Clean white layout with professional medical presentation interface
+- **Language**: English only. On 2026-12-14 the founder had every Turkish page and all Turkish text removed (the Turkish decks and founder slide, two Turkish videos, the Turkish text in `SAFE.html`, the Turkish option of the post-op tool, Turkish section ids in the decks, Turkish captions in `presentation/A1-English.mov`). Do not add Turkish content or a language switcher. The founder's name may still be spelled "Özgül"
 
 ### **A1 Diagnosis Project Overview**
 **Business Focus**: AMD (Age-related Macular Degeneration) Blood Test Risk Assessment Platform
