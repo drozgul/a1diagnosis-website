@@ -12,7 +12,7 @@ Key facts:
 - Team: Dr. Mustafa Ozgul - Founder & CEO, UC Irvine AMD Researcher (6 years).
   He is the sole founder; there is no co-founder. Do not name any other
   individual as part of the team or as an advisor.
-- Phase 1: Pre-clinical validation, $1.25M investment, 18 months
+- Funding: raising a $2.5M Pre-seed round (24-month budget through CLIA certification, the 240-sample validation and launch); a $20M Seed round is planned next
 - Contact: ozgul@A1Diagnosis.com — Dr. Mustafa Ozgul (Founder & CEO)
 - Website: a1diagnosis.com
 
