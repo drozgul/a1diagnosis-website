@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Y Combinator SAFE Belgeleri Açıklandı</title>
+    <title>Y Combinator SAFE Documents Explained</title>
     <style>
         * {
             margin: 0;
@@ -814,61 +814,61 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>Y Combinator SAFE Belgeleri</h1>
-            <p>Gelecekteki Hisse Senedi için Basit Anlaşmanın Dört Türünü Anlamak</p>
+            <h1>Y Combinator SAFE Documents</h1>
+            <p>Understanding the Four Types of the Simple Agreement for Future Equity</p>
         </div>
 
         <!-- Navigation Section -->
         <div class="navigation">
-            <h2>📍 Hızlı Navigasyon</h2>
+            <h2>📍 Quick Navigation</h2>
             <div class="nav-buttons">
                 <button onclick="showSection('what-is-safe')" class="nav-button nav-button-1">
-                    💡 SAFE Nedir?
+                    💡 What Is a SAFE?
                 </button>
                 <button onclick="showSection('safe-types')" class="nav-button nav-button-2">
-                    📊 Y Combinator'ın Resmi 4 SAFE Türü (2023)
+                    📊 Y Combinator's 4 Official SAFE Types (2023)
                 </button>
                 <button onclick="showSection('startup-terms')" class="nav-button nav-button-3">
-                    📚 Silikon Vadisi Startup Terimleri
+                    📚 Silicon Valley Startup Terms
                 </button>
                 <button onclick="showSection('funding-stages')" class="nav-button nav-button-4">
-                    🚀 Startup Fonlama Aşamaları
+                    🚀 Startup Funding Stages
                 </button>
                 <button onclick="showSection('valuation-409a')" class="nav-button nav-button-6">
-                    💰 409A Değerlemesi Nedir?
+                    💰 What Is a 409A Valuation?
                 </button>
                 <button onclick="showSection('calculator')" class="nav-button nav-button-5">
-                    🧮 İnteraktif SAFE Hesaplayıcısı
+                    🧮 Interactive SAFE Calculator
                 </button>
             </div>
             <div style="text-align: center; margin-top: 20px;">
                 <button onclick="showAllSections()" class="nav-button" style="background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); color: #1a202c; border-color: #ffd700; font-weight: bold;">
-                    📋 Bütün Detayları Göster
+                    📋 Show All Details
                 </button>
             </div>
         </div>
 
         <!-- Quick SAFE Calculator at Top -->
         <div id="top-calculator" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 20px; padding: 30px; margin-bottom: 40px; box-shadow: 0 10px 30px rgba(77, 208, 225, 0.1); border: 2px solid #e6fffa; display: none;">
-            <h2 style="text-align: center; font-size: 2rem; color: #2c5282; margin-bottom: 25px; background: linear-gradient(135deg, #4dd0e1, #26d0ce); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">🧮 İnteraktif SAFE Hesaplayıcısı</h2>
-            <p style="text-align: center; color: #2c5282; margin-bottom: 30px;">Y Combinator SAFE formüllerini kullanarak sahiplik yüzdenizi hesaplayın</p>
+            <h2 style="text-align: center; font-size: 2rem; color: #2c5282; margin-bottom: 25px; background: linear-gradient(135deg, #4dd0e1, #26d0ce); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">🧮 Interactive SAFE Calculator</h2>
+            <p style="text-align: center; color: #2c5282; margin-bottom: 30px;">Calculate your ownership percentage using Y Combinator's SAFE formulas</p>
             
             <div class="demo-inputs">
                 <div class="input-group">
-                    <label for="investment-top">Yatırım Miktarı ($)</label>
+                    <label for="investment-top">Investment Amount ($)</label>
                     <input type="text" id="investment-top" value="1,000,000" placeholder="1,000,000">
                     <div class="input-shortcuts">
-                        <button onclick="setInvestmentTop(100000)" class="shortcut-btn">100 bin</button>
-                        <button onclick="setInvestmentTop(200000)" class="shortcut-btn">200 bin</button>
-                        <button onclick="setInvestmentTop(300000)" class="shortcut-btn">300 bin</button>
-                        <button onclick="setInvestmentTop(400000)" class="shortcut-btn">400 bin</button>
-                        <button onclick="setInvestmentTop(500000)" class="shortcut-btn">500 bin</button>
-                        <button onclick="setInvestmentTop(1000000)" class="shortcut-btn">1 Milyon</button>
+                        <button onclick="setInvestmentTop(100000)" class="shortcut-btn">100K</button>
+                        <button onclick="setInvestmentTop(200000)" class="shortcut-btn">200K</button>
+                        <button onclick="setInvestmentTop(300000)" class="shortcut-btn">300K</button>
+                        <button onclick="setInvestmentTop(400000)" class="shortcut-btn">400K</button>
+                        <button onclick="setInvestmentTop(500000)" class="shortcut-btn">500K</button>
+                        <button onclick="setInvestmentTop(1000000)" class="shortcut-btn">1M</button>
                     </div>
                 </div>
                 
                 <div class="input-group">
-                    <label for="cap-top">Post-Money Değerleme Üst Sınırı (Post-Money Cap) ($)</label>
+                    <label for="cap-top">Post-Money Valuation Cap ($)</label>
                     <input type="text" id="cap-top" value="10,000,000" placeholder="10,000,000">
                     <div class="input-shortcuts">
                         <button onclick="setCapTop(3000000)" class="shortcut-btn">3M</button>
@@ -879,7 +879,7 @@
                 </div>
                 
                 <div class="input-group">
-                    <label for="series-a-top">Seri A yatırım öncesi startup değerlemesi ($)</label>
+                    <label for="series-a-top">Startup valuation before the Series A investment ($)</label>
                     <input type="text" id="series-a-top" value="50,000,000" placeholder="50,000,000">
                     <div class="input-shortcuts">
                         <button onclick="setSeriesATop(8000000)" class="shortcut-btn">8M</button>
@@ -891,10 +891,10 @@
                 </div>
                 
                 <div class="input-group">
-                    <label for="discount-top">İndirim (%)</label>
+                    <label for="discount-top">Discount (%)</label>
                     <input type="number" id="discount-top" value="0" min="0" max="50" placeholder="0">
                     <div class="input-shortcuts">
-                        <button onclick="setDiscountTop(0)" class="shortcut-btn">0% (sadece üst sınır)</button>
+                        <button onclick="setDiscountTop(0)" class="shortcut-btn">0% (cap only)</button>
                         <button onclick="setDiscountTop(10)" class="shortcut-btn">10%</button>
                         <button onclick="setDiscountTop(15)" class="shortcut-btn">15%</button>
                         <button onclick="setDiscountTop(20)" class="shortcut-btn">20%</button>
@@ -904,12 +904,12 @@
             
             <div style="text-align: center; margin: 30px 0;">
                 <button onclick="calculateOwnershipTop()" class="calculate-btn">
-                    🧮 Sahipliği Hesapla
+                    🧮 Calculate Ownership
                 </button>
             </div>
             
             <div class="demo-result" id="result-top">
-                <div class="result-percentage">Sahiplik yüzdesini görmek için "Hesapla"ya tıklayın</div>
+                <div class="result-percentage">Click "Calculate" to see the ownership percentage</div>
             </div>
         </div>
 
@@ -1778,7 +1778,7 @@
                     height: 100%;
                 }
 
-                /* Target Icon for Gelecek Odaklı */
+                /* Target Icon for Future-Focused */
                 #what-is-safe-section .target-icon-feature {
                     width: 64px;
                     height: 64px;
@@ -1848,7 +1848,7 @@
                     z-index: 3;
                 }
 
-                /* Certificate Icon for Endüstri Standardı */
+                /* Certificate Icon for Industry Standard */
                 #what-is-safe-section .certificate-icon-feature {
                     width: 64px;
                     height: 64px;
@@ -2341,34 +2341,29 @@
                     <div class="hero-container">
                         <div class="hero-content">
                             <div class="hero-badge">
-                                <span>Y Combinator Standardı</span>
+                                <span>Y Combinator Standard</span>
                             </div>
                             <h1 class="premium-title">
-                                <span class="safe-highlight">SAFE</span> <span class="title-highlight">Nedir?</span>
+                                <span class="title-highlight">What Is a</span> <span class="safe-highlight">SAFE?</span>
                             </h1>
                             <p class="premium-subtitle">Simple Agreement for Future Equity</p>
                             <div class="hero-description">
                                 <div class="description-line">
-                                    <span class="description-emoji">✨</span>
-                                    <span><span class="description-highlight">Gelecekteki hisse için basit anlaşma</span></span>
+                                    <span class="description-emoji">✨</span> <span><span class="description-highlight">A simple agreement for future equity</span></span>
                                 </div>
                                 <div class="description-line">
-                                    <span class="description-emoji">✨</span>
-                                    <span>Startup ekosisteminin en güvenilir ve etkili fonlama aracı</span>
+                                    <span class="description-emoji">✨</span> <span>The startup ecosystem's most trusted and effective funding instrument</span>
                                 </div>
                             </div>
                             <div class="trust-indicators">
                                 <div class="trust-item">
-                                    <span class="trust-icon">✓</span>
-                                    <span>5,000+ Startup Tarafından Kullanıldı</span>
+                                    <span class="trust-icon">✓</span> <span>Used by 5,000+ Startups</span>
                                 </div>
                                 <div class="trust-item">
-                                    <span class="trust-icon">✓</span>
-                                    <span>+ $800 Milyar Toplam Değerleme</span>
+                                    <span class="trust-icon">✓</span> <span>$800 Billion+ Total Valuation</span>
                                 </div>
                                 <div class="trust-item">
-                                    <span class="trust-icon">✓</span>
-                                    <span>Silicon Vadisi'nin en güvenilir startup yatırım aracı</span>
+                                    <span class="trust-icon">✓</span> <span>Silicon Valley's most trusted startup investment instrument</span>
                                 </div>
                             </div>
                         </div>
@@ -2387,11 +2382,11 @@
                                 <div class="visual-stats">
                                     <div class="mini-stat">
                                         <div class="mini-number">2013</div>
-                                        <div class="mini-label">Tanıtım</div>
+                                        <div class="mini-label">Introduced</div>
                                     </div>
                                     <div class="mini-stat">
                                         <div class="mini-number">5K+</div>
-                                        <div class="mini-label">Startup</div>
+                                        <div class="mini-label">Startups</div>
                                     </div>
                                 </div>
                             </div>
@@ -2403,17 +2398,17 @@
             <div class="safe-container">
                 <!-- Hero Definition -->
                 <section class="glass-section definition-hero animate-on-scroll curtain-reveal">
-                    <h2>SAFE = "Gelecekteki Hisse için Basit Anlaşma"</h2>
-                    <p>Yatırımcıya gelecekte şirketin gerçek hisselerini alma hakkı veren, modern startup fonlamasının altın standardı</p>
+                    <h2>SAFE = "Simple Agreement for Future Equity"</h2>
+                    <p>The gold standard of modern startup funding: it gives the investor the right to receive actual shares in the company in the future</p>
                 </section>
 
                 <!-- Core Features -->
                 <section class="glass-section animate-on-scroll split-reveal">
                     <div class="section-header">
                         <h2 class="section-title">
-                            Temel Özellikler
+                            Key Features
                         </h2>
-                        <p class="section-subtitle">SAFE'in başarısını getiren temel özellikler</p>
+                        <p class="section-subtitle">The core features behind the SAFE's success</p>
                     </div>
                     <div class="section-content">
                         <div class="features-grid">
@@ -2426,8 +2421,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <h3 class="feature-title">Dönüştürülebilir Yapı</h3>
-                                <p class="feature-description">Gelecekte hisseye dönüşen finansal belge</p>
+                                <h3 class="feature-title">Convertible Structure</h3>
+                                <p class="feature-description">A financial instrument that converts into equity in the future</p>
                             </div>
                             <div class="feature-card">
                                 <div class="energy-icon-feature">
@@ -2440,8 +2435,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <h3 class="feature-title">Sıfır Yükümlülük</h3>
-                                <p class="feature-description">Vade tarihi, faiz oranı veya geri ödeme yok</p>
+                                <h3 class="feature-title">Zero Obligations</h3>
+                                <p class="feature-description">No maturity date, interest rate or repayment</p>
                             </div>
                             <div class="feature-card">
                                 <div class="target-icon-feature">
@@ -2454,8 +2449,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <h3 class="feature-title">Gelecek Odaklı</h3>
-                                <p class="feature-description">Series A sırasında hisselere dönüşür</p>
+                                <h3 class="feature-title">Future-Focused</h3>
+                                <p class="feature-description">Converts into shares at the Series A</p>
                             </div>
                             <div class="feature-card">
                                 <div class="certificate-icon-feature">
@@ -2471,8 +2466,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <h3 class="feature-title">Silicon Vadisi Standardı</h3>
-                                <p class="feature-description">Y Combinator tarafından geliştirildi</p>
+                                <h3 class="feature-title">Silicon Valley Standard</h3>
+                                <p class="feature-description">Developed by Y Combinator</p>
                             </div>
                         </div>
                     </div>
@@ -2482,23 +2477,23 @@
                 <section class="glass-section stats-hero animate-on-scroll">
                     <div class="section-header">
                         <h2 class="section-title">
-                            Kanıtlanmış Başarı
+                            Proven Success
                         </h2>
-                        <p class="section-subtitle">Y Combinator'ın etkileyici SAFE başarı hikayesi</p>
+                        <p class="section-subtitle">Y Combinator's impressive SAFE success story</p>
                     </div>
                     <div class="section-content">
                         <div class="stats-grid stats-dramatic">
                             <div class="stat-card">
                                 <span class="stat-number">5,000+</span>
-                                <div class="stat-label">Desteklenen Şirket</div>
+                                <div class="stat-label">Companies Backed</div>
                             </div>
                             <div class="stat-card">
-                                <span class="stat-number">+ $800 Milyar</span>
-                                <div class="stat-label">Toplam Değerleme</div>
+                                <span class="stat-number">$800 Billion+</span>
+                                <div class="stat-label">Total Valuation</div>
                             </div>
                             <div class="stat-card">
                                 <span class="stat-number">2013</span>
-                                <div class="stat-label">Başlangıç Yılı</div>
+                                <div class="stat-label">Year Introduced</div>
                             </div>
                         </div>
                     </div>
@@ -2508,36 +2503,35 @@
                 <section class="glass-section animate-on-scroll">
                     <div class="section-header">
                         <h2 class="section-title">
-                            <span class="section-emoji">✨</span>
-                            Yatırımcı Avantajları
+                            <span class="section-emoji">✨</span> Investor Advantages
                         </h2>
-                        <p class="section-subtitle">Neden dünya çapında tercih ediliyor?</p>
+                        <p class="section-subtitle">Why is it preferred worldwide?</p>
                     </div>
                     <div class="section-content">
                         <div class="advantages-grid slide-up-reveal">
                             <div class="advantage-card">
                                 <div class="advantage-icon">✓</div>
-                                <div class="advantage-text">Hızlı kapanış (1-2 hafta)</div>
+                                <div class="advantage-text">Fast closing (1–2 weeks)</div>
                             </div>
                             <div class="advantage-card">
                                 <div class="advantage-icon">✓</div>
-                                <div class="advantage-text">Düşük hukuki maliyetler</div>
+                                <div class="advantage-text">Low legal costs</div>
                             </div>
                             <div class="advantage-card">
                                 <div class="advantage-icon">✓</div>
-                                <div class="advantage-text">5 sayfalık standart belge</div>
+                                <div class="advantage-text">5-page standard document</div>
                             </div>
                             <div class="advantage-card">
                                 <div class="advantage-icon">✓</div>
-                                <div class="advantage-text">Değerleme üst sınırı koruması</div>
+                                <div class="advantage-text">Valuation cap protection</div>
                             </div>
                             <div class="advantage-card">
                                 <div class="advantage-icon">✓</div>
-                                <div class="advantage-text">Board karmaşası yok</div>
+                                <div class="advantage-text">No board complications</div>
                             </div>
                             <div class="advantage-card">
                                 <div class="advantage-icon">✓</div>
-                                <div class="advantage-text">Şeffaflık ve basitlik</div>
+                                <div class="advantage-text">Transparency and simplicity</div>
                             </div>
                         </div>
                     </div>
@@ -2549,25 +2543,25 @@
                         <h2 class="section-title">
                             Post-Money SAFE (2018+)
                         </h2>
-                        <p class="section-subtitle">Gelişmiş versiyon ile daha net hesaplamalar</p>
+                        <p class="section-subtitle">An improved version with clearer calculations</p>
                     </div>
                     <div class="section-content">
                         <div class="post-money-grid">
                             <div class="post-money-item">
                                 <div class="post-money-bullet"></div>
-                                <div class="post-money-text">SAFE'ler Company Capitalization'a dahil</div>
+                                <div class="post-money-text">SAFEs are included in Company Capitalization</div>
                             </div>
                             <div class="post-money-item">
                                 <div class="post-money-bullet"></div>
-                                <div class="post-money-text">Öngörülebilir sahiplik hesaplamaları</div>
+                                <div class="post-money-text">Predictable ownership calculations</div>
                             </div>
                             <div class="post-money-item">
                                 <div class="post-money-bullet"></div>
-                                <div class="post-money-text">SAFE'ler birbirini seyreltemez</div>
+                                <div class="post-money-text">SAFEs cannot dilute one another</div>
                             </div>
                             <div class="post-money-item">
                                 <div class="post-money-bullet"></div>
-                                <div class="post-money-text"><strong>Basit Formula:</strong> Yatırım ÷ Post-Money Cap = Sahiplik %</div>
+                                <div class="post-money-text"><strong>Simple Formula:</strong> Investment ÷ Post-Money Cap = Ownership %</div>
                             </div>
                         </div>
                     </div>
@@ -2577,28 +2571,27 @@
                 <section class="glass-section animate-on-scroll">
                     <div class="section-header">
                         <h2 class="section-title">
-                            <span class="section-emoji">📋</span>
-                            4 Resmi SAFE Türü
+                            <span class="section-emoji">📋</span> 4 Official SAFE Types
                         </h2>
-                        <p class="section-subtitle">İhtiyacınıza en uygun modeli seçin</p>
+                        <p class="section-subtitle">Choose the model that best fits your needs</p>
                     </div>
                     <div class="section-content">
                         <div class="safe-types-grid flip-reveal">
                             <div class="safe-type-card">
                                 <h3 class="safe-type-title">Valuation Cap Only</h3>
-                                <p class="safe-type-description">Sadece değerleme üst sınırı koruması</p>
+                                <p class="safe-type-description">Valuation cap protection only</p>
                             </div>
                             <div class="safe-type-card">
                                 <h3 class="safe-type-title">Cap + Discount</h3>
-                                <p class="safe-type-description">Üst Sınır + İndirim çift koruması</p>
+                                <p class="safe-type-description">Double protection: Cap + Discount</p>
                             </div>
                             <div class="safe-type-card">
                                 <h3 class="safe-type-title">Discount Only</h3>
-                                <p class="safe-type-description">Sadece indirim avantajı</p>
+                                <p class="safe-type-description">Discount advantage only</p>
                             </div>
                             <div class="safe-type-card">
                                 <h3 class="safe-type-title">MFN Only</h3>
-                                <p class="safe-type-description">Most Favored Nation hakkı</p>
+                                <p class="safe-type-description">Most Favored Nation right</p>
                             </div>
                         </div>
                     </div>
@@ -2772,173 +2765,156 @@
         <!-- SAFE Types Section -->
         <div class="content-section" id="safe-types-section" style="display: none;">
             <div style="margin-bottom: 50px;">
-                <h2 style="text-align: center; font-size: 2.5rem; color: #2c5282; margin-bottom: 30px; background: linear-gradient(135deg, #4dd0e1, #26d0ce); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">📊 Y Combinator'ın Resmi 4 SAFE Türü</h2>
+                <h2 style="text-align: center; font-size: 2.5rem; color: #2c5282; margin-bottom: 30px; background: linear-gradient(135deg, #4dd0e1, #26d0ce); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">📊 Y Combinator's 4 Official SAFE Types</h2>
                 
                 <div class="safe-grid">
-                    <!-- SAFE 1: Değerleme Üst Sınırı, İndirim Yok (Standard) -->
+                    <!-- SAFE 1: Valuation Cap, No Discount (Standard) -->
                     <div class="safe-card">
-                        <div class="safe-title">1. Standard SAFE: Post-Money Değerleme Üst Sınırı (En Yaygın)</div>
+                        <div class="safe-title">1. Standard SAFE: Post-Money Valuation Cap (Most Common)</div>
                         
                         <div class="safe-section">
-                            <h4>Y Combinator Resmi Tanımı:</h4>
+                            <h4>Y Combinator's Official Definition:</h4>
                             <div style="margin-left: 20px;">
-                                <strong>Post-Money Valuation Cap:</strong> Tüm SAFE yatırımları SONRASI şirket değeri. Series A parasını içermez!
-                                <br><br>
-                                <strong>Müzakere Süreci:</strong> Kurucular ve yatırımcılar arasında anlaşılır - bağımsız şirket hesaplamaz.
-                                <br><br>
-                                <strong>Pre-seed için tipik:</strong> $2M - $10M post-money valuation cap aralığı
-                                <br><br>
-                                <strong>Formula:</strong> Safe Price = Post-Money Cap ÷ Company Capitalization
+                                <strong>Post-Money Valuation Cap:</strong> The company's value AFTER all SAFE investments. It does not include the Series A money! <br><br> <strong>Negotiation:</strong> Agreed between founders and investors; no independent firm calculates it. <br><br> <strong>Typical for pre-seed:</strong> a post-money valuation cap of $2M–$10M <br><br> <strong>Formula:</strong> Safe Price = Post-Money Cap ÷ Company Capitalization
                             </div>
                         </div>
 
                         <div class="safe-section">
-                            <h4>Y Combinator Örneği:</h4>
+                            <h4>Y Combinator Example:</h4>
                             <div class="example-box">
                                 <div style="margin-bottom: 15px;">
-                                    ✨ <strong>SAFE:</strong> $200K yatırım, $4M post-money cap
-                                    <br><br>
-                                    ✨ <strong>Company Capitalization:</strong> 11.76M hisse (tüm hisseler + opsiyonlar + SAFE'ler + pools dahil)
-                                    <br><br>
-                                    ✨ <strong>Safe Price:</strong> $4M ÷ 11.76M = $0.34 per share
-                                    <br><br>
-                                    ✨ <strong>SAFE Hisseleri:</strong> $200K ÷ $0.34 = 588,235 hisse ≈ %5 sahiplik
+                                    ✨ <strong>SAFE:</strong> $200K investment, $4M post-money cap <br><br> ✨ <strong>Company Capitalization:</strong> 11.76M shares (all shares + options + SAFEs + pools) <br><br> ✨ <strong>Safe Price:</strong> $4M ÷ 11.76M = $0.34 per share <br><br> ✨ <strong>SAFE Shares:</strong> $200K ÷ $0.34 = 588,235 shares ≈ 5% ownership
                                 </div>
                                 
                                 <div style="background: #ffffff; padding: 15px; border-radius: 10px; margin-top: 15px;">
-                                    <strong>🔥 Kritik Avantaj:</strong>
-                                    <br><br>
-                                    Series A $15M pre-money'de olursa:<br>
-                                    ✅ <strong>SAFE yatırımcısı:</strong> %5 sahiplik (önceden kilitli)<br>
-                                    ✅ <strong>Series A yatırımcısı:</strong> Daha az sahiplik (yüksek değerleme)<br>
-                                    ✅ <strong>Early bird advantage!</strong>
+                                    <strong>🔥 Key Advantage:</strong> <br><br> If the Series A is at a $15M pre-money valuation:<br> ✅ <strong>SAFE investor:</strong> 5% ownership (locked in beforehand)<br> ✅ <strong>Series A investor:</strong> Less ownership (higher valuation)<br> ✅ <strong>Early-bird advantage!</strong>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- SAFE 2: İndirim, Değerleme Üst Sınırı Yok -->
+                    <!-- SAFE 2: Discount, No Valuation Cap -->
                     <div class="safe-card">
-                        <div class="safe-title">2. SAFE: İndirim, Post-Money Değerleme Üst Sınırı Yok</div>
+                        <div class="safe-title">2. SAFE: Discount, No Post-Money Valuation Cap</div>
                         
                         <div class="safe-section">
-                            <h4>Y Combinator Resmi Tanımı:</h4>
+                            <h4>Y Combinator's Official Definition:</h4>
                             <ul class="safe-list">
-                                <li>Yatırımcı yeni yatırımcılara kıyasla <strong>Discount Rate</strong> ile indirimli hisse alır</li>
-                                <li>Değerleme üzerinde üst sınır yok - company upside'dan tam faydalanır</li>
-                                <li>Discount Rate = 100 eksi indirim yüzdesi (20% indirim = 80% Discount Rate)</li>
-                                <li>Tipik indirimler %10-30 arasında</li>
+                                <li>The investor receives shares at a discount to new investors, set by the <strong>Discount Rate</strong></li>
+                                <li>No cap on the valuation: the investor benefits fully from the company's upside</li>
+                                <li>Discount Rate = 100 minus the discount percentage (a 20% discount = an 80% Discount Rate)</li>
+                                <li>Typical discounts range from 10% to 30%</li>
                             </ul>
                         </div>
 
                         <div class="safe-section">
-                            <h4>Y Combinator Formülü:</h4>
+                            <h4>Y Combinator Formula:</h4>
                             <div class="example-box">
-                                <strong>Equity Financing'de:</strong>
+                                <strong>In an Equity Financing:</strong>
                                 <ul class="safe-list">
-                                    <li>Standard Preferred Stock fiyatı: $1.00</li>
-                                    <li>%20 Discount Rate = %20 indirim</li>
+                                    <li>Standard Preferred Stock price: $1.00</li>
+                                    <li>20% discount = 80% Discount Rate</li>
                                     <li>SAFE Discount Price: $1.00 × 80% = $0.80</li>
-                                    <li>$100K SAFE = 125,000 Safe Preferred Stock hissesi</li>
+                                    <li>$100K SAFE = 125,000 shares of Safe Preferred Stock</li>
                                 </ul>
                                 <div class="calculation">
-                                    Liquidity Event'te: Cash-Out Amount vs Conversion Amount'ın büyüğü
+                                    In a Liquidity Event: the greater of the Cash-Out Amount and the Conversion Amount
                                 </div>
                             </div>
                         </div>
 
                         <div class="when-to-use">
-                            <strong>Ne zaman kullanılır:</strong> Yatırımcılar şirketin büyük upside potansiyeline inandığında ve erken yatırım indirimi alırken yüksek değerlemelerden faydalanmak istediklerinde.
+                            <strong>When it is used:</strong> When investors believe in the company's large upside potential and want to benefit from high valuations while still getting an early-investment discount.
                         </div>
                     </div>
 
                     <!-- SAFE 3: MFN -->
                     <div class="safe-card">
-                        <div class="safe-title">3. SAFE: MFN (Most Favored Nation) - Değerleme Üst Sınırı ve İndirim Yok</div>
+                        <div class="safe-title">3. SAFE: MFN (Most Favored Nation), No Valuation Cap and No Discount</div>
                         
                         <div class="safe-section">
-                            <h4>Y Combinator Resmi Tanımı:</h4>
+                            <h4>Y Combinator's Official Definition:</h4>
                             <ul class="safe-list">
-                                <li><strong>Hiçbir Post-Money Valuation Cap ve Discount yok</strong></li>
-                                <li>Sonraki Equity Financing ile aynı fiyattan dönüşüm</li>
-                                <li><strong>"MFN Amendment Provision":</strong> Şirket daha sonra daha iyi şartlı SAFE çıkarırsa otomatik güncelleme</li>
-                                <li>Sadece <strong>bir kez</strong> güncelleme hakkı - "cherry-picking" yok</li>
+                                <li><strong>No Post-Money Valuation Cap and no Discount</strong></li>
+                                <li>Converts at the same price as the next Equity Financing</li>
+                                <li><strong>"MFN Amendment Provision":</strong> Automatic update if the company later issues a SAFE with better terms</li>
+                                <li>The right to update only <strong>once</strong>: no "cherry-picking"</li>
                             </ul>
                         </div>
 
                         <div class="safe-section">
-                            <h4>Y Combinator Örneği:</h4>
+                            <h4>Y Combinator Example:</h4>
                             <div class="example-box">
-                                <strong>MFN Süreci:</strong>
+                                <strong>MFN Process:</strong>
                                 <ul class="safe-list">
-                                    <li>Yatırımcı MFN ile $100K yatırır</li>
-                                    <li>Şirket sonra $4M cap'li SAFE çıkarır</li>
-                                    <li>MFN holder 10 gün içinde kararını verir</li>
-                                    <li>Kabul ederse: Tamamen aynı şartlar ($4M cap)</li>
-                                    <li>Ret ederse: Series A fiyatından dönüşüm</li>
+                                    <li>The investor invests $100K with an MFN SAFE</li>
+                                    <li>The company later issues a SAFE with a $4M cap</li>
+                                    <li>The MFN holder decides within 10 days</li>
+                                    <li>If accepted: exactly the same terms ($4M cap)</li>
+                                    <li>If declined: conversion at the Series A price</li>
                                 </ul>
                                 <div style="background: #fff3cd; padding: 10px; border-radius: 5px; margin-top: 10px;">
-                                    <strong>⚠️ Dikkat:</strong> Amendment sonrası MFN hakkı kalkar!
+                                    <strong>⚠️ Note:</strong> The MFN right ends after the amendment!
                                 </div>
                             </div>
                         </div>
 
                         <div class="when-to-use">
-                            <strong>Ne zaman kullanılır:</strong> Çok erken yatırımcılar, bridge rounds, veya kurucular minimal dilution isterken yatırımcılar gelecekte koruma istediğinde.
+                            <strong>When it is used:</strong> For very early investors, bridge rounds, or when founders want minimal dilution and investors want future protection.
                         </div>
                     </div>
 
-                    <!-- SAFE 4: Cap + Discount (Artık Kullanılmıyor) -->
+                    <!-- SAFE 4: Cap + Discount (No Longer Used) -->
                     <div class="safe-card" style="border: 2px dashed #e74c3c; opacity: 0.7;">
-                        <div class="safe-title" style="color: #e74c3c;">4. ❌ SAFE: Post-Money Cap + Discount (V1.1'de Kaldırıldı)</div>
+                        <div class="safe-title" style="color: #e74c3c;">4. ❌ SAFE: Post-Money Cap + Discount (Removed in v1.1)</div>
                         
                         <div class="safe-section">
-                            <h4 style="color: #e74c3c;">Y Combinator Açıklaması:</h4>
+                            <h4 style="color: #e74c3c;">Y Combinator's Explanation:</h4>
                             <div style="background: #fff5f5; padding: 15px; border-radius: 10px; border-left: 4px solid #e74c3c;">
                                 <ul class="safe-list">
-                                    <li><strong>Ağustos 2021'de resmi olarak kaldırıldı</strong></li>
-                                    <li>Y Combinator: "Founders için cap only veya discount only tercih ediliyordu"</li>
-                                    <li>Kombination versiyonu tercih edilmiyordu</li>
-                                    <li>Karmaşıklık yaratıyordu - <strong>artık standart değil</strong></li>
+                                    <li><strong>Officially removed in August 2021</strong></li>
+                                    <li>Y Combinator: "Founders preferred cap only or discount only"</li>
+                                    <li>The combination version was not preferred</li>
+                                    <li>It created complexity: <strong>no longer standard</strong></li>
                                 </ul>
                                 
                                 <div style="margin-top: 15px; padding: 10px; background: #fee; border-radius: 5px;">
-                                    <strong>🚫 Sonuç:</strong> Y Combinator artık sadece 3 SAFE türü öneriyor
+                                    <strong>🚫 Result:</strong> Y Combinator now recommends only 3 SAFE types
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Pro Rata Side Letter (İsteğe Bağlı Ek) -->
+                    <!-- Pro Rata Side Letter (Optional Add-On) -->
                     <div class="safe-card" style="border: 2px dashed #4dd0e1; opacity: 0.8;">
-                        <div class="safe-title" style="color: #2c5282;">📋 İsteğe Bağlı Ek: Pro Rata Side Letter</div>
+                        <div class="safe-title" style="color: #2c5282;">📋 Optional Add-On: Pro Rata Side Letter</div>
                         
                         <div class="safe-section">
-                            <h4 style="color: #2c5282;">Y Combinator Resmi Tanımı:</h4>
+                            <h4 style="color: #2c5282;">Y Combinator's Official Definition:</h4>
                             <ul class="safe-list">
-                                <li>SAFE'e ek olarak <strong>ayrı belge</strong> - SAFE türü değil</li>
-                                <li>Equity Financing'deki (Series A) pro rata hakkı</li>
-                                <li>Sahiplik yüzdesini koruma hakkı</li>
-                                <li>Sadece Post-Money Valuation Cap'li SAFE'lerle kullanılabilir</li>
-                                <li>Company'nin takdirine bağlı - universal standart yok</li>
+                                <li>A <strong>separate document</strong> in addition to the SAFE, not a SAFE type</li>
+                                <li>Pro rata right in the Equity Financing (Series A)</li>
+                                <li>The right to maintain your ownership percentage</li>
+                                <li>Can only be used with Post-Money Valuation Cap SAFEs</li>
+                                <li>At the company's discretion: there is no universal standard</li>
                             </ul>
                         </div>
 
                         <div class="safe-section">
-                            <h4 style="color: #2c5282;">Y Combinator Örneği:</h4>
+                            <h4 style="color: #2c5282;">Y Combinator Example:</h4>
                             <div class="example-box">
                                 <strong>Pro Rata Calculation:</strong>
                                 <ul class="safe-list">
-                                    <li>$800K SAFE, $8M post-money cap = %10 sahiplik</li>
+                                    <li>$800K SAFE, $8M post-money cap = 10% ownership</li>
                                     <li>Series A: $5M round</li>
-                                    <li>Pro rata hakkı: $5M × %10 = $500K'ya kadar yatırım hakkı</li>
-                                    <li>%10 sahipliği koruma imkanı</li>
+                                    <li>Pro rata right: $5M × 10% = the right to invest up to $500K</li>
+                                    <li>The ability to maintain 10% ownership</li>
                                 </ul>
                             </div>
                         </div>
 
                         <div class="when-to-use">
-                            <strong>Y Combinator Tavsiyesi:</strong> Minimum investment thresholds, selective allocation, veya projected Series A dilution targets ile kullanın.
+                            <strong>Y Combinator's Advice:</strong> Use it with minimum investment thresholds, selective allocation, or projected Series A dilution targets.
                         </div>
                     </div>
                 </div>
@@ -2948,88 +2924,65 @@
         <!-- Startup Terms Section -->
         <div class="content-section" id="startup-terms-section" style="display: none;">
             <div class="key-terms-section">
-                <h2>📚 Silikon Vadisi Startup Terimleri</h2>
+                <h2>📚 Silicon Valley Startup Terms</h2>
                 <div class="terms-grid">
                     <div class="term-card">
-                        <div class="term-title">Post-Money vs Pre-Money: Kritik Fark</div>
+                        <div class="term-title">Post-Money vs. Pre-Money: The Critical Difference</div>
                         <div class="term-definition">
-                            ✨ <strong>Pre-Money (Eski SAFE, 2013-2018):</strong><br>
-                            • Yatırım ÖNCESİ şirket değeri<br>
-                            • SAFE'ler birbirini seyrelir<br>
-                            • Sahiplik belirsiz (Series A opsiyon havuzu bilinmiyor)<br>
-                            • Karmaşık hesaplamalar
-                            <br><br>
-                            ✨ <strong>Post-Money (Güncel SAFE, 2018'den beri):</strong><br>
-                            • Tüm SAFE yatırımları SONRASI şirket değeri<br>
-                            • SAFE'ler birbirini seyreltemez<br>
-                            • Sahiplik öngörülebilir<br>
-                            • Basit hesaplama: Yatırım ÷ Post-Money Cap = Sahiplik %
-                            <br><br>
-                            ✨ <strong>Önemli:</strong> Post-money cap, Series A parasını içermez!
+                            ✨ <strong>Pre-Money (Old SAFE, 2013–2018):</strong><br> • The company's value BEFORE the investment<br> • SAFEs dilute one another<br> • Ownership is uncertain (the Series A option pool is unknown)<br> • Complex calculations <br><br> ✨ <strong>Post-Money (Current SAFE, since 2018):</strong><br> • The company's value AFTER all SAFE investments<br> • SAFEs cannot dilute one another<br> • Ownership is predictable<br> • Simple calculation: Investment ÷ Post-Money Cap = Ownership % <br><br> ✨ <strong>Important:</strong> The post-money cap does not include the Series A money!
                         </div>
                         <div class="term-example">
-                            <strong>Y Combinator 2018 Değişimi:</strong> "SAFE'ler artık bağımsız fon turları olarak görülüyor, Series A'ya köprü değil."
+                            <strong>Y Combinator's 2018 Change:</strong> "SAFEs are now seen as independent funding rounds, not as a bridge to the Series A."
                         </div>
                     </div>
 
                     <div class="term-card">
-                        <div class="term-title">A Serisi Ön-Para Değerlemesi</div>
+                        <div class="term-title">Series A Pre-Money Valuation</div>
                         <div class="term-definition">
-                            A Serisi turunda yeni para gelmeden <strong>önceki</strong> şirketin üzerinde anlaşılan değeri. 
-                            Bu, yatırımcılar ve kurucuların "adil piyasa değeri" olarak müzakere ettiği değerdir.
+                            The agreed value of the company <strong>before</strong> new money comes in at the Series A round. This is the value that investors and founders negotiate as the "fair market value".
                         </div>
                         <div class="term-example">
-                            <strong>Örnek:</strong> Şirket 8M$ ön-para değerlemesi + 2M$ yatırım = 10M$ sonrası-para değerlemesi.
-                            Yatırımcılar 2M$ ÷ 10M$ = şirketin %20'sine sahip olur.
+                            <strong>Example:</strong> A company with an $8M pre-money valuation + a $2M investment = a $10M post-money valuation. The investors own $2M ÷ $10M = 20% of the company.
                         </div>
                     </div>
 
                     <div class="term-card">
-                        <div class="term-title">SAFE Dönüşümü</div>
+                        <div class="term-title">SAFE Conversion</div>
                         <div class="term-definition">
-                            ✨ SAFE anlaşmanızın <strong>gerçek şirket hisselerine dönüştüğü</strong> an, 
-                            genellikle fiyatlandırılmış hisse senedi turu (A Serisi gibi) sırasında olur.
+                            ✨ The moment your SAFE <strong>converts into actual company shares</strong>, usually during a priced equity round (such as the Series A).
                         </div>
                         <div class="term-example">
-                            <strong>Örnek:</strong> 100K$ SAFE'iniz, 2$/hisse fiyatından 50.000 hisseye dönüşür, 
-                            size şirkette belirli bir sahiplik yüzdesi verir.
+                            <strong>Example:</strong> Your $100K SAFE converts into 50,000 shares at $2 per share, giving you a specific ownership percentage in the company.
                         </div>
                     </div>
 
                     <div class="term-card">
-                        <div class="term-title">İndirim Oranı</div>
+                        <div class="term-title">Discount Rate</div>
                         <div class="term-definition">
-                            ✨ SAFE sahiplerinin fiyatlandırılmış turdaki yeni yatırımcılara kıyasla 
-                            hisse başına aldığı <strong>yüzde indirimi</strong>.
+                            ✨ The <strong>percentage discount</strong> per share that SAFE holders receive compared with new investors in the priced round.
                         </div>
                         <div class="term-example">
-                            <strong>Örnek:</strong> %20 indirim, yeni yatırımcılar 1$/hisse öderse, 
-                            siz sadece 0.80$/hisse ödersiniz (aynı para için %25 daha fazla hisse alırsınız).
+                            <strong>Example:</strong> With a 20% discount, if new investors pay $1 per share, you pay only $0.80 per share (25% more shares for the same money).
                         </div>
                     </div>
 
                     <div class="term-card">
-                        <div class="term-title">Seyreltme (Dilution)</div>
+                        <div class="term-title">Dilution</div>
                         <div class="term-definition">
-                            Şirket diğer yatırımcılara veya çalışanlara yeni hisseler çıkardığında 
-                            <strong>sahiplik yüzdenizin azalması</strong>.
+                            The <strong>decrease in your ownership percentage</strong> when the company issues new shares to other investors or employees.
                         </div>
                         <div class="term-example">
-                            <strong>Örnek:</strong> 1M hisseden %10'una sahipsiniz. Şirket 1M daha hisse çıkarır. 
-                            Hala 100K hisseniz var ama şimdi 2M toplam hisseden sadece %5'i.
+                            <strong>Example:</strong> You own 10% of 1M shares. The company issues 1M more shares. You still have 100K shares, but now that is only 5% of 2M total shares.
                         </div>
                     </div>
 
                     <div class="term-card">
                         <div class="term-title">Company Capitalization</div>
                         <div class="term-definition">
-                            <strong>Company Capitalization:</strong> Şirketin toplam menkul kıymet sayısı - tüm hisseler, opsiyonlar ve SAFE'ler dahil.
-                            <br><br>
-                            <strong>Y Combinator Formülü:</strong><br>
-                            Company Capitalization = Hisseler + Opsiyonlar + Promised Options + Unissued Pool + Tüm SAFE'ler
+                            <strong>Company Capitalization:</strong> The company's total number of securities, including all shares, options and SAFEs. <br><br> <strong>Y Combinator Formula:</strong><br> Company Capitalization = Shares + Options + Promised Options + Unissued Pool + All SAFEs
                         </div>
                         <div class="term-example">
-                            <strong>Örnek:</strong> 9M hisse + 1M opsiyon + 1.5M SAFE = 11.5M Company Capitalization
+                            <strong>Example:</strong> 9M shares + 1M options + 1.5M SAFEs = 11.5M Company Capitalization
                         </div>
                     </div>
                 </div>
@@ -3039,44 +2992,43 @@
         <!-- Funding Stages Section -->
         <div class="content-section" id="funding-stages-section" style="display: none;">
             <div class="key-terms-section">
-                <h2>🚀 Startup Fonlama Aşamaları</h2>
+                <h2>🚀 Startup Funding Stages</h2>
                 <div class="terms-grid">
                     <div class="term-card">
-                        <div class="term-title">Startup Fonlama Aşamaları (ABD Ekosistemi)</div>
+                        <div class="term-title">Startup Funding Stages (US Ecosystem)</div>
                         <div class="term-definition">
-                            ✨ ABD'deki startup'lar büyüdükçe farklı aşamalarda fon toplar. Her aşama farklı risk seviyeleri ve yatırımcı tipleri içerir.
-                            <br><br>
+                            ✨ Startups in the US raise funding at different stages as they grow. Each stage involves different risk levels and investor types. <br><br>
                             <div style="background: linear-gradient(135deg, #f0fdfa 0%, #e6fffa 100%); padding: 20px; border-radius: 15px; border-left: 4px solid #4dd0e1; margin: 15px 0;">
-                                <h4 style="color: #2c5282; margin-bottom: 15px; font-size: 1.2rem;">📊 Fonlama Aşamaları:</h4>
+                                <h4 style="color: #2c5282; margin-bottom: 15px; font-size: 1.2rem;">📊 Funding Stages:</h4>
                                 
                                 <div style="display: grid; gap: 12px;">
                                     <div style="display: flex; align-items: center; padding: 10px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(77, 208, 225, 0.1);">
                                         <span style="background: #4dd0e1; color: white; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 12px; font-size: 0.9rem;">1</span>
-                                        <span style="flex: 1;"><strong>Tohum Öncesi (Pre-Seed)</strong></span>
+                                        <span style="flex: 1;"><strong>Pre-Seed</strong></span>
                                         <span style="background: #e6fffa; padding: 4px 12px; border-radius: 15px; color: #2c5282; font-weight: bold;">$500K - $1M</span>
                                     </div>
                                     
                                     <div style="display: flex; align-items: center; padding: 10px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(77, 208, 225, 0.1);">
                                         <span style="background: #26d0ce; color: white; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 12px; font-size: 0.9rem;">2</span>
-                                        <span style="flex: 1;"><strong>Tohum (Seed)</strong></span>
+                                        <span style="flex: 1;"><strong>Seed</strong></span>
                                         <span style="background: #e6fffa; padding: 4px 12px; border-radius: 15px; color: #2c5282; font-weight: bold;">$1M - $5M</span>
                                     </div>
                                     
                                     <div style="display: flex; align-items: center; padding: 10px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(77, 208, 225, 0.1); border-left: 3px solid #f39c12;">
                                         <span style="background: #f39c12; color: white; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 12px; font-size: 0.8rem;">2+</span>
-                                        <span style="flex: 1;"><strong>Series A Fonu</strong> <em>(2. Aşama devamı)</em></span>
+                                        <span style="flex: 1;"><strong>Series A Funding</strong> <em>(continuation of Stage 2)</em></span>
                                         <span style="background: #fef3e2; padding: 4px 12px; border-radius: 15px; color: #f39c12; font-weight: bold;">$5M - $15M</span>
                                     </div>
                                     
                                     <div style="display: flex; align-items: center; padding: 10px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(77, 208, 225, 0.1);">
                                         <span style="background: #48bb78; color: white; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 12px; font-size: 0.9rem;">3</span>
-                                        <span style="flex: 1;"><strong>Lansman (Series B Fonu)</strong></span>
+                                        <span style="flex: 1;"><strong>Launch (Series B Funding)</strong></span>
                                         <span style="background: #f0fff4; padding: 4px 12px; border-radius: 15px; color: #48bb78; font-weight: bold;">$15M - $50M</span>
                                     </div>
                                     
                                     <div style="display: flex; align-items: center; padding: 10px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(77, 208, 225, 0.1);">
                                         <span style="background: #9f7aea; color: white; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 12px; font-size: 0.9rem;">4</span>
-                                        <span style="flex: 1;"><strong>Series C+ Fonu ve Çıkış Stratejileri</strong></span>
+                                        <span style="flex: 1;"><strong>Series C+ Funding and Exit Strategies</strong></span>
                                         <span style="background: #faf5ff; padding: 4px 12px; border-radius: 15px; color: #9f7aea; font-weight: bold;">$25M+</span>
                                     </div>
                                 </div>
@@ -3085,93 +3037,53 @@
                     </div>
 
                     <div class="term-card">
-                        <div class="term-title">1. Aşama (Tohum Öncesi, Pre-Seed) - $500K - $1M</div>
+                        <div class="term-title">Stage 1 (Pre-Seed): $500K–$1M</div>
                         <div class="term-definition">
-                            ✨ <strong>En erken aşama:</strong> Fikir var, bilimsel/teknik uzmanlık mevcut. Şirket kurulacak ve AMD risk tespiti için AI algoritması ile 240 hasta örneğiyle çalışması yapılacak. FDA pre-submission meeting yapılacak.
-                            <br><br>
-                            ✨ <strong>Biotech/MedTech için tipik:</strong> Proof-of-concept çalışmaları, patent başvuruları, ilk partnerships kurma.
-                            <br><br>
-                            ✨ <strong>Süre:</strong> 9-24 ay | <strong>Araç:</strong> SAFE veya convertible note
+                            ✨ <strong>Earliest stage:</strong> The idea exists and the scientific/technical expertise is in place. The company will be formed, and a study of 240 patient samples will be run with an AI algorithm for AMD risk detection. An FDA pre-submission meeting will be held. <br><br> ✨ <strong>Typical for biotech/medtech:</strong> Proof-of-concept studies, patent applications, first partnerships. <br><br> ✨ <strong>Duration:</strong> 9–24 months | <strong>Instrument:</strong> SAFE or convertible note
                         </div>
                         <div class="term-example">
-                            <strong>Hedef:</strong> Teknik geçerlilik kanıtlama ve sonraki aşamalara (Series ve Seed) hazırlık.
+                            <strong>Goal:</strong> Prove technical validity and prepare for the next stages (Seed and Series).
                         </div>
                     </div>
 
                     <div class="term-card">
-                        <div class="term-title">2. Aşama (Tohum, Seed) - $1M-$5M</div>
+                        <div class="term-title">Stage 2 (Seed): $1M–$5M</div>
                         <div class="term-definition">
-                            240 kişinin analizleri protokollere göre tamamlanmış olacak, Ekibin büyük bir kısmı belirlenmiş olacak.
-                            <br><br>
-                            FDA ile ilgili bütün aşamalar belirlenecek ve FDA onay başvurusu yapılacak.
-                            <br><br>
-                            Hastaneler, aile hekimleri, devlet sigortası (Medicare, Medicaid) ve özel sigorta şirketleri ilk partnerships kurulacak.
+                            The analyses of 240 people will have been completed according to protocol, and most of the team will have been identified. <br><br> All FDA-related steps will be defined and the FDA approval application will be submitted. <br><br> The first partnerships will be established with hospitals, family physicians, government insurance (Medicare, Medicaid) and private insurers.
                         </div>
                         <div class="term-example">
-                            <strong>Hedef:</strong> FDA breakthrough device designation veya 510(k) submission.
+                            <strong>Goal:</strong> FDA Breakthrough Device designation or 510(k) submission.
                         </div>
                     </div>
 
                     <div class="term-card">
-                        <div class="term-title">2. Aşama devamı (Series A Fonu) - $5M-$15M</div>
+                        <div class="term-title">Stage 2, continued (Series A Funding): $5M–$15M</div>
                         <div class="term-definition">
-                            FDA onay sürecinde veya markete giriş aşamasında. Professional board oluşumu.
-                            <br><br>
-                            <strong>Biotech için:</strong> FDA onayı bu aşamada tamamlanacak.
-                            <br><br>
-                            <strong>Yatırımcılar:</strong> Tier-1 VCs (Andreessen Horowitz, NEA, etc.), strategic corporates
+                            In the FDA approval process or at the market-entry stage. A professional board is formed. <br><br> <strong>For biotech:</strong> FDA approval will be completed at this stage. <br><br> <strong>Investors:</strong> Tier-1 VCs (Andreessen Horowitz, NEA, etc.), strategic corporates
                         </div>
                         <div class="term-example">
-                            <strong>Hedef:</strong><br>
-                            Markete giriş için planlar yapılacak ve satış ekibi kurulacak.<br>
-                            Daha fazla hastaneler, aile hekimleri, devlet sigortası (Medicare, Medicaid) ve özel sigorta şirketleri partnerships kurulacak.
+                            <strong>Goal:</strong><br> Plans for market entry will be made and a sales team will be built.<br> More partnerships will be established with hospitals, family physicians, government insurance (Medicare, Medicaid) and private insurers.
                         </div>
                     </div>
 
                     <div class="term-card">
-                        <div class="term-title">3. Aşama (Lansman, Series B) - $10M - $50M</div>
+                        <div class="term-title">Stage 3 (Launch, Series B): $10M–$50M</div>
                         <div class="term-definition">
-                            Lansman yapılacak. Ürün markete çıkacak. Başlangıç gelirleri elde edilecek.
-                            <br><br>
-                            Şimdi market penetration, coğrafi genişleme (Avrupa, Asya), ürün line extension'a odaklanır.
-                            <br><br>
-                            <strong>Biotech için:</strong> Ticarileştirilmiş ürün, çoklu endikasyonlar, uluslararası genişleme.
-                            <br><br>
-                            <strong>Yatırımcılar:</strong> Büyüme sermayesi şirketleri, stratejik ilaç/cihaz şirketleri
-                            <br><br>
-                            <strong>ARR Açıklaması:</strong> Annual Recurring Revenue (Yıllık Tekrarlayan Gelir) - şirketin yıllık bazda düzenli olarak elde ettiği gelir
+                            The launch takes place. The product goes to market. Initial revenue is generated. <br><br> The focus now shifts to market penetration, geographic expansion (Europe, Asia) and product line extension. <br><br> <strong>For biotech:</strong> A commercialized product, multiple indications, international expansion. <br><br> <strong>Investors:</strong> Growth equity firms, strategic pharma/device companies <br><br> <strong>ARR explained:</strong> Annual Recurring Revenue, the revenue a company earns regularly on a yearly basis
                         </div>
                         <div class="term-example">
-                            <strong>Örnek:</strong><br>
-                            80+ kişilik takım, $5M ARR, 100+ hastane müşterisi, EU CE mark alınmış.<br>
-                            $25M Series B ile uluslararası genişleme ve Ar-Ge.<br>
-                            <br>
-                            <strong>Hedef:</strong><br>
-                            $50M+ ARR, dominant pazar pozisyonu, satın alma hazırlığı.
+                            <strong>Example:</strong><br> A team of 80+, $5M ARR, 100+ hospital customers, EU CE mark obtained.<br> International expansion and R&amp;D with a $25M Series B.<br> <br> <strong>Goal:</strong><br> $50M+ ARR, a dominant market position, readiness for acquisition.
                         </div>
                     </div>
 
                     <div class="term-card">
-                        <div class="term-title">4. Aşama Series C+ Fonu ve Çıkış Stratejileri</div>
+                        <div class="term-title">Stage 4: Series C+ Funding and Exit Strategies</div>
                         <div class="term-definition">
-                            ✨ <strong>Olgunluk Aşaması:</strong> Şirket artık köklü bir işletme haline gelmiştir. Birden fazla ürünü vardır ve küresel varlık gösterir. 
-                            <br><br>
-                            ✨ Bu aşamada şirketler genellikle satın alma (büyük ilaç/cihaz şirketleri tarafından) veya halka arz (IPO) için hazırlanır.
-                            <br><br>
-                            ✨ <strong>Çıkış Seçenekleri:</strong><br>
-                            • Stratejik satın alma: $100M-$1B+ (büyük şirketlere satış)<br>
-                            • Halka arz (IPO): NASDAQ'da işlem görme<br>
-                            • Birleşme: Benzer şirketlerle birleşme
-                            <br><br>
-                            ✨ <strong>Başarı Örnekleri:</strong><br>
-                            • Exact Sciences (kanser tarama, halka arz)<br>
-                            • Guardant Health (sıvı biyopsi, halka arz)<br>
-                            • Flatiron Health (onkoloji AI, Roche tarafından $1.9B'a satın alındı)
-                            <br><br>
+                            ✨ <strong>Maturity Stage:</strong> The company is now an established business. It has multiple products and a global presence. <br><br> ✨ At this stage, companies usually prepare for an acquisition (by large pharma/device companies) or an initial public offering (IPO). <br><br> ✨ <strong>Exit Options:</strong><br> • Strategic acquisition: $100M–$1B+ (sale to a large company)<br> • Initial public offering (IPO): trading on NASDAQ<br> • Merger: combining with similar companies <br><br> ✨ <strong>Success Stories:</strong><br> • Exact Sciences (cancer screening, IPO)<br> • Guardant Health (liquid biopsy, IPO)<br> • Flatiron Health (oncology AI, acquired by Roche for $1.9B) <br><br>
 
                         </div>
                         <div class="term-example">
-                            <strong>Başarı örnekleri:</strong> Exact Sciences (kanser tarama, halka arz), Guardant Health (sıvı biyopsi, halka arz), Flatiron Health (onkoloji AI, Roche tarafından $1.9B'a satın alındı).
+                            <strong>Success stories:</strong> Exact Sciences (cancer screening, IPO), Guardant Health (liquid biopsy, IPO), Flatiron Health (oncology AI, acquired by Roche for $1.9B).
                         </div>
                     </div>
                 </div>
@@ -3181,73 +3093,35 @@
         <!-- 409A Valuation Section -->
         <div class="content-section" id="valuation-409a-section" style="display: none;">
             <div class="key-terms-section">
-                <h2>💰 409A Değerlemesi</h2>
+                <h2>💰 409A Valuation</h2>
                 <div class="terms-grid">
                     <div class="term-card">
-                        <div class="term-title">409A Değerlemesi Nedir?</div>
+                        <div class="term-title">What Is a 409A Valuation?</div>
                         <div class="term-definition">
-                            ✨ **409A değerlemesi**, özel şirketlerin hisse senedinin (common stock) adil piyasa değerini (fair market value) belirlemek için bağımsız kuruluşlar tarafından yapılan bir değerlendirmedir.
-                            <br><br>
-                            ✨ <strong>Amaç:</strong> Çalışan hisse senedi opsiyonları için "kullanım fiyatı" (strike price) belirlemek
-                            <br><br>
-                            ✨ <strong>IRS Uyumu:</strong> Amerika'da hisse bazlı tazminatın uygun şekilde değerlenmesi ve vergilendirilmesi için gereklidir (İç Gelir Kanunu 409A Bölümü)
-                            <br><br>
-                            ✨ <strong>"Safe Harbor" Koruma:</strong> IRS, değerlemenin makul olduğunu varsayar (aksi kanıtlanana kadar)
+                            ✨ A 409A valuation is an appraisal performed by independent firms to determine the fair market value of a private company's common stock. <br><br> ✨ <strong>Purpose:</strong> To set the "strike price" for employee stock options <br><br> ✨ <strong>IRS Compliance:</strong> Required in the US so that equity-based compensation is properly valued and taxed (Internal Revenue Code Section 409A) <br><br> ✨ <strong>"Safe Harbor" Protection:</strong> The IRS presumes the valuation is reasonable (unless proven otherwise)
                         </div>
                         <div class="term-example">
-                            <strong>409A vs Tam İş Değerlemesi:</strong><br>
-                            • 409A: Çalışan opsiyon uyumu için → $1K-25K<br>
-                            • Tam değerleme: M&A/yasal işlemler için → $30K-50K
+                            <strong>409A vs. Full Business Valuation:</strong><br> • 409A: for employee option compliance → $1K–$25K<br> • Full valuation: for M&amp;A/legal transactions → $30K–$50K
                         </div>
                     </div>
 
                     <div class="term-card">
-                        <div class="term-title">409A Değerlemesi Ne Zaman Gerekli?</div>
+                        <div class="term-title">When Is a 409A Valuation Required?</div>
                         <div class="term-definition">
-                            ✨ <strong>1. İlk Çalışan Hisse Opsiyonlarından Önce</strong><br>
-                            Herhangi bir çalışana hisse opsiyonu vermeden önce 409A gereklidir
-                            <br><br>
-                            ✨ <strong>2. Büyük Olaylardan Sonra (Tetikleyici Olaylar)</strong><br>
-                            • Fon turları sonrası (en yaygın tetikleyici)<br>
-                            • Büyük kilometre taşları veya iş modeli değişiklikleri<br>
-                            • IPO, M&A veya tasfiye olayları öncesi
-                            <br><br>
-                            ✨ <strong>3. Yıllık Güncellemeler</strong><br>
-                            409A değerlemeleri maksimum 12 ay geçerlidir - yıllık güncelleme zorunludur
+                            ✨ <strong>1. Before the First Employee Stock Options</strong><br> A 409A is required before granting stock options to any employee <br><br> ✨ <strong>2. After Major Events (Trigger Events)</strong><br> • After funding rounds (the most common trigger)<br> • Major milestones or business model changes<br> • Before an IPO, M&amp;A or liquidation event <br><br> ✨ <strong>3. Annual Updates</strong><br> 409A valuations are valid for a maximum of 12 months; an annual update is mandatory
                         </div>
                         <div class="term-example">
-                            <strong>Startup Zaman Çizelgesi Örneği:</strong><br>
-                            • Yıl 0: Pre-seed SAFE (409A henüz gerekli değil)<br>
-                            • Yıl 0.5: İlk çalışan işe alımı → 409A gerekli ($5K)<br>
-                            • Yıl 1: Seed turu sonrası → Yeni 409A ($7K)<br>
-                            • Yıl 2: Yıllık güncelleme → Yeni 409A ($10K)<br>
-                            • Yıl 3: Profesyonel iş değerlemesi ($40K)
+                            <strong>Example Startup Timeline:</strong><br> • Year 0: Pre-seed SAFE (409A not yet required)<br> • Year 0.5: First employee hire → 409A required ($5K)<br> • Year 1: After the seed round → New 409A ($7K)<br> • Year 2: Annual update → New 409A ($10K)<br> • Year 3: Professional business valuation ($40K)
                         </div>
                     </div>
 
                     <div class="term-card">
-                        <div class="term-title">409A Değerleme Maliyeti ve Sağlayıcıları</div>
+                        <div class="term-title">409A Valuation Cost and Providers</div>
                         <div class="term-definition">
-                            ✨ <strong>Maliyet Aralığı:</strong> $1,000 - $25,000
-                            <br><br>
-                            ✨ <strong>Çoğu startup için:</strong> $3,000 - $10,000<br>
-                            ✨ <strong>Erken aşama:</strong> Alt seviye ($1K-5K)<br>
-                            ✨ <strong>İleri aşama:</strong> Üst seviye ($10K-25K)
-                            <br><br>
-                            ✨ <strong>Popüler Sağlayıcılar:</strong><br>
-                            • Carta (startup'lar için en popüler)<br>
-                            • Eqvista ($990'dan başlayan)<br>
-                            • Shareworks, Pulley<br>
-                            • Big 4 muhasebe firmaları (daha pahalı ama yüksek güvenilirlik)
-                            <br><br>
-                            ✨ <strong>Gerekli Sertifikalar:</strong> Certified Valuation Analyst (CVA) veya Accredited Senior Appraiser (ASA)
+                            ✨ <strong>Cost Range:</strong> $1,000–$25,000 <br><br> ✨ <strong>For most startups:</strong> $3,000–$10,000<br> ✨ <strong>Early stage:</strong> Lower end ($1K–$5K)<br> ✨ <strong>Later stage:</strong> Upper end ($10K–$25K) <br><br> ✨ <strong>Popular Providers:</strong><br> • Carta (the most popular for startups)<br> • Eqvista (from $990)<br> • Shareworks, Pulley<br> • Big 4 accounting firms (more expensive but highly credible) <br><br> ✨ <strong>Required Credentials:</strong> Certified Valuation Analyst (CVA) or Accredited Senior Appraiser (ASA)
                         </div>
                         <div class="term-example">
-                            <strong>Maliyet Etkileyen Faktörler:</strong><br>
-                            • Şirket karmaşıklığı ve büyüklüğü<br>
-                            • Sektör (biotech daha karmaşık)<br>
-                            • Veri analizi gereksinimleri<br>
-                            • Sağlayıcı seçimi
+                            <strong>Factors That Affect Cost:</strong><br> • Company complexity and size<br> • Industry (biotech is more complex)<br> • Data analysis requirements<br> • Choice of provider
                         </div>
                     </div>
                 </div>
@@ -3259,14 +3133,14 @@
         <div class="interactive-demo section" id="calculator" style="margin-top: 120px;">
             <!-- Detailed Educational Content -->
             <div class="formula-explanation">
-                <h4 style="color: #0f766e; margin-bottom: 15px; text-align: center; font-size: 1.5rem;">📚 Y Combinator SAFE Formüllerinin Detaylı Açıklaması</h4>
+                <h4 style="color: #0f766e; margin-bottom: 15px; text-align: center; font-size: 1.5rem;">📚 Y Combinator's SAFE Formulas Explained in Detail</h4>
                 
-                <!-- Safe Price Açıklaması -->
+                <!-- Safe Price Explanation -->
                 <div style="background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(240,253,250,0.95)); padding: 30px; border-radius: 20px; border: 2px solid rgba(103, 232, 249, 0.3); margin-bottom: 30px; position: relative; overflow: hidden;">
                     <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #e74c3c, #ff6b6b);"></div>
                     
                     <h3 style="color: #e74c3c; margin-bottom: 20px; font-size: 1.8rem; font-weight: 700; display: flex; align-items: center; gap: 10px;">
-                        💎 Safe Price Formülü
+                        💎 Safe Price Formula
                     </h3>
                     
                     <div class="formula-box" style="margin: 25px 0; font-size: 1.2rem;">
@@ -3275,57 +3149,57 @@
                     
                     <div style="display: grid; gap: 20px; margin-top: 25px;">
                         <div style="background: rgba(255,255,255,0.8); padding: 20px; border-radius: 15px; border-left: 4px solid #06b6d4;">
-                            <h4 style="color: #0f766e; font-size: 1.3rem; margin-bottom: 10px; font-weight: 600;">📋 SAFE Price Açıklaması</h4>
-                            <p style="color: #0f766e; font-size: 1rem; line-height: 1.6;">Her bir SAFE hissesinin teorik fiyatına SAFE Price denir.</p>
+                            <h4 style="color: #0f766e; font-size: 1.3rem; margin-bottom: 10px; font-weight: 600;">📋 Safe Price Explained</h4>
+                            <p style="color: #0f766e; font-size: 1rem; line-height: 1.6;">The theoretical price of each SAFE share is called the Safe Price.</p>
                         </div>
                         
                         <div style="background: rgba(255,255,255,0.8); padding: 20px; border-radius: 15px; border-left: 4px solid #14b8a6;">
-                            <h4 style="color: #0f766e; font-size: 1.3rem; margin-bottom: 10px; font-weight: 600;">💰 Post-money cap nedir</h4>
-                            <p style="color: #0f766e; font-size: 1rem; line-height: 1.6;">SAFE'lerin Hisse Senedine dönüşeceği zaman şirketin değerlemesidir. "Y Combinator" belgesinde verilen örnekte, startup şirketi 5 milyon dolar post-money cap değerlemesindedir.</p>
+                            <h4 style="color: #0f766e; font-size: 1.3rem; margin-bottom: 10px; font-weight: 600;">💰 What is the post-money cap?</h4>
+                            <p style="color: #0f766e; font-size: 1rem; line-height: 1.6;">It is the company's valuation at the time the SAFEs convert into stock. In the example given in the Y Combinator document, the startup has a post-money cap of $5 million.</p>
                         </div>
                         
                         <div style="background: rgba(255,255,255,0.8); padding: 20px; border-radius: 15px; border-left: 4px solid #22d3ee;">
-                            <h4 style="color: #0f766e; font-size: 1.3rem; margin-bottom: 10px; font-weight: 600;">🏢 Company Capitalization nedir</h4>
-                            <p style="color: #0f766e; font-size: 1rem; line-height: 1.6;">Toplam Hisse Miktarı, bu şirket örneğinde 12.5 milyon hissedir. Bu miktar Y Combinator belgesinin örneğidir.</p>
+                            <h4 style="color: #0f766e; font-size: 1.3rem; margin-bottom: 10px; font-weight: 600;">🏢 What is Company Capitalization?</h4>
+                            <p style="color: #0f766e; font-size: 1rem; line-height: 1.6;">The total number of shares: 12.5 million in this example company. This figure is from the example in the Y Combinator document.</p>
                         </div>
                         
                         <div style="background: linear-gradient(135deg, #e6fffa, #f0fdfa); padding: 25px; border-radius: 15px; border: 2px solid #06b6d4;">
-                            <h4 style="color: #0f766e; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700;">🧮 Y Combinator bunu şöyle hesaplıyor</h4>
+                            <h4 style="color: #0f766e; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700;">🧮 How Y Combinator calculates it</h4>
                             <p style="color: #0f766e; font-size: 1.1rem; line-height: 1.7; margin-bottom: 15px;">
-                                Startup şirketi'nin <strong>5 milyon dolar post-money cap</strong> değerini <strong>12.5 milyon olan toplam hisse miktarına</strong> böler. Bu şekilde her bir SAFE'in hissesinin fiyatını bulur.
+                                It divides the startup's <strong>$5 million post-money cap</strong> by the <strong>total share count of 12.5 million</strong>. This gives the price of each SAFE share.
                             </p>
                             <p style="color: #0f766e; font-size: 1.1rem; line-height: 1.7;">
-                                Bu fiyat, SAFE'inizin Equity Financing sırasında kaç hisseye dönüşeceğini belirler.
+                                This price determines how many shares your SAFE converts into at the Equity Financing.
                             </p>
                         </div>
                         
                         <div style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe); padding: 25px; border-radius: 15px; border: 2px solid #0ea5e9;">
-                            <h4 style="color: #0369a1; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700;">📊 Örnek Hesaplama</h4>
+                            <h4 style="color: #0369a1; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700;">📊 Example Calculation</h4>
                             <div style="background: rgba(255,255,255,0.9); padding: 20px; border-radius: 12px; margin: 15px 0;">
                                 <p style="color: #0369a1; font-size: 1.2rem; font-weight: 600; text-align: center;">
                                     $5M post-money cap ÷ 12.5M Company Capitalization = $0.40 Safe Price
                                 </p>
                             </div>
                             <p style="color: #0369a1; font-size: 1.1rem; line-height: 1.7;">
-                                <strong>Açıklama:</strong> 5 milyon dolar post-money cap değerlemesinde olan firmanın 12.5 milyon hissesi vardır. Şirketin her bir hissesinin fiyatı 0.40 $
+                                <strong>Explanation:</strong> A company with a $5 million post-money cap has 12.5 million shares. The price of each share is $0.40.
                             </p>
                         </div>
                         
                         <div style="background: linear-gradient(135deg, #fff3cd, #fef3c7); padding: 20px; border-radius: 15px; border: 2px solid #f59e0b; border-left: 6px solid #f59e0b;">
-                            <h4 style="color: #92400e; font-size: 1.3rem; margin-bottom: 10px; font-weight: 700;">⚠️ Önemli Not</h4>
+                            <h4 style="color: #92400e; font-size: 1.3rem; margin-bottom: 10px; font-weight: 700;">⚠️ Important Note</h4>
                             <p style="color: #92400e; font-size: 1rem; line-height: 1.6;">
-                                Bu fiyat (0.40 $) Series A öncesinde belirlenir. Series A hisse fiyatından farklı olabilir.
+                                This price ($0.40) is set before the Series A. It may differ from the Series A share price.
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Company Capitalization Açıklaması -->
+                <!-- Company Capitalization Explanation -->
                 <div style="background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,251,235,0.95)); padding: 30px; border-radius: 20px; border: 2px solid rgba(245, 158, 11, 0.3); margin-bottom: 30px; position: relative; overflow: hidden;">
                     <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #f39c12, #fbbf24);"></div>
                     
                     <h3 style="color: #f39c12; margin-bottom: 20px; font-size: 1.8rem; font-weight: 700; display: flex; align-items: center; gap: 10px;">
-                        🏢 Company Capitalization (Y Combinator'ın Resmi Tanımı)
+                        🏢 Company Capitalization (Y Combinator's Official Definition)
                     </h3>
                     
                     <div class="formula-box" style="margin: 25px 0; font-size: 1.2rem;">
@@ -3333,165 +3207,137 @@
                     </div>
                     
                     <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 25px; border-radius: 15px; border: 2px solid #f59e0b; margin: 25px 0;">
-                        <h4 style="color: #92400e; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700;">📋 Y Combinator'ın Detaylı Açıklaması</h4>
+                        <h4 style="color: #92400e; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700;">📋 Y Combinator's Detailed Explanation</h4>
                     </div>
                     
                     <div style="display: grid; gap: 20px; margin-top: 25px;">
                         <div style="background: rgba(255,255,255,0.8); padding: 20px; border-radius: 15px; border-left: 4px solid #06b6d4;">
                             <h4 style="color: #0f766e; font-size: 1.3rem; margin-bottom: 10px; font-weight: 600;">1️⃣ Capital Stock</h4>
-                            <p style="color: #0f766e; font-size: 1rem; line-height: 1.6;">Şirketin çıkardığı tüm adi hisseler (common stock) ve imtiyazlı hisseler (preferred stock)</p>
+                            <p style="color: #0f766e; font-size: 1rem; line-height: 1.6;">All common stock and preferred stock issued by the company</p>
                         </div>
                         
                         <div style="background: rgba(255,255,255,0.8); padding: 20px; border-radius: 15px; border-left: 4px solid #14b8a6;">
                             <h4 style="color: #0f766e; font-size: 1.3rem; margin-bottom: 10px; font-weight: 600;">2️⃣ Converting Securities</h4>
-                            <p style="color: #0f766e; font-size: 1rem; line-height: 1.6;">SAFE'ler, convertible notes ve diğer dönüştürülebilir menkul kıymetler dahil</p>
+                            <p style="color: #0f766e; font-size: 1rem; line-height: 1.6;">Includes SAFEs, convertible notes and other convertible securities</p>
                         </div>
                         
                         <div style="background: rgba(255,255,255,0.8); padding: 20px; border-radius: 15px; border-left: 4px solid #22d3ee;">
                             <h4 style="color: #0f766e; font-size: 1.3rem; margin-bottom: 10px; font-weight: 600;">3️⃣ Options</h4>
-                            <p style="color: #0f766e; font-size: 1rem; line-height: 1.6;">Çalışanlara verilmiş (issued & outstanding) ve vaat edilmiş (promised) hisse opsiyonları</p>
+                            <p style="color: #0f766e; font-size: 1rem; line-height: 1.6;">Stock options granted to employees (issued &amp; outstanding) and promised options</p>
                         </div>
                         
                         <div style="background: rgba(255,255,255,0.8); padding: 20px; border-radius: 15px; border-left: 4px solid #0ea5e9;">
                             <h4 style="color: #0f766e; font-size: 1.3rem; margin-bottom: 10px; font-weight: 600;">4️⃣ Unissued Option Pool</h4>
-                            <p style="color: #0f766e; font-size: 1rem; line-height: 1.6;">Henüz dağıtılmamış opsiyon havuzu</p>
+                            <p style="color: #0f766e; font-size: 1rem; line-height: 1.6;">The option pool that has not yet been granted</p>
                         </div>
                         
                         <div style="background: linear-gradient(135deg, #fef2f2, #fee2e2); padding: 25px; border-radius: 15px; border: 2px solid #ef4444; border-left: 6px solid #ef4444;">
-                            <h4 style="color: #dc2626; font-size: 1.3rem; margin-bottom: 10px; font-weight: 700;">🚫 DAHİL DEĞİL</h4>
-                            <p style="color: #dc2626; font-size: 1rem; line-height: 1.6;">Series A ile birlikte gelen opsiyon havuzu artışı (option pool increase)</p>
+                            <h4 style="color: #dc2626; font-size: 1.3rem; margin-bottom: 10px; font-weight: 700;">🚫 NOT INCLUDED</h4>
+                            <p style="color: #dc2626; font-size: 1rem; line-height: 1.6;">The option pool increase that comes with the Series A</p>
                         </div>
                         
                         <div style="background: linear-gradient(135deg, #ecfdf5, #d1fae5); padding: 25px; border-radius: 15px; border: 2px solid #10b981;">
-                            <h4 style="color: #047857; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700;">💡 Y Combinator'ın Mantığı</h4>
+                            <h4 style="color: #047857; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700;">💡 Y Combinator's Reasoning</h4>
                             <p style="color: #047857; font-size: 1.1rem; line-height: 1.7;">
-                                "SAFE'ler bağımsız bir tur olarak görülmeli. Series A'nın option pool artışı SAFE'leri seyreltemez çünkü o para Series A ile gelir."
+                                "SAFEs should be seen as an independent round. The Series A option pool increase cannot dilute the SAFEs, because that money comes with the Series A."
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <!-- SAFE Hisseleri Açıklaması -->
+                <!-- SAFE Shares Explanation -->
                 <div style="background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(251,245,255,0.95)); padding: 30px; border-radius: 20px; border: 2px solid rgba(155, 89, 182, 0.3); margin-bottom: 30px; position: relative; overflow: hidden;">
                     <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #9b59b6, #c084fc);"></div>
                     
                     <h3 style="color: #9b59b6; margin-bottom: 20px; font-size: 1.8rem; font-weight: 700; display: flex; align-items: center; gap: 10px;">
-                        📊 SAFE Hisseleri Hesaplama
+                        📊 Calculating SAFE Shares
                     </h3>
                     
                     <div class="formula-box" style="margin: 25px 0; font-size: 1.2rem;">
-                        SAFE Hisseleri = Purchase Amount (Yatırım) ÷ Safe Price
+                        SAFE Shares = Purchase Amount (Investment) ÷ Safe Price
                     </div>
                     
                     <div style="display: grid; gap: 20px; margin-top: 25px;">
                         <div style="background: linear-gradient(135deg, #faf5ff, #f3e8ff); padding: 25px; border-radius: 15px; border: 2px solid #9b59b6;">
-                            <h4 style="color: #7c3aed; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700;">💡 Açıklama</h4>
+                            <h4 style="color: #7c3aed; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700;">💡 Explanation</h4>
                             <p style="color: #7c3aed; font-size: 1.1rem; line-height: 1.7;">
-                                Bu formül, SAFE yatırımınızın Equity Financing sırasında kaç hisseye dönüşeceğini gösterir. Y Combinator'a göre bu hesaplama post-money SAFE'lerin en büyük avantajıdır çünkü sonuç öngörülebilir.
+                                This formula shows how many shares your SAFE investment converts into at the Equity Financing. According to Y Combinator, this calculation is the biggest advantage of post-money SAFEs, because the outcome is predictable.
                             </p>
                         </div>
                         
                         <div style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe); padding: 25px; border-radius: 15px; border: 2px solid #0ea5e9;">
-                            <h4 style="color: #0369a1; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700;">🧮 Pratik Örnek</h4>
+                            <h4 style="color: #0369a1; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700;">🧮 Practical Example</h4>
                             <div style="background: rgba(255,255,255,0.9); padding: 20px; border-radius: 12px; margin: 15px 0;">
                                 <div style="display: grid; gap: 10px; font-size: 1.1rem; color: #0369a1;">
-                                    <p><strong>• Yatırım:</strong> $200,000</p>
-                                    <p><strong>• Safe Price:</strong> $0.40 (yukarıdaki örnekten)</p>
-                                    <p><strong>• SAFE Hisseleri:</strong> $200,000 ÷ $0.40 = 500,000 hisse</p>
+                                    <p><strong>• Investment:</strong> $200,000</p>
+                                    <p><strong>• Safe Price:</strong> $0.40 (from the example above)</p>
+                                    <p><strong>• SAFE Shares:</strong> $200,000 ÷ $0.40 = 500,000 shares</p>
                                 </div>
                             </div>
                             <div style="background: linear-gradient(135deg, #0ea5e9, #06b6d4); color: white; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.2rem; font-weight: 600;">
-                                Sahiplik Yüzdesi: 500,000 ÷ 12,500,000 = %4 sahiplik
+                                Ownership Percentage: 500,000 ÷ 12,500,000 = 4% ownership
                             </div>
                         </div>
                         
                         <div style="background: linear-gradient(135deg, #ecfdf5, #d1fae5); padding: 25px; border-radius: 15px; border: 2px solid #10b981; border-left: 6px solid #10b981;">
-                            <h4 style="color: #047857; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700;">🎯 Y Combinator'ın Vurgusu</h4>
+                            <h4 style="color: #047857; font-size: 1.4rem; margin-bottom: 15px; font-weight: 700;">🎯 Y Combinator's Emphasis</h4>
                             <p style="color: #047857; font-size: 1.1rem; line-height: 1.7; font-style: italic;">
-                                "Post-money SAFE'lerde sahiplik hesaplaması basit matematik - kurucular ve ilk yatırımcılar artık ne kadar sattıklarını tam olarak bilebilir!"
+                                "With post-money SAFEs, calculating ownership is simple math: founders and early investors can now know exactly how much they have sold!"
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Örnek Hesaplama -->
+                <!-- Example Calculation -->
                 <div style="background: #e6fffa; padding: 20px; border-radius: 10px; border: 2px solid #4dd0e1;">
-                    <h5 style="color: #2c5282; margin-bottom: 15px; text-align: center;">🧮 Y Combinator User Guide'dan Tam Örnek</h5>
+                    <h5 style="color: #2c5282; margin-bottom: 15px; text-align: center;">🧮 Full Example from the Y Combinator User Guide</h5>
                     <div style="background: white; padding: 15px; border-radius: 8px;">
-                        <strong>Senaryo:</strong> Startup, 2 yatırımcıdan $1M topladı
-                        <br><br>
-                        <strong>Investor A:</strong> $200K, $4M post-money cap
-                        <br><strong>Investor B:</strong> $800K, $8M post-money cap
-                        <br><br>
-                        <strong>Company Capitalization Hesabı:</strong>
-                        <br>• Founders: 9,250,000 hisse
-                        <br>• Options: 650,000 hisse
-                        <br>• Unissued Pool: 100,000 hisse
-                        <br>• SAFE'ler: 1,764,705 hisse (%15 ownership)
-                        <br>• <strong>Toplam:</strong> 11,764,705 hisse
-                        <br><br>
-                        <strong>Safe Price Hesaplamaları:</strong>
-                        <br>• Investor A Safe Price: $4M ÷ 11,764,705 = $0.34
-                        <br>• Investor B Safe Price: $8M ÷ 11,764,705 = $0.68
-                        <br><br>
-                        <strong>SAFE Hisseleri:</strong>
-                        <br>• Investor A: $200K ÷ $0.34 = 588,235 hisse ≈ %5
-                        <br>• Investor B: $800K ÷ $0.68 = 1,176,470 hisse ≈ %10
-                        <br><br>
+                        <strong>Scenario:</strong> A startup raised $1M from 2 investors <br><br> <strong>Investor A:</strong> $200K, $4M post-money cap <br><strong>Investor B:</strong> $800K, $8M post-money cap <br><br> <strong>Company Capitalization Calculation:</strong> <br>• Founders: 9,250,000 shares <br>• Options: 650,000 shares <br>• Unissued Pool: 100,000 shares <br>• SAFEs: 1,764,705 shares (15% ownership) <br>• <strong>Total:</strong> 11,764,705 shares <br><br> <strong>Safe Price Calculations:</strong> <br>• Investor A Safe Price: $4M ÷ 11,764,705 = $0.34 <br>• Investor B Safe Price: $8M ÷ 11,764,705 = $0.68 <br><br> <strong>SAFE Shares:</strong> <br>• Investor A: $200K ÷ $0.34 = 588,235 shares ≈ 5% <br>• Investor B: $800K ÷ $0.68 = 1,176,470 shares ≈ 10% <br><br>
                         <div style="background: #4dd0e1; color: white; padding: 10px; border-radius: 5px; text-align: center; font-weight: bold;">
-                            Toplam SAFE Dilution: %15 (Önceden bilinebilir!)
+                            Total SAFE Dilution: 15% (known in advance!)
                         </div>
                     </div>
                 </div>
 
-                <!-- Diğer Terimler -->
+                <!-- Other Terms -->
                 <div class="terms-grid-calculator">
                     <div class="term-box">
-                        <strong>💰 Yatırım Miktarı (Purchase Amount):</strong>
-                        <p>SAFE'e yatırdığınız para. Pre-seed, seed veya Series A öncesi herhangi bir aşamada olabilir. Y Combinator belgelerinde "Purchase Amount" olarak geçer.</p>
+                        <strong>💰 Investment Amount (Purchase Amount):</strong>
+                        <p>The money you invest in the SAFE. It can be at pre-seed, seed or any stage before the Series A. In Y Combinator's documents it is called the "Purchase Amount".</p>
                     </div>
                     
                     <div class="term-box">
                         <strong>🏷️ Post-Money Valuation Cap:</strong>
-                        <p>Kurucular ve yatırımcılar arası müzakere. Bağımsız değerleme şirketi hesaplamaz! Genellikle SAFE imzalanmadan önce anlaşılır.</p>
+                        <p>Negotiated between founders and investors. No independent valuation firm calculates it! It is usually agreed before the SAFE is signed.</p>
                     </div>
                     
                     <div class="term-box">
                         <strong>📈 Series A Pre-Money Valuation:</strong>
-                        <p>Series A'da taraflar arası müzakere ile belirlenir. Term sheet sürecinde Series A yatırımcıları ile anlaşılır.</p>
+                        <p>Set by negotiation between the parties at the Series A. It is agreed with the Series A investors during the term sheet process.</p>
                     </div>
                 </div>
             </div>
 
             <div class="warning-box">
-                <strong>⚠️ ÖNEMLİ UYARI:</strong> Bu hesaplayıcı büyük ölçüde basitleştirilmiştir! Gerçek post-money SAFE hesaplamaları çok daha karmaşıktır:
-                <br><br>
-                <strong>Gerçek Y Combinator Formülü:</strong><br>
-                • Company Capitalization = Capital Stock + Converting Securities + Options (issued & promised) + Unissued Option Pool<br>
-                • Safe Price = Post-Money Valuation Cap ÷ Company Capitalization<br>
-                • SAFE Hisseleri = Purchase Amount ÷ Safe Price<br>
-                <br>
-                <strong>🔥 Kritik:</strong> Post-Money Cap ve Series A değerlemesi <strong>taraflar arası müzakere</strong> ile belirlenir, bağımsız şirket hesaplamaz!
-                <br><br>
-                Bu hesaplayıcı sadece yaklaşık tahmin verir. Gerçek işlemler için mutlaka hukuki danışman ile görüşünüz.
+                <strong>⚠️ IMPORTANT WARNING:</strong> This calculator is greatly simplified! Real post-money SAFE calculations are much more complex: <br><br> <strong>The Actual Y Combinator Formula:</strong><br> • Company Capitalization = Capital Stock + Converting Securities + Options (issued &amp; promised) + Unissued Option Pool<br> • Safe Price = Post-Money Valuation Cap ÷ Company Capitalization<br> • SAFE Shares = Purchase Amount ÷ Safe Price<br> <br> <strong>🔥 Key point:</strong> The Post-Money Cap and the Series A valuation are set by <strong>negotiation between the parties</strong>; no independent firm calculates them! <br><br> This calculator gives only a rough estimate. For real transactions, always consult legal counsel.
             </div>
             
             <div class="demo-inputs">
                 <div class="input-group">
-                    <label for="investment">Yatırım Miktarı ($)</label>
+                    <label for="investment">Investment Amount ($)</label>
                     <input type="text" id="investment" value="1,000,000" placeholder="1,000,000">
                     <div class="input-shortcuts">
-                        <button onclick="setInvestment(100000)" class="shortcut-btn">100 bin</button>
-                        <button onclick="setInvestment(200000)" class="shortcut-btn">200 bin</button>
-                        <button onclick="setInvestment(300000)" class="shortcut-btn">300 bin</button>
-                        <button onclick="setInvestment(400000)" class="shortcut-btn">400 bin</button>
-                        <button onclick="setInvestment(500000)" class="shortcut-btn">500 bin</button>
-                        <button onclick="setInvestment(1000000)" class="shortcut-btn">1 Milyon</button>
+                        <button onclick="setInvestment(100000)" class="shortcut-btn">100K</button>
+                        <button onclick="setInvestment(200000)" class="shortcut-btn">200K</button>
+                        <button onclick="setInvestment(300000)" class="shortcut-btn">300K</button>
+                        <button onclick="setInvestment(400000)" class="shortcut-btn">400K</button>
+                        <button onclick="setInvestment(500000)" class="shortcut-btn">500K</button>
+                        <button onclick="setInvestment(1000000)" class="shortcut-btn">1M</button>
                     </div>
                 </div>
                 
                 <div class="input-group">
-                    <label for="cap">Post-Money Değerleme Üst Sınırı (Post-Money Cap) ($)</label>
+                    <label for="cap">Post-Money Valuation Cap ($)</label>
                     <input type="text" id="cap" value="10,000,000" placeholder="10,000,000">
                     <div class="input-shortcuts">
                         <button onclick="setCap(3000000)" class="shortcut-btn">3M</button>
@@ -3502,7 +3348,7 @@
                 </div>
                 
                 <div class="input-group">
-                    <label for="series-a">Seri A yatırım öncesi startup değerlemesi ($)</label>
+                    <label for="series-a">Startup valuation before the Series A investment ($)</label>
                     <input type="text" id="series-a" value="50,000,000" placeholder="50,000,000">
                     <div class="input-shortcuts">
                         <button onclick="setSeriesA(8000000)" class="shortcut-btn">8M</button>
@@ -3514,10 +3360,10 @@
                 </div>
                 
                 <div class="input-group">
-                    <label for="discount">İndirim (%)</label>
+                    <label for="discount">Discount (%)</label>
                     <input type="number" id="discount" value="0" min="0" max="50" placeholder="0">
                     <div class="input-shortcuts">
-                        <button onclick="setDiscount(0)" class="shortcut-btn">0% (sadece üst sınır)</button>
+                        <button onclick="setDiscount(0)" class="shortcut-btn">0% (cap only)</button>
                         <button onclick="setDiscount(10)" class="shortcut-btn">10%</button>
                         <button onclick="setDiscount(15)" class="shortcut-btn">15%</button>
                         <button onclick="setDiscount(20)" class="shortcut-btn">20%</button>
@@ -3527,20 +3373,20 @@
             
             <div style="text-align: center; margin: 30px 0;">
                 <button onclick="calculateOwnership()" class="calculate-btn">
-                    🧮 Sahipliği Hesapla
+                    🧮 Calculate Ownership
                 </button>
             </div>
             
             <div class="demo-result" id="result">
-                <div class="result-percentage">Sahiplik yüzdesini görmek için "Hesapla"ya tıklayın</div>
+                <div class="result-percentage">Click "Calculate" to see the ownership percentage</div>
             </div>
             </div>
         </div>
     </div>
 
     <!-- Back to Top Button -->
-    <button class="back-to-top" onclick="scrollToTop()" title="Sayfanın başına gidebilirsin">
-        ⬆️ Sayfanın başına gidebilirsin
+    <button class="back-to-top" onclick="scrollToTop()" title="Back to top">
+        ⬆️ Back to top
     </button>
 
     <script>
@@ -3674,34 +3520,34 @@
             let scenario;
             
             if (cap > 0 && discount > 0) {
-                // Hem üst sınır hem indirim - ikisinden daha iyisini kullan
+                // Both cap and discount: use whichever is better
                 const capConversion = investment / cap;
                 const discountConversion = investment / (seriesA * (1 - discount/100));
                 
                 if (capConversion > discountConversion) {
                     conversionValue = capConversion;
-                    scenario = `${formatNumber(cap)}$ post-money değerleme üst sınırı kullanılıyor (indirimden daha iyi)`;
+                    scenario = `$${formatNumber(cap)} post-money valuation cap applies (better than the discount)`;
                 } else {
                     conversionValue = discountConversion;
-                    scenario = `${formatNumber(seriesA)}$ değerlemesinde %${discount} indirim kullanılıyor (üst sınırdan daha iyi)`;
+                    scenario = `${discount}% discount applies at a $${formatNumber(seriesA)} valuation (better than the cap)`;
                 }
             } else if (cap > 0) {
-                // Sadece değerleme üst sınırı
+                // Valuation cap only
                 if (seriesA > cap) {
                     conversionValue = investment / cap;
-                    scenario = `${formatNumber(cap)}$ post-money değerleme üst sınırı kullanılıyor`;
+                    scenario = `$${formatNumber(cap)} post-money valuation cap applies`;
                 } else {
                     conversionValue = investment / seriesA;
-                    scenario = `${formatNumber(seriesA)}$ Series A değerlemesi kullanılıyor (üst sınır devreye girmedi)`;
+                    scenario = `$${formatNumber(seriesA)} Series A valuation applies (the cap did not come into play)`;
                 }
             } else if (discount > 0) {
                 // Sadece indirim
                 conversionValue = investment / (seriesA * (1 - discount/100));
-                scenario = `${formatNumber(seriesA)}$ değerlemesinde %${discount} indirim kullanılıyor`;
+                scenario = `${discount}% discount applies at a $${formatNumber(seriesA)} valuation`;
             } else {
-                // MFN - üst sınır yok, indirim yok
+                // MFN: no cap, no discount
                 conversionValue = investment / seriesA;
-                scenario = `MFN: ${formatNumber(seriesA)}$ Series A değerlemesinde dönüşüm`;
+                scenario = `MFN: conversion at the $${formatNumber(seriesA)} Series A valuation`;
             }
             
             const seedPercentage = (conversionValue * 100).toFixed(2);
@@ -3717,12 +3563,12 @@
                         <div style="display: flex; align-items: center; gap: 15px;">
                             <div style="background: #4dd0e1; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold;">🌱</div>
                             <div style="flex: 1;">
-                                <h3 style="color: #2c5282; font-size: 1.2rem; margin: 0 0 8px 0; font-weight: 600;">Tohum Öncesi Dönem</h3>
-                                <p style="color: #2d3748; margin: 0; font-size: 1rem;">${formatNumber(investment)}$ yatırımın sahiplik yüzdesi</p>
+                                <h3 style="color: #2c5282; font-size: 1.2rem; margin: 0 0 8px 0; font-weight: 600;">Pre-Seed Stage</h3>
+                                <p style="color: #2d3748; margin: 0; font-size: 1rem;">Ownership percentage of a $${formatNumber(investment)} investment</p>
                             </div>
                             <div style="background: rgba(255,255,255,0.9); padding: 15px 25px; border-radius: 15px; text-align: center; min-width: 120px;">
                                 <div style="font-size: 2rem; font-weight: 800; color: #2c5282; line-height: 1;">%${seedPercentage}</div>
-                                <div style="font-size: 0.9rem; color: #4a5568; margin-top: 4px;">Sahiplik</div>
+                                <div style="font-size: 0.9rem; color: #4a5568; margin-top: 4px;">Ownership</div>
                             </div>
                         </div>
                     </div>
@@ -3733,12 +3579,12 @@
                         <div style="display: flex; align-items: center; gap: 15px;">
                             <div style="background: #3b82f6; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold;">🚀</div>
                             <div style="flex: 1;">
-                                <h3 style="color: #1e3a8a; font-size: 1.2rem; margin: 0 0 8px 0; font-weight: 600;">Seri A Döneminde</h3>
-                                <p style="color: #2d3748; margin: 0; font-size: 1rem;">Birkaç yıl sonra ${formatNumber(investment)}$ yatırımın sahiplik yüzdesi</p>
+                                <h3 style="color: #1e3a8a; font-size: 1.2rem; margin: 0 0 8px 0; font-weight: 600;">At the Series A</h3>
+                                <p style="color: #2d3748; margin: 0; font-size: 1rem;">Ownership percentage of the $${formatNumber(investment)} investment a few years later</p>
                             </div>
                             <div style="background: rgba(255,255,255,0.9); padding: 15px 25px; border-radius: 15px; text-align: center; min-width: 120px;">
                                 <div style="font-size: 2rem; font-weight: 800; color: #1e3a8a; line-height: 1;">%${seriesAPercentage}</div>
-                                <div style="font-size: 0.9rem; color: #4a5568; margin-top: 4px;">Sahiplik</div>
+                                <div style="font-size: 0.9rem; color: #4a5568; margin-top: 4px;">Ownership</div>
                             </div>
                         </div>
                     </div>
@@ -3756,34 +3602,34 @@
             let scenario;
             
             if (cap > 0 && discount > 0) {
-                // Hem üst sınır hem indirim - ikisinden daha iyisini kullan
+                // Both cap and discount: use whichever is better
                 const capConversion = investment / cap;
                 const discountConversion = investment / (seriesA * (1 - discount/100));
                 
                 if (capConversion > discountConversion) {
                     conversionValue = capConversion;
-                    scenario = `${formatNumber(cap)}$ post-money değerleme üst sınırı kullanılıyor (indirimden daha iyi)`;
+                    scenario = `$${formatNumber(cap)} post-money valuation cap applies (better than the discount)`;
                 } else {
                     conversionValue = discountConversion;
-                    scenario = `${formatNumber(seriesA)}$ değerlemesinde %${discount} indirim kullanılıyor (üst sınırdan daha iyi)`;
+                    scenario = `${discount}% discount applies at a $${formatNumber(seriesA)} valuation (better than the cap)`;
                 }
             } else if (cap > 0) {
-                // Sadece değerleme üst sınırı
+                // Valuation cap only
                 if (seriesA > cap) {
                     conversionValue = investment / cap;
-                    scenario = `${formatNumber(cap)}$ post-money değerleme üst sınırı kullanılıyor`;
+                    scenario = `$${formatNumber(cap)} post-money valuation cap applies`;
                 } else {
                     conversionValue = investment / seriesA;
-                    scenario = `${formatNumber(seriesA)}$ Series A değerlemesi kullanılıyor (üst sınır devreye girmedi)`;
+                    scenario = `$${formatNumber(seriesA)} Series A valuation applies (the cap did not come into play)`;
                 }
             } else if (discount > 0) {
                 // Sadece indirim
                 conversionValue = investment / (seriesA * (1 - discount/100));
-                scenario = `${formatNumber(seriesA)}$ değerlemesinde %${discount} indirim kullanılıyor`;
+                scenario = `${discount}% discount applies at a $${formatNumber(seriesA)} valuation`;
             } else {
-                // MFN - üst sınır yok, indirim yok
+                // MFN: no cap, no discount
                 conversionValue = investment / seriesA;
-                scenario = `MFN: ${formatNumber(seriesA)}$ Series A değerlemesinde dönüşüm`;
+                scenario = `MFN: conversion at the $${formatNumber(seriesA)} Series A valuation`;
             }
             
             const seedPercentage = (conversionValue * 100).toFixed(2);
@@ -3799,12 +3645,12 @@
                         <div style="display: flex; align-items: center; gap: 15px;">
                             <div style="background: #4dd0e1; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold;">🌱</div>
                             <div style="flex: 1;">
-                                <h3 style="color: #2c5282; font-size: 1.2rem; margin: 0 0 8px 0; font-weight: 600;">Tohum Öncesi Dönem</h3>
-                                <p style="color: #2d3748; margin: 0; font-size: 1rem;">${formatNumber(investment)}$ yatırımın sahiplik yüzdesi</p>
+                                <h3 style="color: #2c5282; font-size: 1.2rem; margin: 0 0 8px 0; font-weight: 600;">Pre-Seed Stage</h3>
+                                <p style="color: #2d3748; margin: 0; font-size: 1rem;">Ownership percentage of a $${formatNumber(investment)} investment</p>
                             </div>
                             <div style="background: rgba(255,255,255,0.9); padding: 15px 25px; border-radius: 15px; text-align: center; min-width: 120px;">
                                 <div style="font-size: 2rem; font-weight: 800; color: #2c5282; line-height: 1;">%${seedPercentage}</div>
-                                <div style="font-size: 0.9rem; color: #4a5568; margin-top: 4px;">Sahiplik</div>
+                                <div style="font-size: 0.9rem; color: #4a5568; margin-top: 4px;">Ownership</div>
                             </div>
                         </div>
                     </div>
@@ -3815,12 +3661,12 @@
                         <div style="display: flex; align-items: center; gap: 15px;">
                             <div style="background: #3b82f6; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold;">🚀</div>
                             <div style="flex: 1;">
-                                <h3 style="color: #1e3a8a; font-size: 1.2rem; margin: 0 0 8px 0; font-weight: 600;">Seri A Döneminde</h3>
-                                <p style="color: #2d3748; margin: 0; font-size: 1rem;">Birkaç yıl sonra ${formatNumber(investment)}$ yatırımın sahiplik yüzdesi</p>
+                                <h3 style="color: #1e3a8a; font-size: 1.2rem; margin: 0 0 8px 0; font-weight: 600;">At the Series A</h3>
+                                <p style="color: #2d3748; margin: 0; font-size: 1rem;">Ownership percentage of the $${formatNumber(investment)} investment a few years later</p>
                             </div>
                             <div style="background: rgba(255,255,255,0.9); padding: 15px 25px; border-radius: 15px; text-align: center; min-width: 120px;">
                                 <div style="font-size: 2rem; font-weight: 800; color: #1e3a8a; line-height: 1;">%${seriesAPercentage}</div>
-                                <div style="font-size: 0.9rem; color: #4a5568; margin-top: 4px;">Sahiplik</div>
+                                <div style="font-size: 0.9rem; color: #4a5568; margin-top: 4px;">Ownership</div>
                             </div>
                         </div>
                     </div>

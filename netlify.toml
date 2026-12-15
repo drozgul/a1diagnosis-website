@@ -192,6 +192,25 @@
   status = 301
   force = true
 
+# The Turkish pages were removed on 2026-12-14 (the site is English-only). Old links go to the English page.
+[[redirects]]
+  from = "/presentation/presentation-tr.html"
+  to = "/presentation/presentation.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/presentation/presentation-mobile-tr.html"
+  to = "/presentation/presentation.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/presentation/slide-mustafa-ozgul.html"
+  to = "/presentation/slide-mustafa-ozgul-en.html"
+  status = 301
+  force = true
+
 # SPA fallback (must be last)
 [[redirects]]
   from = "/*"

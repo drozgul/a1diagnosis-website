@@ -94,29 +94,6 @@
             letter-spacing: 0.01em;
         }
 
-        /* Language toggle (EN / TR) */
-        .lang-toggle {
-            display: flex;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 8px;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
-        .lang-btn {
-            padding: 4px 12px;
-            border: none;
-            background: #f8fafc;
-            font-size: 12px;
-            font-weight: 700;
-            color: #64748b;
-            cursor: pointer;
-            font-family: inherit;
-            letter-spacing: 0.02em;
-            transition: background 0.15s, color 0.15s;
-        }
-        .lang-btn:not(:last-child) { border-right: 1.5px solid #e2e8f0; }
-        .lang-btn.active { background: #0284c7; color: #ffffff; }
-        .lang-btn:not(.active):hover { background: #eef2f6; }
 
         /* ================================================
            HEADER
@@ -965,10 +942,6 @@
             </svg>
             <span data-i18n="nav_back">Back to A1 Diagnosis</span>
         </a>
-        <div class="lang-toggle" role="group" aria-label="Language / Dil">
-            <button type="button" class="lang-btn" id="lang-en" onclick="setLang('en')">EN</button>
-            <button type="button" class="lang-btn" id="lang-tr" onclick="setLang('tr')">TR</button>
-        </div>
     </nav>
 
     <!-- Hero header -->
@@ -1180,7 +1153,7 @@
 // Sex-Aware Bayesian Predictor (Pure JavaScript, schema v3)
 // =====================================================
 
-// ===================== i18n (EN / TR) =====================
+// ===================== i18n =====================
 const I18N = {
   en: {
     nav_back: "Back to A1 Diagnosis",
@@ -1282,106 +1255,6 @@ const I18N = {
     metric_anchor: "anchor",
     metric_cascade_title: "Cascade model: conditioned on the known {anchor} weight. Trained on n={n} patients who had that measurement (fewer than baseline), and automatically selected only because its validated error is lower.",
   },
-  tr: {
-    nav_back: "A1 Diagnosis'e Dön",
-    hdr_eyebrow: "Bariatrik Cerrahi Analitiği",
-    hdr_title: "Ameliyat Sonrası <strong>Kilo Tahmini</strong>",
-    hdr_subtitle: "Laparoskopik Sleeve Gastrektomi sonrası kilo kaybı seyri; beş klinik zaman noktasında kalibre edilmiş %95 tahmin aralıklarıyla — cinsiyet girildiğinde cinsiyete duyarlı, bilinen herhangi bir ameliyat sonrası kilo ile daha da hassaslaştırın.",
-    hdr_stat_cohort: "Cinsiyeti Kayıtlı Hasta",
-    hdr_stat_algo: "ML Algoritması",
-    hdr_stat_calibrated: "Kalibre",
-    hdr_stat_intervals: "%95 Aralık",
-    hdr_stat_12mo: "12 Ay",
-    hdr_stat_range: "Tahmin Aralığı",
-    disclaimer: "<strong>Yalnızca araştırma aracı.</strong> Tahminler, kalibre edilmiş %95 tahmin aralıklarına sahip istatistiksel kestirimlerdir ve klinik değerlendirmenin yerini almamalıdır. Cinsiyet girildiğinde cinsiyete özgü, girilmediğinde cinsiyetten bağımsız bir model kullanılır.",
-    form_title: "Hasta Bilgilerini Girin",
-    form_sex: "Cinsiyet",
-    sex_female: "Kadın",
-    sex_male: "Erkek",
-    sex_unspecified: "Belirtilmemiş",
-    form_sex_hint: "İsteğe bağlı — Kadın veya Erkek seçilirse cinsiyete özgü, seçilmezse cinsiyetten bağımsız bir model kullanılır.",
-    form_age: "Yaş",
-    form_age_unit: "(yıl)",
-    form_age_hint: "Eğitim aralığı: 12 – 73 yıl",
-    ph_age: "örn. 42",
-    form_height: "Boy",
-    form_height_hint: "Eğitim aralığı: 137 – 205 cm",
-    ph_height_cm: "örn. 170",
-    ph_ft: "ft",
-    ph_in: "inç",
-    form_weight: "Ameliyat Öncesi Kilo",
-    form_weight_hint: "Eğitim aralığı: 72 – 276 kg",
-    ph_weight: "örn. 120",
-    cascade_toggle: "+ Bilinen ameliyat sonrası kiloları ekle",
-    cascade_optional: "(isteğe bağlı)",
-    cascade_hint: "Hastanın bu ziyaretlerden herhangi birindeki kilosunu zaten biliyorsanız, o noktayı sabitlemek ve sonraki tahminleri keskinleştirmek için girin (kademeli model). Birimler yukarıdaki kilo seçicisini izler",
-    cascade_w1: "1. aydaki gerçek kilo",
-    cascade_w3: "3. aydaki gerçek kilo",
-    cascade_w6: "6. aydaki gerçek kilo",
-    ph_optional: "isteğe bağlı",
-    btn_loading: "Model Yükleniyor…",
-    btn_predict: "Kilo Seyrini Tahmin Et",
-    btn_error: "Model Yüklenemedi",
-    perf_title: "Model Performansı — 5 Katlı ÇD",
-    perf_sub_baseline: "Cinsiyete duyarlı temel modeller",
-    perf_sub_sexaware: "Cinsiyete duyarlı temel modeller (cinsiyet girildi)",
-    perf_sub_sexoptional: "Cinsiyetten bağımsız temel modeller (cinsiyet girilmedi)",
-    perf_sub_cascade: "Bu tahmin için kullanılan modeller (kademeli etkin)",
-    chart_title: "Tahmini Kilo Seyri",
-    chart_subtitle: "Ameliyat öncesinden ameliyat sonrası 12. aya kadar",
-    chart_ci_badge: "Kalibre %95 TA",
-    chart_ci_title: "Tahmin aralıkları, sabit bir ±1.96σ yerine, ayrılan hastaların ~%95'inin bant içinde kalmasını sağlayacak şekilde (her zaman noktası için) ampirik olarak kalibre edilmiş çarpanlar kullanır.",
-    chart_ph: "Tahmin oluşturmak için hasta bilgilerini girin",
-    chart_ph_sub: "Güven aralıklarıyla birlikte kilo seyri burada görünecek",
-    chart_loading: "Tahminler hesaplanıyor…",
-    results_section: "Her Zaman Noktasında Tahmini Kilo",
-    footer_research: "<strong>Yalnızca Araştırma Aracı:</strong> Bu tahmin aracı, geriye dönük klinik veriler üzerinde eğitilmiş Bayesian makine öğrenmesi modellerine dayanır. Cinsiyet girildiğinde cinsiyete duyarlı, girilmediğinde cinsiyetten bağımsız model kullanılır. Tahminler, kalibre edilmiş %95 tahmin aralıklarına sahip kestirimlerdir ve klinik değerlendirmenin yerini almamalıdır. Yalnızca araştırma ve eğitim amaçlıdır.",
-    footer_reference_label: "Kaynak:",
-    footer_home: "Ana Sayfa",
-    t_1_week: "1 Hafta",
-    t_1_month: "1 Ay",
-    t_3_month: "3 Ay",
-    t_6_month: "6 Ay",
-    t_12_month: "12 Ay",
-    alert_sex: "Lütfen Cinsiyet seçin (Kadın veya Erkek) — modeller cinsiyete özgüdür.",
-    alert_fill: "Lütfen yaş, boy ve ameliyat öncesi kiloyu girin.",
-    alert_age: "Lütfen geçerli bir yaş girin (10-90 yıl).",
-    alert_height: "Lütfen geçerli bir boy girin.",
-    alert_weight: "Lütfen geçerli bir kilo girin.",
-    alert_cascade_range: "Girilen {tp} kilosu aralık dışı görünüyor — lütfen kontrol edin.",
-    warn_above_preop: "{tp} kilosu ameliyat öncesi kilonun üzerinde",
-    warn_above_prev: "{tp} kilosu daha önceki bir ziyaretten daha yüksek",
-    warn_age_range: "yaş {v} yıl, eğitim aralığının dışında ({min}–{max})",
-    warn_height_range: "boy {v} cm, eğitim aralığının dışında ({min}–{max})",
-    warn_weight_range: "ameliyat öncesi kilo {v} kg, eğitim aralığının dışında ({min}–{max})",
-    warn_caution: "Lütfen dikkatli yorumlayın:",
-    warn_extrapolation: "Eğitim dağılımının dışındaki tahminler dışdeğerlemedir (ekstrapolasyon) ve daha az güvenilir olabilir.",
-    card_measured: "Ölçülen",
-    card_cascade: "Kademeli",
-    card_entered: "Girilen ölçüm",
-    card_ci: "%95 TA:",
-    chart_preop: "Ameliyat Öncesi",
-    chart_legend: "Tahmini Kilo",
-    chart_tt_upper: "Üst TA:",
-    chart_tt_lower: "Alt TA:",
-    chart_y: "Kilo",
-    chart_x: "Ameliyattan Sonraki Süre",
-    clin_prebmi: "Ameliyat Öncesi VKİ",
-    clin_postbmi: "Tahmini 12. Ay VKİ",
-    clin_ewl: "12. Ayda %EWL",
-    clin_ewl_sub: "VKİ 25'e göre",
-    clin_ibw: "İdeal Vücut Ağırlığı",
-    clin_male: "erkek",
-    clin_female: "kadın",
-    clin_ibw_sub: "(Devine, tahmini)",
-    clin_ibw_title: "Devine formülü ile cinsiyete özgü tahmin. En iyi ≥ 5 ft (152 cm) boylar için doğrulanmıştır; çok kısa boylu hastalarda sonuçları yaklaşık olarak değerlendirin.",
-    clin_ibw_na: "cinsiyet seçin",
-    clin_na: "Yok",
-    metric_measured: "Ölçülen",
-    metric_entered: "girilen değer",
-    metric_anchor: "çıpa",
-    metric_cascade_title: "Kademeli model: bilinen {anchor} kilosuna göre koşullandırılmıştır. Bu ölçüme sahip n={n} hasta üzerinde eğitilmiştir (temel modelden daha az) ve yalnızca doğrulanmış hatası daha düşük olduğu için otomatik seçilmiştir.",
-  }
 };
 
 let LANG = 'en';
@@ -1404,13 +1277,9 @@ function applyStaticI18n() {
 }
 
 function setLang(lang) {
-  if (lang !== 'en' && lang !== 'tr') lang = 'en';
+  lang = 'en';   // the tool is English-only
   LANG = lang;
-  try { localStorage.setItem('a1_lang', lang); } catch (e) {}
   document.documentElement.lang = lang;
-  const be = document.getElementById('lang-en'), bt = document.getElementById('lang-tr');
-  if (be) be.classList.toggle('active', lang === 'en');
-  if (bt) bt.classList.toggle('active', lang === 'tr');
   applyStaticI18n();
   const btn = document.getElementById('predictBtn');
   if (btn) btn.textContent = tr(btnState === 'ready' ? 'btn_predict' : btnState === 'error' ? 'btn_error' : 'btn_loading');
@@ -1429,12 +1298,7 @@ function setLang(lang) {
 }
 
 function initLang() {
-  let lang = 'en';
-  try {
-    lang = localStorage.getItem('a1_lang')
-        || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en');
-  } catch (e) {}
-  setLang(lang);
+  setLang('en');
 }
 // =====================================================
 
