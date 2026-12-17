@@ -11,7 +11,7 @@
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Post-Op Weight Prediction Tool">
-    <meta property="og:description" content="Sex-aware Bayesian weight prediction after Sleeve Gastrectomy, with calibrated 95% intervals and optional cascade refinement from known post-op weights.">
+    <meta property="og:description" content="Sex-aware Bayesian weight prediction after Sleeve Gastrectomy, with calibrated 95% intervals and the option to lock in any known post-op weight.">
     <meta property="og:image" content="https://a1diagnosis.com/Logo_Proactive.png">
 
     <!-- Google tag (gtag.js) -->
@@ -64,6 +64,17 @@
             z-index: 200;
         }
 
+        .nav-badge {
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
         .back-link {
             color: #5a6a7a;
             text-decoration: none;
@@ -82,18 +93,6 @@
             height: 14px;
             flex-shrink: 0;
         }
-
-        .nav-badge {
-            background: #f0fdf4;
-            color: #15803d;
-            border: 1px solid #bbf7d0;
-            padding: 4px 12px;
-            border-radius: 100px;
-            font-size: 11.5px;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-        }
-
 
         /* ================================================
            HEADER
@@ -683,6 +682,63 @@
             position: relative;
         }
 
+        /* ---- Chart-mode switch (7.3): sits outside the chart box, top right ---- */
+        .chart-block { display: flex; flex-direction: column; gap: 10px; }
+        .chart-mode-bar { display: flex; justify-content: flex-end; }
+        .chart-mode-switch {
+            display: inline-flex;
+            background: #f1f5f9;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 100px;
+            padding: 3px;
+            gap: 2px;
+        }
+        .chart-mode-btn {
+            font: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            background: transparent;
+            border: 0;
+            border-radius: 100px;
+            padding: 6px 14px;
+            cursor: pointer;
+        }
+        .chart-mode-btn:hover { color: #0f172a; }
+        .chart-mode-btn.active {
+            background: #ffffff;
+            color: #0284c7;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+        }
+        .chart-mode-btn:focus-visible { outline: 2px solid #0284c7; outline-offset: 1px; }
+        /* Percentile view is taller, like a growth chart */
+        .chart-panel.pct .chart-wrap { height: 640px; }
+        .pct-note {
+            display: none;
+            padding: 0 28px 20px;
+            font-size: 12.5px;
+            color: #475569;
+            line-height: 1.6;
+        }
+        .chart-panel.pct .pct-note.on { display: block; }
+        .pct-note .pct-hint { color: #94a3b8; }
+        .pct-note .pct-meas { color: var(--pat, #ff2d95); font-weight: 600; }
+        .pct-note .pct-keys { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 8px; }
+        .pct-note .pct-key { display: inline-flex; align-items: center; gap: 6px; color: #475569; }
+        .pct-note .pct-toggles { margin-left: auto; display: inline-flex; gap: 8px; }
+        .pct-note .pct-tog { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 12px; font-weight: 600;
+            color: #94a3b8; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 100px; padding: 4px 12px; cursor: pointer; }
+        .pct-note .pct-tog.on { color: #334155; background: #ffffff; border-color: #cbd5e1; }
+        .pct-note .pct-tog:not(.on) { text-decoration: line-through; }
+        .pct-note .pct-tog:hover { border-color: #94a3b8; }
+        .pct-note .pct-tog-mark { width: 16px; height: 0; border-top: 2px solid #94a3b8; position: relative; }
+        .pct-note .pct-tog-mark.pat { border-color: var(--pat, #ff2d95); }
+        .pct-note .pct-tog-mark.pat::after { content: ''; position: absolute; left: 5px; top: -4px; width: 6px; height: 6px; border-radius: 50%; background: var(--pat, #ff2d95); }
+        .pct-note .pct-tog-mark.lin { border-top-style: dashed; }
+        .pct-note .pct-tog:not(.on) .pct-tog-mark { opacity: 0.4; }
+        @media print { .pct-note .pct-toggles { display: none; } }
+        .pct-note .pct-sw { width: 22px; height: 12px; border-radius: 3px; border: 1px solid #cbd5e1; display: inline-block; }
+
         /* ---- Out-of-range advisory ---- */
         .range-warning {
             background: #fffbeb;
@@ -746,6 +802,22 @@
         .results-strip {
             display: none;
         }
+
+        /* 7.5.2: percentile view shows the percentile table instead of the cards */
+        body.pct-mode #resultsStripWrapper { display: none !important; }
+        #pctStripWrapper { display: none; }
+        body.pct-mode #pctStripWrapper.ready { display: block; }
+        .pct-table-card { background: #fff; border: 1.5px solid #e8edf2; border-radius: 16px; overflow-x: auto; }
+        .pct-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+        .pct-table th, .pct-table td { padding: 9px 14px; text-align: center; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+        .pct-table thead th { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #94a3b8; background: #f8fafc; }
+        .pct-table tbody th { text-align: left; font-weight: 600; color: #475569; }
+        .pct-table td { color: #334155; }
+        .pct-table .pct-sw { width: 14px; height: 10px; border-radius: 3px; border: 1px solid #cbd5e1; display: inline-block; margin-right: 8px; vertical-align: -1px; }
+        .pct-table tr.p50 th, .pct-table tr.p50 td { font-weight: 700; color: #15803d; background: rgba(34, 197, 94, 0.08); }
+        .pct-table tr.pat th, .pct-table tr.pat td { color: var(--pat, #ff2d95); font-weight: 700; border-bottom: none; background: linear-gradient(180deg, var(--pat-bg1, #fff5fa) 0%, var(--pat-bg2, #ffe3f1) 100%); }
+        .pct-table tr.pat td small { display: block; font-weight: 600; font-size: 11px; color: var(--pat, #ff2d95); }
+        .pct-table tbody tr:last-child th, .pct-table tbody tr:last-child td { border-bottom: none; }
 
         .results-strip-header {
             display: flex;
@@ -827,18 +899,27 @@
             font-weight: 500;
             line-height: 1.4;
         }
+        /* In normal flow, NOT absolutely positioned. The badge used to sit at
+           top:8px right:8px and overlapped the timepoint label whenever the
+           label and badge were both wide -- which is the normal case in Turkish
+           ("OLCULEN" over "1 AY", "KADEMELI" over "3 AY"). Sitting on its own
+           line above the label, it cannot collide at any text length, in any
+           language. Cards without a badge render an invisible placeholder so
+           every card in the row keeps the same height and baseline. */
         .result-badge {
-            position: absolute;
-            top: 8px; right: 8px;
+            display: inline-block;
+            max-width: 100%;
             font-size: 8px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            padding: 2px 5px;
+            padding: 2px 6px;
             border-radius: 5px;
+            margin-bottom: 6px;
         }
         .result-badge.casc { background: #dcfce7; color: #15803d; }
         .result-badge.meas { background: #ede9fe; color: #6d28d9; }
+        .result-badge.placeholder { visibility: hidden; }
 
         /* ================================================
            FOOTER
@@ -866,6 +947,7 @@
         ================================================ */
         @media print {
             .nav-bar { display: none; }
+            .chart-mode-bar { display: none; }
             body { background: white; }
             .form-panel { position: static; }
             .chart-panel,
@@ -901,6 +983,7 @@
             .chart-placeholder {
                 height: 320px;
             }
+            .chart-panel.pct .chart-wrap { height: 480px; }
 
             .header-stats {
                 gap: 20px;
@@ -949,11 +1032,11 @@
         <div class="header-content">
             <div class="header-eyebrow" data-i18n="hdr_eyebrow">Bariatric Surgery Analytics</div>
             <h1 data-i18n-html="hdr_title">Post-Operative <strong>Weight Prediction</strong></h1>
-            <div class="header-subtitle" data-i18n="hdr_subtitle">Sex-aware weight-loss trajectory after Laparoscopic Sleeve Gastrectomy, with calibrated 95% intervals at five clinical timepoints &mdash; refine further with any known post-op weight.</div>
+            <div class="header-subtitle" data-i18n="hdr_subtitle">Sex-aware weight-loss trajectory after Laparoscopic Sleeve Gastrectomy, with calibrated 95% intervals at five clinical timepoints &mdash; lock in any known post-op weight exactly.</div>
             <div class="header-stats">
                 <div class="header-stat">
-                    <div class="header-stat-value" id="statCohort">502</div>
-                    <div class="header-stat-label" data-i18n="hdr_stat_cohort">Sex-Recorded Patients</div>
+                    <div class="header-stat-value" id="statCohort">2,302</div>
+                    <div class="header-stat-label" data-i18n="hdr_stat_cohort">Patient Cohort</div>
                 </div>
                 <div class="header-stat-divider"></div>
                 <div class="header-stat">
@@ -980,7 +1063,7 @@
             <svg class="disclaimer-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
             </svg>
-            <span data-i18n-html="disclaimer"><strong>Research tool only.</strong> Predictions are statistical estimates with calibrated 95% intervals and must not replace clinical judgement. Sex-aware models are trained on the 502 patients with recorded sex from a 2,014-patient cohort.</span>
+            <span data-i18n-html="disclaimer"><strong>Research tool only.</strong> Predictions are statistical estimates with calibrated 95% prediction intervals and must not replace clinical judgement. The model was developed and internally validated in 2,302 patients from a single center and has not yet been externally validated.</span>
         </div>
     </div>
 
@@ -1006,18 +1089,15 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 10l6-6m0 0h-5m5 0v5"/></svg>
                                 <span data-i18n="sex_male">Male</span>
                             </button>
-                            <button type="button" class="sex-btn unspecified" data-sex="unspecified" role="radio" aria-checked="false" onclick="setSex('unspecified')">
-                                <span data-i18n="sex_unspecified">Not specified</span>
-                            </button>
                         </div>
-                        <div class="form-hint" data-i18n="form_sex_hint">Optional &mdash; a sex-specific model is used when you pick Female or Male; otherwise a sex-neutral model is used.</div>
+                        <div class="form-hint" data-i18n="form_sex_hint">Required &mdash; the prediction model includes sex.</div>
                     </div>
 
                     <!-- Age -->
                     <div class="form-group">
                         <label class="form-label" for="age"><span data-i18n="form_age">Age</span> <span class="unit-hint" data-i18n="form_age_unit">(years)</span> <span class="req-star">*</span></label>
-                        <input type="number" id="age" class="form-input" data-i18n-ph="ph_age" placeholder="e.g. 42" min="12" max="80" step="1">
-                        <div class="form-hint" data-i18n="form_age_hint">Training range: 12 &ndash; 73 years</div>
+                        <input type="number" id="age" class="form-input" data-i18n-ph="ph_age" placeholder="e.g. 42" min="18" max="80" step="1">
+                        <div class="form-hint" data-i18n="form_age_hint">Training range: 18 &ndash; 75 years</div>
                     </div>
 
                     <!-- Height -->
@@ -1047,17 +1127,21 @@
                             <button class="unit-btn" data-unit="lbs" role="radio" aria-checked="false" onclick="setWeightUnit('lbs')">lbs</button>
                         </div>
                         <input type="number" id="weight" class="form-input" data-i18n-ph="ph_weight" placeholder="e.g. 120" min="50" max="300" step="0.1">
-                        <div class="form-hint" data-i18n="form_weight_hint">Training range: 72 &ndash; 276 kg</div>
+                        <div class="form-hint" data-i18n="form_weight_hint">Training range: 68.9 &ndash; 278 kg</div>
                     </div>
 
                     <!-- Optional cascade inputs -->
                     <div class="form-group" style="margin-bottom:8px;">
-                        <button type="button" class="cascade-toggle" id="cascadeToggle" aria-expanded="false" aria-controls="cascadeBody" onclick="toggleCascade()">
+                        <button type="button" class="cascade-toggle open" id="cascadeToggle" aria-expanded="true" aria-controls="cascadeBody" onclick="toggleCascade()">
                             <span><span data-i18n="cascade_toggle">+ Add known post-op weights</span> <span style="color:#94a3b8;font-weight:500;" data-i18n="cascade_optional">(optional)</span></span>
                             <svg class="chev" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
                         </button>
-                        <div class="cascade-body" id="cascadeBody">
-                            <div class="cascade-hint"><span data-i18n="cascade_hint">If you already know the patient's weight at any of these visits, enter it to lock that point and sharpen the later predictions (cascade model). Units follow the weight selector above</span> (<span id="cascadeUnitLabel">kg</span>).</div>
+                        <div class="cascade-body open" id="cascadeBody">
+                            <div class="cascade-hint"><span data-i18n="cascade_hint">If you already know the patient's weight at any of these visits, enter it to lock that point. Units follow the weight selector above</span> (<span id="cascadeUnitLabel">kg</span>).</div>
+                            <div class="cascade-field">
+                                <label for="w_1week" data-i18n="cascade_w0">Actual weight at 1 week</label>
+                                <input type="number" id="w_1week" class="form-input" data-i18n-ph="ph_optional" placeholder="optional" min="40" max="300" step="0.1">
+                            </div>
                             <div class="cascade-field">
                                 <label for="w_1month" data-i18n="cascade_w1">Actual weight at 1 month</label>
                                 <input type="number" id="w_1month" class="form-input" data-i18n-ph="ph_optional" placeholder="optional" min="40" max="300" step="0.1">
@@ -1066,9 +1150,13 @@
                                 <label for="w_3month" data-i18n="cascade_w3">Actual weight at 3 months</label>
                                 <input type="number" id="w_3month" class="form-input" data-i18n-ph="ph_optional" placeholder="optional" min="40" max="300" step="0.1">
                             </div>
-                            <div class="cascade-field" style="margin-bottom:4px;">
+                            <div class="cascade-field">
                                 <label for="w_6month" data-i18n="cascade_w6">Actual weight at 6 months</label>
                                 <input type="number" id="w_6month" class="form-input" data-i18n-ph="ph_optional" placeholder="optional" min="40" max="300" step="0.1">
+                            </div>
+                            <div class="cascade-field" style="margin-bottom:4px;">
+                                <label for="w_12month" data-i18n="cascade_w12">Actual weight at 12 months</label>
+                                <input type="number" id="w_12month" class="form-input" data-i18n-ph="ph_optional" placeholder="optional" min="40" max="300" step="0.1">
                             </div>
                         </div>
                     </div>
@@ -1090,13 +1178,20 @@
             <!-- RIGHT: Chart + clinical strip + result cards -->
             <div class="results-col">
 
-                <div class="chart-panel">
+                <div class="chart-block">
+                <div class="chart-mode-bar" id="chartModeBar">
+                    <div class="chart-mode-switch" role="radiogroup" aria-label="Chart view">
+                        <button type="button" class="chart-mode-btn active" id="modeInterval" role="radio" aria-checked="true" onclick="setChartMode('interval')" data-i18n="chart_mode_interval">Prediction Interval</button>
+                        <button type="button" class="chart-mode-btn" id="modePercentile" role="radio" aria-checked="false" onclick="setChartMode('percentile')" data-i18n="chart_mode_percentile">Percentile Prediction</button>
+                    </div>
+                </div>
+                <div class="chart-panel" id="chartPanel">
                     <div class="chart-panel-header">
                         <div>
-                            <div class="chart-panel-title" data-i18n="chart_title">Predicted Weight Trajectory</div>
-                            <div class="chart-panel-subtitle" data-i18n="chart_subtitle">Pre-operative through 12 months post-surgery</div>
+                            <div class="chart-panel-title" id="chartTitle" data-i18n="chart_title">Predicted Weight Trajectory</div>
+                            <div class="chart-panel-subtitle" id="chartSubtitle" data-i18n="chart_subtitle">Pre-operative through 12 months post-surgery</div>
                         </div>
-                        <span class="chart-ci-badge" data-i18n="chart_ci_badge" data-i18n-title="chart_ci_title" title="Prediction intervals use empirically-calibrated multipliers (per timepoint) tuned so that ~95% of held-out patients fall within the band — rather than a fixed &plusmn;1.96&sigma;.">Calibrated 95% PI</span>
+                        <span class="chart-ci-badge" id="chartBadge" data-i18n="chart_ci_badge" data-i18n-title="chart_ci_title" title="Prediction intervals scale with the patient: each bound is a calibrated percentage of that patient&#39;s own pre-operative weight, measured leave-one-out so that ~95% of unseen patients fall within the band.">Calibrated 95% Prediction Interval</span>
                     </div>
 
                     <div class="chart-placeholder" id="placeholder">
@@ -1117,6 +1212,17 @@
                     <div class="chart-wrap" id="chartContainer">
                         <canvas id="predictionChart"></canvas>
                     </div>
+                    <div class="pct-note" id="pctNote"></div>
+                </div>
+
+                </div><!-- /chart-block -->
+
+                <!-- 7.5.2: percentile values (kg) per timepoint; replaces the cards in the percentile view -->
+                <div class="results-strip pct-strip" id="pctStripWrapper">
+                    <div class="results-strip-header">
+                        <div class="section-label" style="margin-bottom:0;" data-i18n="pct_table_title">Weight Percentiles at Each Timepoint</div>
+                    </div>
+                    <div class="pct-table-card"><table class="pct-table" id="pctTable"></table></div>
                 </div>
 
                 <!-- Out-of-range / plausibility advisory -->
@@ -1142,40 +1248,52 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <span data-i18n-html="footer_research"><strong>Research Tool Only:</strong> This prediction tool is based on sex-aware Bayesian machine-learning models trained on retrospective clinical data. Predictions are estimates with calibrated confidence intervals and should not replace clinical judgment. For research and educational purposes only.</span><br><br>
+        <span data-i18n-html="footer_research"><strong>Research Tool Only:</strong> This prediction tool uses sex-aware Bayesian ridge regression models developed on retrospective single-center data from 2,302 patients who underwent laparoscopic sleeve gastrectomy. Predictions are estimates with calibrated 95% prediction intervals and should not replace clinical judgment. For research and educational purposes only.</span><br><br>
         <strong data-i18n="footer_reference_label">Reference:</strong> Kankaya B, Buyukasik S, Altundal YE, Ozgul M, Etemad A.<br>
         <em>Weight Loss Dynamics After Laparoscopic Sleeve Gastrectomy: A Retrospective Single Center Analysis</em>. Sci Rep. 2025;15(1):8771.<br><br>
         &copy; 2025 A1 Diagnosis &nbsp;&middot;&nbsp; <a href="/" data-i18n="footer_home">Home</a>
     </footer>
 
+<!-- Model data embedded so the page runs from file:// with no web server.
+     Chrome treats every local file as its own origin, so fetch() of a sibling
+     JSON is blocked by CORS and the page showed "Error Loading Model".
+     This block is generated from webpage/models_bayesian.json -- edit that
+     file and re-embed; never hand-edit the JSON below. validate_webpage.py
+     fails if the two ever disagree. -->
+<script id="model-data" type="application/json">
+{"anchored_rejected":[],"anchors":{"12_month":["1_month","3_month","6_month"],"1_month":["1_week"],"1_week":[],"3_month":["1_month"],"6_month":["1_month","3_month"]},"anchors_sex_optional":{"12_month":["1_month","3_month","6_month"],"1_month":["1_week"],"1_week":[],"3_month":["1_month"],"6_month":["1_month","3_month"]},"data_ranges":{"age":{"max":75.0,"min":18.0},"height":{"max":205.0,"min":137.0},"weight":{"max":278.0,"min":68.9}},"deliverable":"standalone_webpage","deployment_note":"Generated by build_website_model.py from Version 15.0 artifacts. Anchored (cascade) models are exported by the pipeline only when they beat the deployed baseline on their own subset AND the paired 95% CI of the gain excludes 0. 0 candidate(s) were withheld under that gate.","model_type":"BayesianRidge","n_analytic":2302,"n_cohort":2302,"n_total":2625,"notes":{"anchored_exported":14,"anchored_gate":"anchored_mae \u003c deployed_baseline_mae_on_subset AND paired_gain_ci95[0] > 0","anchored_rejected":0,"baseline_comparator":"deployed_baseline_mae_on_subset = full-cohort baseline model, out-of-fold under the same CV protocol, scored only on the anchor subset members; each member predicted by a fold model trained without them.","prediction":"Point estimate uses the unscaled closed form: intercept + sum(coef_list[i] * x[i]). The interval uses the model's 'interval' block: low = point + q_low_pct * preop_weight_kg / 100, high = point + q_high_pct * preop_weight_kg / 100. The two tails are leave-one-out finite-sample conformal quantiles of the model's own misses, each expressed as a percentage of that patient's pre-operative weight, so the interval widens with the patient. Coverage is marginally valid under exchangeability; even coverage across pre-operative weight strata is an empirical result, not a guarantee. residual_std and ci_mult_95 are retained for comparison with Version 10.0 and are no longer used to draw the interval."},"schema_version":"2.2.02","sex_encoding":{"female":0,"male":1},"sex_optional_available":true,"sex_required":false,"source_pipeline":"Version 15.0 (deployed_models.json schema 13.02)","targets":{"12_month":{"anchored":{"1_month":{"anchor":"1_month","ci_mult_95":1.8420777147813083,"coef_list":[0.29681394339111866,0.12940515183567902,0.0020966290133876187,0.8524638125313233,0.547424874773399],"coef_standardized":{"age":3.250981762747113,"anchor_weight_kg":13.635382331748254,"height_cm":1.1641278550803393,"preop_weight_kg":0.05620769264587011,"sex":0.37840220868698937},"coef_unscaled":{"age":0.29681394339111866,"anchor_weight_kg":0.547424874773399,"height_cm":0.12940515183567902,"preop_weight_kg":0.0020966290133876187,"sex":0.8524638125313233},"features":["age","height_cm","preop_weight_kg","sex","anchor_weight_kg"],"intercept":-17.829803197802818,"interval":{"0.80":{"q_high_pct":8.109001331541466,"q_low_pct":-8.36428634508017},"0.95":{"q_high_pct":13.007177868197546,"q_low_pct":-12.927406536083714},"calibration":"leave-one-out finite-sample conformal quantiles","n":541,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.56,"deployed_baseline_mae_on_subset":6.8331,"mae":6.6034,"mae_ci95":[6.1189,7.0762],"n":541,"paired_gain_ci95":[0.0773,0.3838],"paired_gain_kg":0.2297,"r2":0.754,"rmse":8.6571},"model_alpha":0.013663081959665372,"model_sigma":[[0.14803967585666067,0.05080881133946388,0.07810456964645224,-0.029870160103401436,-0.10326126291699526],[0.05080881133946388,0.2885032300964601,-0.18474390032725366,-0.1573899314394216,0.11637730292887462],[0.07810456964645222,-0.18474390032725363,5.147653216194099,-0.10981451711264151,-4.931787934809896],[-0.029870160103401436,-0.1573899314394216,-0.10981451711264152,0.28320470615742516,0.03906018036796697],[-0.10326126291699525,0.11637730292887459,-4.931787934809896,0.039060180367966976,4.928580747604412]],"residual_std":8.647279245099211,"scaler_mean":[38.12199630314233,167.0177449168207,124.07707948243993,0.2698706099815157,110.92846580406655],"scaler_scale":[10.952928038367855,8.995993115935367,26.80860194482036,0.44389240120745327,24.908225694699176]},"3_month":{"anchor":"3_month","ci_mult_95":2.0192795243682307,"coef_list":[0.2330469945647452,0.1295817225633541,-0.030589454152300685,1.9429289963883516,0.6437100311192078],"coef_standardized":{"age":2.5188146883919917,"anchor_weight_kg":14.659468584089247,"height_cm":1.1714802342554587,"preop_weight_kg":-0.8180791627642767,"sex":0.8574690800900734},"coef_unscaled":{"age":0.2330469945647452,"anchor_weight_kg":0.6437100311192078,"height_cm":0.1295817225633541,"preop_weight_kg":-0.030589454152300685,"sex":1.9429289963883516},"features":["age","height_cm","preop_weight_kg","sex","anchor_weight_kg"],"intercept":-14.490655522869261,"interval":{"0.80":{"q_high_pct":7.723631475334482,"q_low_pct":-7.630116068016276},"0.95":{"q_high_pct":12.893797587522823,"q_low_pct":-12.623051356079158},"calibration":"leave-one-out finite-sample conformal quantiles","n":517,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.23,"deployed_baseline_mae_on_subset":6.8285,"mae":6.2742,"mae_ci95":[5.8222,6.7477],"n":517,"paired_gain_ci95":[0.3072,0.8073],"paired_gain_kg":0.5544,"r2":0.7795,"rmse":8.2208},"model_alpha":0.015156974492288157,"model_sigma":[[0.1458140835075485,0.045411214210601916,0.11786125194138597,-0.032243727233260536,-0.14213970205654552],[0.04541121421060192,0.2669896853579374,-0.12060456131338863,-0.14046530672415813,0.05277847739750789],[0.11786125194138598,-0.12060456131338863,2.558983437470257,-0.16705896082199995,-2.3563689889157318],[-0.03224372723326053,-0.14046530672415813,-0.16705896082199995,0.2661457088900196,0.09982809785177199],[-0.14213970205654552,0.05277847739750789,-2.3563689889157318,0.099828097851772,2.3574700614219193]],"residual_std":8.211086370953758,"scaler_mean":[38.036750483559,166.77292069632497,124.28568665377176,0.26499032882011603,99.05802707930364],"scaler_scale":[10.808183530091455,9.040474312900939,26.743830036690852,0.4413280576305131,22.77340397911941]},"6_month":{"anchor":"6_month","ci_mult_95":2.1690642899534334,"coef_list":[0.1259711865727896,0.06257694388555746,-0.04738367030706649,2.098261725909721,0.8149709747420704],"coef_standardized":{"age":1.3535240007194869,"anchor_weight_kg":16.302013040296227,"height_cm":0.5611812557044635,"preop_weight_kg":-1.27432240996552,"sex":0.9210774931290044},"coef_unscaled":{"age":0.1259711865727896,"anchor_weight_kg":0.8149709747420704,"height_cm":0.06257694388555746,"preop_weight_kg":-0.04738367030706649,"sex":2.098261725909721},"features":["age","height_cm","preop_weight_kg","sex","anchor_weight_kg"],"intercept":-4.260122345085378,"interval":{"0.80":{"q_high_pct":6.821957183796496,"q_low_pct":-6.6533673436946685},"0.95":{"q_high_pct":10.117528611269517,"q_low_pct":-10.79488163640536},"calibration":"leave-one-out finite-sample conformal quantiles","n":518,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.17,"deployed_baseline_mae_on_subset":6.7669,"mae":5.2161,"mae_ci95":[4.8476,5.6031],"n":518,"paired_gain_ci95":[1.1771,1.9325],"paired_gain_kg":1.5508,"r2":0.8454,"rmse":6.9283},"model_alpha":0.021136232006544752,"model_sigma":[[0.11000973803043,0.03340689188191076,0.07635389347854789,-0.02270194111646426,-0.09900968452784144],[0.03340689188191076,0.18496913291690403,-0.03659343064392927,-0.10233940549301813,-0.0063336621238293846],[0.07635389347854789,-0.03659343064392926,0.8514083540944825,-0.07071648334767969,-0.7601009808493967],[-0.02270194111646426,-0.10233940549301812,-0.07071648334767969,0.18813232629897506,0.023746723395025926],[-0.09900968452784147,-0.0063336621238293846,-0.7601009808493968,0.023746723395025936,0.8138968836013543]],"residual_std":6.921962229013681,"scaler_mean":[37.945945945945944,166.89884169884172,124.35444015444014,0.2606177606177606,86.7720077220077],"scaler_scale":[10.74471105293101,8.967859739695314,26.893704132823913,0.43897168868657827,20.003182377698348]}},"baseline":{"ci_mult_95":1.9184671051409707,"coef_list":[0.324177328063599,0.08946838397773037,0.5095792740661922,1.3609855893704268],"coef_standardized":{"age":3.5602074584665733,"height_cm":0.8064777199456804,"preop_weight_kg":13.919877588338426,"sex":0.6026593960081748},"coef_unscaled":{"age":0.324177328063599,"height_cm":0.08946838397773037,"preop_weight_kg":0.5095792740661922,"sex":1.3609855893704268},"features":["age","height_cm","preop_weight_kg","sex"],"intercept":-14.397815927749974,"interval":{"0.80":{"q_high_pct":8.519958719113358,"q_low_pct":-9.11507819826233},"0.95":{"q_high_pct":13.955993663404588,"q_low_pct":-13.347432109285258},"calibration":"leave-one-out finite-sample conformal quantiles","n":590,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.480226,"mae":6.873874,"mape":9.145628,"n":590,"r2":0.746,"rmse":8.950988},"model_alpha":0.012623635131151643,"model_sigma":[[0.14359380233547858,0.05060757095812085,-0.020311673732346477,-0.031090529282430186],[0.05060757095812085,0.2850487469577573,-0.07368900170198031,-0.1551163586202868],[-0.020311673732346477,-0.07368900170198031,0.20925807742925487,-0.06271924726844001],[-0.031090529282430196,-0.1551163586202868,-0.06271924726844,0.27432435137941946]],"percentiles":{"calibration":"leave-one-out finite-sample conformal quantiles","levels":{"10":-9.11507819826233,"2.5":-13.347432109285258,"25":-4.723230019165553,"5":-11.204625254481154,"50":0.059324802139562996,"75":4.732214660201358,"90":8.519958719113358,"95":11.585565528309678,"97.5":13.955993663404588},"rule":"point + q_pct * preop_weight_kg / 100"},"residual_std":8.945251496786614,"scaler_mean":[38.21694915254237,167.06457627118644,123.90745762711859,0.2677966101694915],"scaler_scale":[10.982283923840939,9.014108493861041,27.31641237537909,0.4428110045507217]}},"1_month":{"anchored":{"1_week":{"anchor":"1_week","ci_mult_95":2.0429825528021217,"coef_list":[0.016019689231209853,-0.023112051353305976,0.18327597723140288,-0.9196879121397318,0.7706350599907085],"coef_standardized":{"age":0.18602790524429524,"anchor_weight_kg":19.86088632049454,"height_cm":-0.20983265625699465,"preop_weight_kg":4.943617266608484,"sex":-0.4241291461505985},"coef_unscaled":{"age":0.016019689231209853,"anchor_weight_kg":0.7706350599907085,"height_cm":-0.023112051353305976,"preop_weight_kg":0.18327597723140288,"sex":-0.9196879121397318},"features":["age","height_cm","preop_weight_kg","sex","anchor_weight_kg"],"intercept":0.8898168069991641,"interval":{"0.80":{"q_high_pct":2.8074313146016916,"q_low_pct":-3.2275176161581367},"0.95":{"q_high_pct":4.431542652956707,"q_low_pct":-6.139347516290967},"calibration":"leave-one-out finite-sample conformal quantiles","n":691,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.27,"deployed_baseline_mae_on_subset":2.5455,"mae":2.2231,"mae_ci95":[2.0684,2.3837],"n":691,"paired_gain_ci95":[0.2102,0.4286],"paired_gain_kg":0.3224,"r2":0.9844,"rmse":3.0774},"model_alpha":0.10716339934604671,"model_sigma":[[0.014569001596600049,0.004215584163148162,0.026631782654423855,-0.0035811221271632517,-0.027714213732888748],[0.004215584163148162,0.03169484503695981,-0.013850552606612837,-0.017073911445599946,0.0041434257017511425],[0.02663178265442386,-0.013850552606612837,1.7954802757588169,-0.029520228471890588,-1.765423795382804],[-0.003581122127163251,-0.017073911445599946,-0.029520228471890588,0.028935454966282925,0.0240841474515315],[-0.027714213732888744,0.0041434257017511425,-1.765423795382804,0.024084147451531496,1.7576507984095402]],"residual_std":3.0748720195524215,"scaler_mean":[37.506512301013025,168.2332850940666,117.36555716353115,0.3068017366136035,110.77539797395085],"scaler_scale":[11.612454059462792,9.078928263413534,26.97362382832481,0.46116638106488334,25.772103232279623]}},"baseline":{"ci_mult_95":2.193047304532279,"coef_list":[0.049331116729662366,-0.030954833590585627,0.9294782435749291,-1.1825006187099276],"coef_standardized":{"age":0.5512699708337481,"height_cm":-0.28350151945067126,"preop_weight_kg":24.97789261126709,"sex":-0.5391308559010273},"coef_unscaled":{"age":0.049331116729662366,"height_cm":-0.030954833590585627,"preop_weight_kg":0.9294782435749291,"sex":-1.1825006187099276},"features":["age","height_cm","preop_weight_kg","sex"],"intercept":-1.0163871441158534,"interval":{"0.80":{"q_high_pct":3.363776840966369,"q_low_pct":-3.729450747545459},"0.95":{"q_high_pct":5.740697566341481,"q_low_pct":-6.635099617248308},"calibration":"leave-one-out finite-sample conformal quantiles","n":1140,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.146199,"mae":2.803342,"mape":2.586095,"n":1140,"r2":0.977148,"rmse":3.759373},"model_alpha":0.07146082586986444,"model_sigma":[[0.012820621200152125,0.0037092904060920424,-0.0009032281670336106,-0.002712118979371326],[0.003709290406092042,0.026510568195680713,-0.005778615598972997,-0.015621003942285619],[-0.0009032281670336109,-0.005778615598972996,0.017960455967735562,-0.005188292835084118],[-0.0027121189793713257,-0.015621003942285619,-0.005188292835084119,0.025927141169110254]],"percentiles":{"calibration":"leave-one-out finite-sample conformal quantiles","levels":{"10":-3.729450747545459,"2.5":-6.635099617248308,"25":-1.696878823412255,"5":-5.120153138193525,"50":0.1937188850569425,"75":1.844697361763423,"90":3.363776840966369,"95":4.576038870011866,"97.5":5.740697566341481},"rule":"point + q_pct * preop_weight_kg / 100"},"residual_std":3.75760476075176,"scaler_mean":[37.80175438596491,167.3164912280702,123.03561403508787,0.29473684210526313],"scaler_scale":[11.17489340155712,9.15855414376685,26.873025575292573,0.4559243753201607]}},"1_week":{"anchored":{},"baseline":{"ci_mult_95":2.0390060379190196,"coef_list":[0.03381660590062512,-0.0007058441864478618,0.9612461955535743,-0.6928487095114816],"coef_standardized":{"age":0.38154153424530923,"height_cm":-0.00649403233366197,"preop_weight_kg":26.71234464846353,"sex":-0.32116102515387146},"coef_unscaled":{"age":0.03381660590062512,"height_cm":-0.0007058441864478618,"preop_weight_kg":0.9612461955535743,"sex":-0.6928487095114816},"features":["age","height_cm","preop_weight_kg","sex"],"intercept":-2.8479290815557476,"interval":{"0.80":{"q_high_pct":2.2820572687268936,"q_low_pct":-2.2278492821519134},"0.95":{"q_high_pct":3.6889088116895277,"q_low_pct":-3.5690897685828005},"calibration":"leave-one-out finite-sample conformal quantiles","n":1027,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.196365,"mae":1.645654,"mape":1.474143,"n":1027,"r2":0.993019,"rmse":2.22678},"model_alpha":0.20303449551471853,"model_sigma":[[0.0050160327035185075,0.0015260178736525808,-0.0004673086003102033,-0.0010209631230985428],[0.0015260178736525808,0.011004679328385041,-0.0035567860544067492,-0.005798043640535339],[-0.0004673086003102033,-0.0035567860544067492,0.007553770599388077,-0.0013366058800080571],[-0.0010209631230985428,-0.00579804364053534,-0.0013366058800080567,0.009468669957301164]],"percentiles":{"calibration":"leave-one-out finite-sample conformal quantiles","levels":{"10":-2.2278492821519134,"2.5":-3.5690897685828005,"25":-1.1064201494099002,"5":-2.8860255975503066,"50":-0.0132543759188588,"75":1.0284483715447021,"90":2.2820572687268936,"95":3.023971883694997,"97.5":3.6889088116895277},"rule":"point + q_pct * preop_weight_kg / 100"},"residual_std":2.2258485730159125,"scaler_mean":[37.53261927945472,167.82726387536516,118.30126582278483,0.31256085686465435],"scaler_scale":[11.282667910745477,9.200376596346254,27.7892851717141,0.46353701860874913]}},"3_month":{"anchored":{"1_month":{"anchor":"1_month","ci_mult_95":1.968485156319391,"coef_list":[0.07733746083434143,0.005164259847404987,0.12056789258016357,-1.3419407024818033,0.7802340705049529],"coef_standardized":{"age":0.8506684696264948,"anchor_weight_kg":19.355586044462534,"height_cm":0.04686990070036201,"preop_weight_kg":3.2398221514691814,"sex":-0.6036045205983709},"coef_unscaled":{"age":0.07733746083434143,"anchor_weight_kg":0.7802340705049529,"height_cm":0.005164259847404987,"preop_weight_kg":0.12056789258016357,"sex":-1.3419407024818033},"features":["age","height_cm","preop_weight_kg","sex","anchor_weight_kg"],"intercept":-6.264897323407254,"interval":{"0.80":{"q_high_pct":4.076054920525685,"q_low_pct":-4.19117619622688},"0.95":{"q_high_pct":6.354582303585583,"q_low_pct":-6.868141843010666},"calibration":"leave-one-out finite-sample conformal quantiles","n":877,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.32,"deployed_baseline_mae_on_subset":3.9331,"mae":3.2191,"mae_ci95":[3.0464,3.3959],"n":877,"paired_gain_ci95":[0.5491,0.8802],"paired_gain_kg":0.714,"r2":0.9659,"rmse":4.2028},"model_alpha":0.05708214057809065,"model_sigma":[[0.02151370959417919,0.006109496873477514,0.01913002576944088,-0.004936694493416683,-0.020958040775187193],[0.006109496873477516,0.04218279543016268,-0.020279602031904494,-0.023855305995290507,0.010797292722098647],[0.019130025769440877,-0.02027960203190449,0.9089191772659878,-0.02461144078191003,-0.8765495282733189],[-0.004936694493416683,-0.02385530599529051,-0.02461144078191003,0.042117512257069646,0.014916207663915267],[-0.02095804077518719,0.010797292722098645,-0.8765495282733189,0.014916207663915266,0.8743973487858616]],"residual_std":4.200515625703687,"scaler_mean":[37.8654503990878,166.94093500570128,124.18574686431022,0.28164196123147095,110.87981755986317],"scaler_scale":[10.999436242788546,9.075821528212582,26.871350922179204,0.4497996964262702,24.807409437960022]}},"baseline":{"ci_mult_95":2.1363622949468133,"coef_list":[0.12063634398968597,-0.02116250920001299,0.8394502482734857,-1.9555942666996624],"coef_standardized":{"age":1.319653481503409,"height_cm":-0.19296937913711582,"preop_weight_kg":22.508392679133024,"sex":-0.8818656106334473},"coef_unscaled":{"age":0.12063634398968597,"height_cm":-0.02116250920001299,"preop_weight_kg":0.8394502482734857,"sex":-1.9555942666996624},"features":["age","height_cm","preop_weight_kg","sex"],"intercept":-6.143625435868458,"interval":{"0.80":{"q_high_pct":5.063363996249386,"q_low_pct":-4.842308405417175},"0.95":{"q_high_pct":7.857169140402112,"q_low_pct":-8.58713801118278},"calibration":"leave-one-out finite-sample conformal quantiles","n":926,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.140389,"mae":3.931804,"mape":4.037049,"n":926,"r2":0.948476,"rmse":5.140786},"model_alpha":0.038113361670372235,"model_sigma":[[0.029742272559443672,0.008661676742041711,-0.0024491868041076484,-0.0068286596981821],[0.008661676742041711,0.0598793703450934,-0.013928088075006423,-0.034200790383002735],[-0.0024491868041076484,-0.013928088075006425,0.04274534423936063,-0.013021974799511017],[-0.0068286596981821,-0.03420079038300274,-0.013021974799511015,0.05915743680808868]],"percentiles":{"calibration":"leave-one-out finite-sample conformal quantiles","levels":{"10":-4.842308405417175,"2.5":-8.58713801118278,"25":-2.452811470763641,"5":-7.016738201527682,"50":0.09373736438747046,"75":2.8139607770460295,"90":5.063363996249386,"95":6.381445883390891,"97.5":7.857169140402112},"rule":"point + q_pct * preop_weight_kg / 100"},"residual_std":5.13867749207716,"scaler_mean":[37.86393088552916,166.95809935205185,123.83639308855297,0.2840172786177106],"scaler_scale":[10.939103738225318,9.118454589354526,26.813253942596944,0.4509450787671403]}},"6_month":{"anchored":{"1_month":{"anchor":"1_month","ci_mult_95":2.0381168236647604,"coef_list":[0.18103125020388455,0.05433677820659557,0.04323087403309486,-0.7821919190399789,0.7007608011117653],"coef_standardized":{"age":2.016061981120608,"anchor_weight_kg":18.050601482162982,"height_cm":0.49346777091801863,"preop_weight_kg":1.1989199141353577,"sex":-0.3501887203980889},"coef_unscaled":{"age":0.18103125020388455,"anchor_weight_kg":0.7007608011117653,"height_cm":0.05433677820659557,"preop_weight_kg":0.04323087403309486,"sex":-0.7821919190399789},"features":["age","height_cm","preop_weight_kg","sex","anchor_weight_kg"],"intercept":-12.604556184191424,"interval":{"0.80":{"q_high_pct":6.248937232359629,"q_low_pct":-6.226597137371042},"0.95":{"q_high_pct":8.77293622996406,"q_low_pct":-10.349207912549124},"calibration":"leave-one-out finite-sample conformal quantiles","n":822,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.38,"deployed_baseline_mae_on_subset":5.2074,"mae":4.7954,"mae_ci95":[4.5381,5.0539],"n":822,"paired_gain_ci95":[0.2542,0.5683],"paired_gain_kg":0.412,"r2":0.9104,"rmse":6.1269},"model_alpha":0.02701000742109028,"model_sigma":[[0.04815012169277946,0.013227019346700161,0.03837179243049733,-0.010171347132110185,-0.04249821527694194],[0.013227019346700163,0.09181104068156665,-0.047343148969610414,-0.0510372436193718,0.027514219574326475],[0.03837179243049733,-0.047343148969610414,2.0722186199747528,-0.06390694174015146,-1.9940547150302523],[-0.010171347132110186,-0.051037243619371786,-0.06390694174015146,0.09369966587591742,0.04034048396100131],[-0.04249821527694194,0.027514219574326475,-1.9940547150302523,0.04034048396100131,1.9839347917486752]],"residual_std":6.1224997480877015,"scaler_mean":[37.94525547445255,167.08187347931874,124.55693430656933,0.2773722627737226,111.08126520681263],"scaler_scale":[11.136541226169731,9.081653112405549,27.732955693135867,0.447701787596952,25.75857761097009]},"3_month":{"anchor":"3_month","ci_mult_95":2.044222859222211,"coef_list":[0.11938315567186814,0.08079830961586855,-0.04920174020510637,-0.25780149637564104,0.8728607500531654],"coef_standardized":{"age":1.2957750399327672,"anchor_weight_kg":20.331841518468245,"height_cm":0.7289751317918771,"preop_weight_kg":-1.3556445572855242,"sex":-0.11536579922492363},"coef_unscaled":{"age":0.11938315567186814,"anchor_weight_kg":0.8728607500531654,"height_cm":0.08079830961586855,"preop_weight_kg":-0.04920174020510637,"sex":-0.25780149637564104},"features":["age","height_cm","preop_weight_kg","sex","anchor_weight_kg"],"intercept":-11.920814053274952,"interval":{"0.80":{"q_high_pct":4.444328194013275,"q_low_pct":-5.076427724223506},"0.95":{"q_high_pct":7.350855030929273,"q_low_pct":-8.777422365040518},"calibration":"leave-one-out finite-sample conformal quantiles","n":751,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":94.9,"deployed_baseline_mae_on_subset":5.2685,"mae":3.7759,"mae_ci95":[3.5382,4.0237],"n":751,"paired_gain_ci95":[1.2431,1.7557],"paired_gain_kg":1.4926,"r2":0.9374,"rmse":5.0342},"model_alpha":0.03990081795816524,"model_sigma":[[0.03715434309206329,0.009707700929390618,0.034621068347812915,-0.008572676701093348,-0.03780628837775396],[0.009707700929390616,0.0673245072451618,-0.025284972796034456,-0.036797749896220346,0.010232046217764534],[0.03462106834781292,-0.025284972796034456,0.7320144181880146,-0.040308164056139247,-0.6830759572675423],[-0.00857267670109335,-0.03679774989622035,-0.04030816405613924,0.06955710008679312,0.021969671286057865],[-0.03780628837775396,0.010232046217764535,-0.6830759572675423,0.021969671286057868,0.6858052140879978]],"residual_std":5.0307807495573655,"scaler_mean":[38.026631158455395,166.86910785619176,125.46777629826897,0.2769640479360852,99.77350199733684],"scaler_scale":[10.853918483226257,9.022158201793724,27.55277662201122,0.447498563223329,23.293339192110363]}},"baseline":{"ci_mult_95":2.0057778896996035,"coef_list":[0.22334794723274115,0.02684467858613573,0.6926384983963293,-1.4950153340509889],"coef_standardized":{"age":2.4673660594008666,"height_cm":0.24255499781307788,"preop_weight_kg":19.135401665929216,"sex":-0.6667694907242244},"coef_unscaled":{"age":0.22334794723274115,"height_cm":0.02684467858613573,"preop_weight_kg":0.6926384983963293,"sex":-1.4950153340509889},"features":["age","height_cm","preop_weight_kg","sex"],"intercept":-12.43611959167643,"interval":{"0.80":{"q_high_pct":6.649587067886832,"q_low_pct":-6.647298550572643},"0.95":{"q_high_pct":10.359576829337822,"q_low_pct":-11.171627583178473},"calibration":"leave-one-out finite-sample conformal quantiles","n":876,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.205479,"mae":5.240481,"mape":6.154426,"n":876,"r2":0.88908,"rmse":6.769289},"model_alpha":0.022090069829591732,"model_sigma":[[0.05400258137340869,0.014894876404328038,-0.004413235402788433,-0.010836148828610044],[0.014894876404328038,0.10341454114129267,-0.023395696965694723,-0.05715819670674435],[-0.004413235402788433,-0.023395696965694723,0.07864269365732117,-0.02688874125154038],[-0.010836148828610045,-0.05715819670674436,-0.026888741251540383,0.10505143177304496]],"percentiles":{"calibration":"leave-one-out finite-sample conformal quantiles","levels":{"10":-6.647298550572643,"2.5":-11.171627583178473,"25":-3.4194256067199085,"5":-8.678405263831234,"50":0.10261830855993842,"75":3.600519490550379,"90":6.649587067886832,"95":8.622312393527725,"97.5":10.359576829337822},"rule":"point + q_pct * preop_weight_kg / 100"},"residual_std":6.765118427328328,"scaler_mean":[37.853881278538815,166.98093607305938,124.03584474885844,0.273972602739726],"scaler_scale":[11.047184852027012,9.035496440562653,27.626823675313375,0.4459950848246508]}}},"targets_sex_optional":{"12_month":{"anchored":{"1_month":{"anchor":"1_month","ci_mult_95":1.8526839791069742,"coef_list":[0.30000024407831105,0.15428973173488406,-0.007345535383603372,0.5613364354162786],"coef_standardized":{"age":3.2858810848825333,"anchor_weight_kg":13.981894624006596,"height_cm":1.3879893645465313,"preop_weight_kg":-0.19692353417061614},"coef_unscaled":{"age":0.30000024407831105,"anchor_weight_kg":0.5613364354162786,"height_cm":0.15428973173488406,"preop_weight_kg":-0.007345535383603372},"features":["age","height_cm","preop_weight_kg","anchor_weight_kg"],"intercept":-22.249014726396496,"interval":{"0.80":{"q_high_pct":8.116129117031232,"q_low_pct":-8.214567935739803},"0.95":{"q_high_pct":12.833880956139065,"q_low_pct":-12.982010211969405},"calibration":"leave-one-out finite-sample conformal quantiles","n":541,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.5,"deployed_baseline_mae_on_subset":6.828,"mae":6.5858,"mae_ci95":[6.1027,7.0568],"n":541,"paired_gain_ci95":[0.085,0.3986],"paired_gain_kg":0.2422,"r2":0.7555,"rmse":8.6312},"model_alpha":0.013679614566300402,"model_sigma":[[0.14492716050448778,0.03405207758827664,0.07146365044526443,-0.10401839830362408],[0.03405207758827664,0.20151020310468434,-0.25747534579331127,0.14951486246809165],[0.07146365044526441,-0.25747534579331127,5.403748190838777,-5.209769031591979],[-0.10401839830362408,0.14951486246809165,-5.209769031591979,5.2108172628147065]],"residual_std":8.623402340102432,"scaler_mean":[38.12199630314233,167.0177449168207,124.07707948243993,110.92846580406655],"scaler_scale":[10.952928038367855,8.995993115935367,26.80860194482036,24.908225694699176]},"3_month":{"anchor":"3_month","ci_mult_95":1.9756423002421433,"coef_list":[0.24211890448688253,0.18049826785661754,-0.01543430600833642,0.6354343774485959],"coef_standardized":{"age":2.61686555579891,"anchor_weight_kg":14.471003779857119,"height_cm":1.631789954080864,"preop_weight_kg":-0.41277245662122564},"coef_unscaled":{"age":0.24211890448688253,"anchor_weight_kg":0.6354343774485959,"height_cm":0.18049826785661754,"preop_weight_kg":-0.01543430600833642},"features":["age","height_cm","preop_weight_kg","anchor_weight_kg"],"intercept":-23.876163141693922,"interval":{"0.80":{"q_high_pct":7.771122124510467,"q_low_pct":-7.4882883279695545},"0.95":{"q_high_pct":12.918419611879505,"q_low_pct":-12.889354036134714},"calibration":"leave-one-out finite-sample conformal quantiles","n":517,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.55,"deployed_baseline_mae_on_subset":6.8273,"mae":6.3056,"mae_ci95":[5.851,6.767],"n":517,"paired_gain_ci95":[0.2748,0.768],"paired_gain_kg":0.5217,"r2":0.779,"rmse":8.2307},"model_alpha":0.01510086531980365,"model_sigma":[[0.1426213723859226,0.028400890800159763,0.10014803553243867,-0.1326725820936997],[0.028400890800159763,0.1939367675765611,-0.21268684151269257,0.1087916753508161],[0.1001480355324387,-0.2126868415126926,2.5081674273208705,-2.3457646497594724],[-0.1326725820936997,0.1087916753508161,-2.345764649759472,2.3709373345899354]],"residual_std":8.221808161343409,"scaler_mean":[38.036750483559,166.77292069632497,124.28568665377176,99.05802707930364],"scaler_scale":[10.808183530091455,9.040474312900939,26.743830036690852,22.77340397911941]},"6_month":{"anchor":"6_month","ci_mult_95":2.1952298750418575,"coef_list":[0.1358564410390191,0.1185802437039265,-0.03615394629858521,0.811502560705578],"coef_standardized":{"age":1.4597382036438185,"anchor_weight_kg":16.2326337217629,"height_cm":1.0634109934357012,"preop_weight_kg":-0.9723135349881549},"coef_unscaled":{"age":0.1358564410390191,"anchor_weight_kg":0.811502560705578,"height_cm":0.1185802437039265,"preop_weight_kg":-0.03615394629858521},"features":["age","height_cm","preop_weight_kg","anchor_weight_kg"],"intercept":-14.530774068130981,"interval":{"0.80":{"q_high_pct":6.850374465226043,"q_low_pct":-6.769908611935546},"0.95":{"q_high_pct":10.073050245402728,"q_low_pct":-11.362521087170464},"calibration":"leave-one-out finite-sample conformal quantiles","n":518,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.17,"deployed_baseline_mae_on_subset":6.772,"mae":5.2201,"mae_ci95":[4.8458,5.6175],"n":518,"paired_gain_ci95":[1.1736,1.9304],"paired_gain_kg":1.5519,"r2":0.8448,"rmse":6.9413},"model_alpha":0.02099034837169453,"model_sigma":[[0.10810461458733181,0.021201269732144937,0.06875366565756993,-0.09729207475106941],[0.02120126973214493,0.13027608241663707,-0.07584221550526282,0.006838714551965705],[0.06875366565756993,-0.07584221550526282,0.8348878788710243,-0.7606581578190503],[-0.0972920747510694,0.006838714551965705,-0.7606581578190503,0.8207817692979824]],"residual_std":6.936506840402805,"scaler_mean":[37.945945945945944,166.89884169884172,124.35444015444014,86.7720077220077],"scaler_scale":[10.74471105293101,8.967859739695314,26.893704132823913,20.003182377698348]}},"baseline":{"ci_mult_95":1.8677476420657406,"coef_list":[0.33047115036950414,0.1265982615883936,0.5150941595129537],"coef_standardized":{"age":3.629328001996227,"height_cm":1.1411704650919807,"preop_weight_kg":14.070524473405138},"coef_unscaled":{"age":0.33047115036950414,"height_cm":0.1265982615883936,"preop_weight_kg":0.5150941595129537},"features":["age","height_cm","preop_weight_kg"],"intercept":-21.16030199230643,"interval":{"0.80":{"q_high_pct":8.575075305255567,"q_low_pct":-9.082910819924829},"0.95":{"q_high_pct":14.148555493374936,"q_low_pct":-13.506956202601591},"calibration":"leave-one-out finite-sample conformal quantiles","n":590,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.310734,"mae":6.877064,"mape":9.157488,"n":590,"r2":0.747032,"rmse":8.932791},"model_alpha":0.01261850073052039,"model_sigma":[[0.14023688644526328,0.03311324983438524,-0.027496568421231663],[0.03311324983438523,0.19768445620178096,-0.10942165452068055],[-0.027496568421231653,-0.10942165452068055,0.19525694908664146]],"percentiles":{"calibration":"leave-one-out finite-sample conformal quantiles","levels":{"10":-9.082910819924829,"2.5":-13.506956202601591,"25":-4.775465858206867,"5":-11.45691786308783,"50":0.09209120748231692,"75":4.690968833008389,"90":8.575075305255567,"95":11.347185737334442,"97.5":14.148555493374936},"rule":"point + q_pct * preop_weight_kg / 100"},"residual_std":8.929012938823787,"scaler_mean":[38.21694915254237,167.06457627118644,123.90745762711859],"scaler_scale":[10.982283923840939,9.014108493861041,27.31641237537909]}},"1_month":{"anchored":{"1_week":{"anchor":"1_week","ci_mult_95":2.0394928420234164,"coef_list":[0.011411422427954029,-0.050614393859388276,0.164625548027566,0.7870680824114185],"coef_standardized":{"age":0.1325146186977395,"anchor_weight_kg":20.284399870739442,"height_cm":-0.45952445094554467,"preop_weight_kg":4.440547605027384},"coef_unscaled":{"age":0.011411422427954029,"anchor_weight_kg":0.7870680824114185,"height_cm":-0.050614393859388276,"preop_weight_kg":0.164625548027566},"features":["age","height_cm","preop_weight_kg","anchor_weight_kg"],"intercept":5.775847817813542,"interval":{"0.80":{"q_high_pct":2.829358309937465,"q_low_pct":-3.2616390630712804},"0.95":{"q_high_pct":4.489303137962151,"q_low_pct":-6.118870105570551},"calibration":"leave-one-out finite-sample conformal quantiles","n":691,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.37,"deployed_baseline_mae_on_subset":2.5766,"mae":2.2401,"mae_ci95":[2.0884,2.3992],"n":691,"paired_gain_ci95":[0.2209,0.4486],"paired_gain_kg":0.3365,"r2":0.9843,"rmse":3.0849},"model_alpha":0.10637613076186234,"model_sigma":[[0.014233831583107362,0.002115174268014392,0.02336688280169448,-0.025133543315268674],[0.002115174268014392,0.02178470901770064,-0.031729636606169974,0.0187163879728211],[0.023366882801694477,-0.031729636606169974,1.7944475159196842,-1.7696271728597928],[-0.02513354331526867,0.018716387972821102,-1.7696271728597928,1.7662284245890758]],"residual_std":3.0827607342629832,"scaler_mean":[37.506512301013025,168.2332850940666,117.36555716353115,110.77539797395085],"scaler_scale":[11.612454059462792,9.078928263413534,26.97362382832481,25.772103232279623]}},"baseline":{"ci_mult_95":2.16380895451262,"coef_list":[0.0442802410768616,-0.06645978526755213,0.9254875880814915],"coef_standardized":{"age":0.4948269738291793,"height_cm":-0.6086755417559946,"preop_weight_kg":24.870651624129756},"coef_unscaled":{"age":0.0442802410768616,"height_cm":-0.06645978526755213,"preop_weight_kg":0.9254875880814915},"features":["age","height_cm","preop_weight_kg"],"intercept":5.2575750034491335,"interval":{"0.80":{"q_high_pct":3.2585823764118715,"q_low_pct":-3.7909217463029856},"0.95":{"q_high_pct":5.822024181937101,"q_low_pct":-6.6632236175464925},"calibration":"leave-one-out finite-sample conformal quantiles","n":1140,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.204678,"mae":2.82331,"mape":2.605361,"n":1140,"r2":0.976993,"rmse":3.772104},"model_alpha":0.07082263310999191,"model_sigma":[[0.012650140911170575,0.0020940631028061357,-0.0014590746594731426],[0.002094063102806136,0.01725362875634618,-0.008985250097601531],[-0.001459074659473143,-0.008985250097601531,0.01707527489985868]],"percentiles":{"calibration":"leave-one-out finite-sample conformal quantiles","levels":{"10":-3.7909217463029856,"2.5":-6.6632236175464925,"25":-1.6964595619461107,"5":-5.049229847566627,"50":0.24594933170097177,"75":1.877497631660457,"90":3.2585823764118715,"95":4.591425197029162,"97.5":5.822024181937101},"rule":"point + q_pct * preop_weight_kg / 100"},"residual_std":3.770682161028917,"scaler_mean":[37.80175438596491,167.3164912280702,123.03561403508787],"scaler_scale":[11.17489340155712,9.15855414376685,26.873025575292573]}},"1_week":{"anchored":{},"baseline":{"ci_mult_95":2.0052679521752403,"coef_list":[0.030745593962872065,-0.022098258056433995,0.9596243387091943],"coef_standardized":{"age":0.34689232640170653,"height_cm":-0.2033122962424354,"preop_weight_kg":26.66727440610736},"coef_unscaled":{"age":0.030745593962872065,"height_cm":-0.022098258056433995,"preop_weight_kg":0.9596243387091943},"features":["age","height_cm","preop_weight_kg"],"intercept":0.8328746591468104,"interval":{"0.80":{"q_high_pct":2.2736304426993135,"q_low_pct":-2.189526624024527},"0.95":{"q_high_pct":3.759317056708475,"q_low_pct":-3.7131593027068273},"calibration":"leave-one-out finite-sample conformal quantiles","n":1027,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.293736,"mae":1.653825,"mape":1.480612,"n":1027,"r2":0.992953,"rmse":2.237326},"model_alpha":0.2010889385101231,"model_sigma":[[0.004953446810732605,0.0009095759964687488,-0.0006173598463745909],[0.0009095759964687488,0.007526530132590483,-0.004417662820422447],[-0.0006173598463745909,-0.004417662820422447,0.007436452388650692]],"percentiles":{"calibration":"leave-one-out finite-sample conformal quantiles","levels":{"10":-2.189526624024527,"2.5":-3.7131593027068273,"25":-1.1184748127644788,"5":-2.9572076897081847,"50":-0.021602166711824525,"75":1.031252301446065,"90":2.2736304426993135,"95":3.0508773941165854,"97.5":3.759317056708475},"rule":"point + q_pct * preop_weight_kg / 100"},"residual_std":2.236503348424155,"scaler_mean":[37.53261927945472,167.82726387536516,118.30126582278483],"scaler_scale":[11.282667910745477,9.200376596346254,27.7892851717141]}},"3_month":{"anchored":{"1_month":{"anchor":"1_month","ci_mult_95":1.9411021839978393,"coef_list":[0.07082879237592374,-0.032424476577294185,0.10600543724406906,0.7904182125343602],"coef_standardized":{"age":0.7790767858926806,"anchor_weight_kg":19.608228225560378,"height_cm":-0.2942787625612312,"preop_weight_kg":2.848509303844425},"coef_unscaled":{"age":0.07082879237592374,"anchor_weight_kg":0.7904182125343602,"height_cm":-0.032424476577294185,"preop_weight_kg":0.10600543724406906},"features":["age","height_cm","preop_weight_kg","anchor_weight_kg"],"intercept":0.5579419142545419,"interval":{"0.80":{"q_high_pct":4.091141539845024,"q_low_pct":-4.2106737566043035},"0.95":{"q_high_pct":6.400589783320041,"q_low_pct":-7.0812314476825335},"calibration":"leave-one-out finite-sample conformal quantiles","n":877,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.44,"deployed_baseline_mae_on_subset":3.9553,"mae":3.2182,"mae_ci95":[3.04,3.3972],"n":877,"paired_gain_ci95":[0.5704,0.9029],"paired_gain_kg":0.7372,"r2":0.9656,"rmse":4.2152},"model_alpha":0.05659162648407609,"model_sigma":[[0.021119449305374564,0.003340014494417777,0.01647116574404724,-0.019460469002308422],[0.0033400144944177763,0.02892610836029359,-0.034646701546599976,0.01953964971520369],[0.01647116574404724,-0.034646701546599976,0.9065005638050333,-0.8795019589631117],[-0.019460469002308422,0.01953964971520369,-0.8795019589631117,0.8807341586233491]],"residual_std":4.213517312975327,"scaler_mean":[37.8654503990878,166.94093500570128,124.18574686431022,110.87981755986317],"scaler_scale":[10.999436242788546,9.075821528212582,26.871350922179204,24.807409437960022]}},"baseline":{"ci_mult_95":2.1031246872954656,"coef_list":[0.1113215671102867,-0.07717243614595712,0.8322701233668004],"coef_standardized":{"age":1.217758170921238,"height_cm":-0.7036933545467718,"preop_weight_kg":22.315870166670507},"coef_unscaled":{"age":0.1113215671102867,"height_cm":-0.07717243614595712,"preop_weight_kg":0.8322701233668004},"features":["age","height_cm","preop_weight_kg"],"intercept":3.894117788510087,"interval":{"0.80":{"q_high_pct":4.903274180148913,"q_low_pct":-4.955575557568804},"0.95":{"q_high_pct":8.099845472790273,"q_low_pct":-8.641179829927069},"calibration":"leave-one-out finite-sample conformal quantiles","n":926,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.212383,"mae":3.949925,"mape":4.058871,"n":926,"r2":0.947828,"rmse":5.173026},"model_alpha":0.03761538529123473,"model_sigma":[[0.029338914038953435,0.004776954271843244,-0.004005333670866212],[0.004776954271843244,0.040641528184708085,-0.021743678920463878],[-0.004005333670866211,-0.02174367892046388,0.040410551868021345]],"percentiles":{"calibration":"leave-one-out finite-sample conformal quantiles","levels":{"10":-4.955575557568804,"2.5":-8.641179829927069,"25":-2.4665128667689467,"5":-6.906386381417971,"50":0.1269501407284077,"75":2.846697063089782,"90":4.903274180148913,"95":6.29728209330683,"97.5":8.099845472790273},"rule":"point + q_pct * preop_weight_kg / 100"},"residual_std":5.171200439558961,"scaler_mean":[37.86393088552916,166.95809935205185,123.83639308855297],"scaler_scale":[10.939103738225318,9.118454589354526,26.813253942596944]}},"6_month":{"anchored":{"1_month":{"anchor":"1_month","ci_mult_95":2.05335383621492,"coef_list":[0.1774492085185437,0.03364623556903273,0.03059282372867226,0.7109520466670233],"coef_standardized":{"age":1.9761704262179511,"anchor_weight_kg":18.313113471750547,"height_cm":0.30556343997623636,"preop_weight_kg":0.8484294249951834},"coef_unscaled":{"age":0.1774492085185437,"anchor_weight_kg":0.7109520466670233,"height_cm":0.03364623556903273,"preop_weight_kg":0.03059282372867226},"features":["age","height_cm","preop_weight_kg","anchor_weight_kg"],"intercept":-8.786478061421022,"interval":{"0.80":{"q_high_pct":6.3029839889664,"q_low_pct":-6.173053037764396},"0.95":{"q_high_pct":8.812458632696684,"q_low_pct":-10.276998864643335},"calibration":"leave-one-out finite-sample conformal quantiles","n":822,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.38,"deployed_baseline_mae_on_subset":5.214,"mae":4.7765,"mae_ci95":[4.514,5.0374],"n":822,"paired_gain_ci95":[0.2773,0.5953],"paired_gain_kg":0.4375,"r2":0.9106,"rmse":6.1202},"model_alpha":0.027003217637532207,"model_sigma":[[0.04707329726161024,0.007676739076459001,0.03190344938901738,-0.038585144365624054],[0.0076767390764590025,0.06407159821132113,-0.08306163213580384,0.050364288628135814],[0.03190344938901738,-0.08306163213580384,2.0555322038639465,-1.99300200091131],[-0.038585144365624054,0.0503642886281358,-1.99300200091131,1.9926204658642495]],"residual_std":6.11662692655195,"scaler_mean":[37.94525547445255,167.08187347931874,124.55693430656933,111.08126520681263],"scaler_scale":[11.136541226169731,9.081653112405549,27.732955693135867,25.75857761097009]},"3_month":{"anchor":"3_month","ci_mult_95":2.0503421075387003,"coef_list":[0.11791197542200939,0.07418461920866881,-0.05294376619778973,0.8759912690763542],"coef_standardized":{"age":1.2798069694266678,"anchor_weight_kg":20.404761759922735,"height_cm":0.6693053706404356,"preop_weight_kg":-1.4587477635756887},"coef_unscaled":{"age":0.11791197542200939,"anchor_weight_kg":0.8759912690763542,"height_cm":0.07418461920866881,"preop_weight_kg":-0.05294376619778973},"features":["age","height_cm","preop_weight_kg","anchor_weight_kg"],"intercept":-10.675490318520204,"interval":{"0.80":{"q_high_pct":4.439844783084697,"q_low_pct":-5.116256115149172},"0.95":{"q_high_pct":7.273472956413642,"q_low_pct":-8.827103321575212},"calibration":"leave-one-out finite-sample conformal quantiles","n":751,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":94.98,"deployed_baseline_mae_on_subset":5.2748,"mae":3.7696,"mae_ci95":[3.5337,4.0156],"n":751,"paired_gain_ci95":[1.2489,1.775],"paired_gain_kg":1.5052,"r2":0.9376,"rmse":5.0281},"model_alpha":0.03994567914068674,"model_sigma":[[0.036065741220528594,0.005162452188743989,0.029732018660337145,-0.035170010317760264],[0.005162452188743989,0.047815921948716235,-0.046679755546006244,0.021946093626580798],[0.02973201866033715,-0.04667975554600625,0.7102185329789144,-0.6718948000099788],[-0.035170010317760264,0.0219460936265808,-0.6718948000099788,0.6803566870020405]],"residual_std":5.025260876877893,"scaler_mean":[38.026631158455395,166.86910785619176,125.46777629826897,99.77350199733684],"scaler_scale":[10.853918483226257,9.022158201793724,27.55277662201122,23.293339192110363]}},"baseline":{"ci_mult_95":2.078727879336394,"coef_list":[0.21711973924291528,-0.013501756316451093,0.686582426999747],"coef_standardized":{"age":2.3985618944403884,"height_cm":-0.12199507113863817,"preop_weight_kg":18.968091649290727},"coef_unscaled":{"age":0.21711973924291528,"height_cm":-0.013501756316451093,"preop_weight_kg":0.686582426999747},"features":["age","height_cm","preop_weight_kg"],"intercept":-5.121695589278076,"interval":{"0.80":{"q_high_pct":6.625567498275854,"q_low_pct":-6.761691117050214},"0.95":{"q_high_pct":10.199405107667939,"q_low_pct":-10.745042183054947},"calibration":"leave-one-out finite-sample conformal quantiles","n":876,"rule":"point + q_pct * preop_weight_kg / 100","score":"100 * (actual - predicted) / preop_weight_kg"},"metrics":{"coverage95":95.281583,"mae":5.245682,"mape":6.159505,"n":876,"r2":0.888765,"rmse":6.778908},"model_alpha":0.022006596018362162,"model_sigma":[[0.05309273827909218,0.00903658869183261,-0.007217186133361432],[0.009036588691832612,0.07260609877419431,-0.038183870882942686],[-0.007217186133361433,-0.038183870882942686,0.07204910811105815]],"percentiles":{"calibration":"leave-one-out finite-sample conformal quantiles","levels":{"10":-6.761691117050214,"2.5":-10.745042183054947,"25":-3.404479254949728,"5":-8.7702000744717,"50":0.0334958512099341,"75":3.6203345491800425,"90":6.625567498275854,"95":8.852062601195609,"97.5":10.199405107667939},"rule":"point + q_pct * preop_weight_kg / 100"},"residual_std":6.775253344681426,"scaler_mean":[37.853881278538815,166.98093607305938,124.03584474885844],"scaler_scale":[11.047184852027012,9.035496440562653,27.626823675313375]}}}}
+</script>
 <script>
 // =====================================================
 // Sex-Aware Bayesian Predictor (Pure JavaScript, schema v3)
 // =====================================================
 
-// ===================== i18n =====================
+// ===================== i18n (English only) =====================
 const I18N = {
   en: {
     nav_back: "Back to A1 Diagnosis",
+    hdr_stat_cohort: "Patient Cohort",
+    disclaimer: "<strong>Research tool only.</strong> Predictions are statistical estimates with calibrated 95% prediction intervals and must not replace clinical judgement. The model was developed and internally validated in 2,302 patients from a single center and has not yet been externally validated.",
+    footer_research: "<strong>Research Tool Only:</strong> This prediction tool uses sex-aware Bayesian ridge regression models developed on retrospective single-center data from 2,302 patients who underwent laparoscopic sleeve gastrectomy. Predictions are estimates with calibrated 95% prediction intervals and should not replace clinical judgment. For research and educational purposes only.",
+    footer_reference_label: "Reference:",
+    footer_home: "Home",
     hdr_eyebrow: "Bariatric Surgery Analytics",
     hdr_title: "Post-Operative <strong>Weight Prediction</strong>",
-    hdr_subtitle: "Weight-loss trajectory after Laparoscopic Sleeve Gastrectomy with calibrated 95% prediction intervals at five clinical timepoints — sex-aware when sex is given, refined further with any known post-op weight.",
-    hdr_stat_cohort: "Sex-Recorded Patients",
+    hdr_subtitle: "Weight-loss trajectory after Laparoscopic Sleeve Gastrectomy with calibrated 95% prediction intervals at five clinical timepoints, with any known post-op weight locked in exactly.",
     hdr_stat_algo: "ML Algorithm",
     hdr_stat_calibrated: "Calibrated",
     hdr_stat_intervals: "95% Intervals",
     hdr_stat_12mo: "12 Mo",
     hdr_stat_range: "Prediction Range",
-    disclaimer: "<strong>Research tool only.</strong> Predictions are statistical estimates with calibrated 95% prediction intervals and must not replace clinical judgement. A sex-specific model is used when sex is provided; a sex-neutral model is used otherwise.",
     form_title: "Enter Patient Details",
     form_sex: "Sex",
     sex_female: "Female",
     sex_male: "Male",
     sex_unspecified: "Not specified",
-    form_sex_hint: "Optional — a sex-specific model is used when you pick Female or Male; otherwise a sex-neutral model is used.",
+    form_sex_hint: "Required — the prediction model includes sex.",
     form_age: "Age",
     form_age_unit: "(years)",
-    form_age_hint: "Training range: 12 – 73 years",
+    form_age_hint: "Training range: 18 – 75 years",
     ph_age: "e.g. 42",
     form_height: "Height",
     form_height_hint: "Training range: 137 – 205 cm",
@@ -1183,14 +1301,16 @@ const I18N = {
     ph_ft: "ft",
     ph_in: "in",
     form_weight: "Pre-Operative Weight",
-    form_weight_hint: "Training range: 72 – 276 kg",
+    form_weight_hint: "Training range: 68.9 – 278 kg",
     ph_weight: "e.g. 120",
     cascade_toggle: "+ Add known post-op weights",
     cascade_optional: "(optional)",
-    cascade_hint: "If you already know the patient's weight at any of these visits, enter it to lock that point and sharpen the later predictions (cascade model). Units follow the weight selector above",
+    cascade_hint: "If you already know the patient's weight at any of these visits, enter it to lock that point. Units follow the weight selector above",
+    cascade_w0: "Actual weight at 1 week",
     cascade_w1: "Actual weight at 1 month",
     cascade_w3: "Actual weight at 3 months",
     cascade_w6: "Actual weight at 6 months",
+    cascade_w12: "Actual weight at 12 months",
     ph_optional: "optional",
     btn_loading: "Loading Model…",
     btn_predict: "Predict Weight Trajectory",
@@ -1202,21 +1322,18 @@ const I18N = {
     perf_sub_cascade: "Models used for this prediction (cascade active)",
     chart_title: "Predicted Weight Trajectory",
     chart_subtitle: "Pre-operative through 12 months post-surgery",
-    chart_ci_badge: "Calibrated 95% PI",
-    chart_ci_title: "Prediction intervals use empirically-calibrated multipliers (per timepoint) tuned so that ~95% of held-out patients fall within the band — rather than a fixed ±1.96σ.",
+    chart_ci_badge: "Calibrated 95% Prediction Interval",
+    chart_ci_title: "Prediction intervals scale with the patient: each bound is a calibrated percentage of that patient's own pre-operative weight, measured leave-one-out so that ~95% of unseen patients fall within the band.",
     chart_ph: "Enter patient details to generate prediction",
     chart_ph_sub: "Weight trajectory with confidence intervals will appear here",
     chart_loading: "Calculating predictions…",
     results_section: "Predicted Weight at Each Timepoint",
-    footer_research: "<strong>Research Tool Only:</strong> This prediction tool is based on Bayesian machine-learning models trained on retrospective clinical data. A sex-aware model is used when sex is provided; a sex-neutral model is used otherwise. Predictions are estimates with calibrated 95% prediction intervals and should not replace clinical judgment. For research and educational purposes only.",
-    footer_reference_label: "Reference:",
-    footer_home: "Home",
     t_1_week: "1 Week",
     t_1_month: "1 Month",
     t_3_month: "3 Months",
     t_6_month: "6 Months",
     t_12_month: "12 Months",
-    alert_sex: "Please select Sex (Female or Male) — the models are sex-specific.",
+    alert_sex: "Please select Sex (Female or Male).",
     alert_fill: "Please fill in age, height and pre-op weight.",
     alert_age: "Please enter a valid age (10-90 years).",
     alert_height: "Please enter a valid height.",
@@ -1232,22 +1349,44 @@ const I18N = {
     card_measured: "Measured",
     card_cascade: "Cascade",
     card_entered: "Entered measurement",
-    card_ci: "95% PI:",
+    card_ci: "95% Prediction Interval:",
     chart_preop: "Pre-Op",
     chart_legend: "Predicted Weight",
-    chart_tt_upper: "Upper PI:",
-    chart_tt_lower: "Lower PI:",
+    chart_mode_interval: "Prediction Interval",
+    chart_mode_percentile: "Percentile Prediction",
+    chart_title_pct: "Percentile Weight Chart",
+    chart_subtitle_pct_sex: "Compared with patients of the same age, height, sex and pre-operative weight",
+    chart_subtitle_pct: "Compared with patients of the same age, height and pre-operative weight",
+    chart_pct_badge: "Calibrated Percentiles",
+    chart_pct_badge_title: "Each line is a leave-one-out percentile of the model's own errors, as a percentage of the patient's pre-operative weight. In held-out testing about 2.5%, 10%, 25%, 50%, 75%, 90% and 97.5% of patients fell below the respective lines.",
+    pct_suffix: ["2.5th", "10th", "25th", "50th", "75th", "90th", "97.5th"],
+    pct_band_below: "below the 2.5th percentile",
+    pct_band_above: "above the 97.5th percentile",
+    pct_band_between: "between the {a} and {b} percentiles",
+    pct_hint: "Lower percentile = more weight lost than similar patients. Lines use pre-operative information only.",
+    pct_measured: "Measured",
+    pct_weekly: "Weekly weight",
+    pct_toggle_patient: "Patient values",
+    pct_table_title: "Weight Percentiles at Each Timepoint",
+    pct_table_col: "Percentile",
+    pct_table_patient: "Patient",
+    pct_toggle_lines: "Percentile lines",
+    pct_weekly_latest: "Latest weekly weight (week {n})",
+    pct_week: "Week {n}",
+    pct_preop_point: "Pre-op weight",
+    pct_word: "percentile",
+    pct_none_measured: "Enter a measured post-operative weight to see where the patient falls.",
+    chart_tt_upper: "Upper Prediction Interval:",
+    chart_tt_lower: "Lower Prediction Interval:",
     chart_y: "Weight",
     chart_x: "Time After Surgery",
-    clin_prebmi: "Pre-Op BMI",
-    clin_postbmi: "Predicted 12-Mo BMI",
-    clin_ewl: "%EWL at 12 Months",
-    clin_ewl_sub: "vs BMI 25",
+    clin_prebmi: "Pre-Op Body Mass Index",
+    clin_postbmi: "Predicted 12-Month Body Mass Index",
     clin_ibw: "Ideal Body Weight",
     clin_male: "male",
     clin_female: "female",
-    clin_ibw_sub: "(Devine, est.)",
-    clin_ibw_title: "Sex-specific estimate via the Devine formula. It is best validated for heights ≥ 5 ft (152 cm); treat results for very short patients as approximate.",
+    clin_ibw_title: "With sex: Devine formula (sex-specific). Without sex: weight at BMI 22 (height only). Best validated for heights ≥ 5 ft (152 cm); treat very short patients as approximate.",
+    clin_ibw_bmi: "BMI 22",
     clin_ibw_na: "select sex",
     clin_na: "N/A",
     metric_measured: "Measured",
@@ -1274,10 +1413,11 @@ function applyStaticI18n() {
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = tr(el.getAttribute('data-i18n-html')); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', tr(el.getAttribute('data-i18n-ph'))); });
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.setAttribute('title', tr(el.getAttribute('data-i18n-title'))); });
+  updateChartHeader();
 }
 
 function setLang(lang) {
-  lang = 'en';   // the tool is English-only
+  lang = 'en';   // the website tool is English-only
   LANG = lang;
   document.documentElement.lang = lang;
   applyStaticI18n();
@@ -1306,7 +1446,7 @@ let modelData = null;
 const TIME_LABELS = ['1_week', '1_month', '3_month', '6_month', '12_month'];
 // Timepoint display labels come from i18n via disp(tp)
 // Timepoints that have an optional measured-weight input
-const CASCADE_INPUTS = { '1_month': 'w_1month', '3_month': 'w_3month', '6_month': 'w_6month' };
+const CASCADE_INPUTS = { '1_week': 'w_1week', '1_month': 'w_1month', '3_month': 'w_3month', '6_month': 'w_6month', '12_month': 'w_12month' };
 
 let selectedSex = null;   // 'female' | 'male' | 'unspecified' | null
 let heightUnit = 'cm';
@@ -1322,15 +1462,36 @@ function currentFamily() {
         : { targets: modelData.targets_sex_optional, anchors: modelData.anchors_sex_optional, name: 'sex_optional' };
 }
 
-fetch('models_bayesian.json')
-    .then(r => r.json())
+// Prefer the embedded copy (works from file://); fall back to fetch() so the
+// page still works if it is ever served with an external models_bayesian.json.
+(function () {
+    // Must never throw synchronously: an exception here would abort the whole
+    // script and leave the page dead rather than showing the error state.
+    try {
+        const el = document.getElementById('model-data');
+        const txt = el && el.textContent ? el.textContent.trim() : '';
+        if (txt) return Promise.resolve(JSON.parse(txt));
+    } catch (e) {
+        console.error('Embedded model unusable, falling back to fetch:', e);
+    }
+    return fetch('models_bayesian.json').then(r => r.json());
+})()
     .then(data => {
         modelData = data;
         btnState = 'ready';
+        { const sc = document.getElementById('statCohort');
+          if (sc && data.n_cohort) sc.textContent = Number(data.n_cohort).toLocaleString('en-US'); }
         document.getElementById('predictBtn').disabled = false;
         document.getElementById('predictBtn').textContent = tr('btn_predict');
-        if (data.n_cohort) document.getElementById('statCohort').textContent = data.n_cohort.toLocaleString();
         renderBaselineMetrics();
+        const hasPct = data.targets && data.targets['12_month'] && data.targets['12_month'].baseline
+                       && data.targets['12_month'].baseline.percentiles;
+        if (!hasPct) {
+            chartMode = 'interval';
+            const bar = document.getElementById('chartModeBar');
+            if (bar) bar.style.display = 'none';
+            updateChartHeader();
+        }
     })
     .catch(err => {
         console.error('Model load error:', err);
@@ -1344,7 +1505,30 @@ function predictWithModel(M, featVals) {
     let pred = M.intercept;
     for (let i = 0; i < M.coef_list.length; i++) pred += M.coef_list[i] * featVals[i];
 
-    // Scaled features -> native predictive variance: 1/alpha + x' Sigma x
+    // Interval: two calibrated tails, each a PERCENTAGE of this patient's own
+    // pre-operative weight, so the band widens with the patient.
+    //   lower = pred + q_low_pct  * preop / 100
+    //   upper = pred + q_high_pct * preop / 100
+    // The tails are leave-one-out percentiles of the model's own misses, each
+    // expressed as a share of that patient's pre-op weight. They are read off
+    // M.interval and are NOT symmetric: early after surgery the downside tail is
+    // longer than the upside one.
+    //
+    // Version 10.0 used the Bayesian predictive variance 1/alpha + x'Sigma x,
+    // floored at residual_std. Because 1/alpha (79.2 at 12 months) dwarfs the
+    // per-patient term (0.2 to 1.9), that gave EVERY patient the same width in kg:
+    // measured out of fold it covered 99.7% of the lightest pre-op quintile and
+    // 86.0% of the heaviest, against a nominal 95%.
+    const iv = M.interval && M.interval['0.95'];
+    const pi = M.features.indexOf('preop_weight_kg');
+    if (iv && pi >= 0 && isFinite(featVals[pi])) {
+        const preop = featVals[pi];
+        return { pred,
+                 lower: pred + iv.q_low_pct  * preop / 100,
+                 upper: pred + iv.q_high_pct * preop / 100 };
+    }
+
+    // Fallback for a pre-Version 11 model file that carries no interval block.
     const mean = M.scaler_mean, scale = M.scaler_scale, sigma = M.model_sigma, alpha = M.model_alpha;
     const xs = featVals.map((v, i) => (v - mean[i]) / scale[i]);
     let xSx = 0;
@@ -1371,16 +1555,35 @@ function featuresFor(M, base, anchorWeight) {
 
 // Choose the best validated model for a target given which prior weights were entered.
 // Candidates: baseline + any anchored model whose anchor weight the user supplied.
-// Pick the lowest cross-validated MAE so cascade never does worse than baseline.
+// An anchored MAE is cross-validated only on patients who have that anchor visit, so the
+// bar is deployed_baseline_mae_on_subset: the shipped full-cohort baseline scored on that
+// same subset. That is the like-for-like question "what would this patient get by entering
+// nothing?" -- unlike reference_baseline_mae, which refits the baseline on subset-sized
+// data and so hands it a handicap the real baseline never has.
+// What clearing the bar proves: on the anchor's own subset the anchored model has lower
+// mean absolute error than the baseline this page would otherwise serve. It does NOT
+// promise a win for every patient, nor a narrower interval -- width comes from the
+// posterior and residual_std, not from MAE. The build applies the stricter test (paired
+// bootstrap CI above zero) and only exports models that pass; this check re-states the
+// first limb so a stale JSON cannot smuggle in a losing model.
+// Older JSON: fall back to reference_baseline_mae, then to the full-cohort baseline MAE.
 function selectBestModel(target, enteredPriors, fam) {
     const entry = fam.targets && fam.targets[target];
     if (!entry || !entry.baseline) throw new Error('Model data missing for timepoint: ' + target);
-    let best = { M: entry.baseline, anchor: null, anchorWeight: null, mae: entry.baseline.metrics.mae };
+    const baseMae = entry.baseline.metrics.mae;
+    let best = { M: entry.baseline, anchor: null, anchorWeight: null, mae: baseMae };
+    let bestMae = Infinity;   // lowest MAE among qualifying anchored candidates
     const anchors = (fam.anchors && fam.anchors[target]) || [];
     for (const a of anchors) {
         if (enteredPriors[a] != null && entry.anchored && entry.anchored[a]) {
             const cand = entry.anchored[a];
-            if (cand.metrics.mae < best.mae) {
+            const onSubset = cand.metrics.deployed_baseline_mae_on_subset;
+            const ref = cand.metrics.reference_baseline_mae;
+            const bar = Number.isFinite(onSubset) ? onSubset
+                      : Number.isFinite(ref) ? ref
+                      : baseMae;
+            if (cand.metrics.mae < bar && cand.metrics.mae < bestMae) {
+                bestMae = cand.metrics.mae;
                 best = { M: cand, anchor: a, anchorWeight: enteredPriors[a], mae: cand.metrics.mae };
             }
         }
@@ -1390,7 +1593,10 @@ function selectBestModel(target, enteredPriors, fam) {
 
 // --- Sex selector ---
 function setSex(sex) {
-    selectedSex = sex;
+    // Only Female/Male are valid (v7.4). A saved patient from an older version
+    // may carry 'unspecified'; it restores as "no sex selected".
+    selectedSex = (sex === 'female' || sex === 'male') ? sex : null;
+    sex = selectedSex;
     document.querySelectorAll('#sex-toggle .sex-btn').forEach(b => {
         const on = b.dataset.sex === sex;
         b.classList.toggle('active', on);
@@ -1426,7 +1632,7 @@ function setWeightUnit(unit) {
     if (unit === weightUnit) return;
     // Convert any already-entered values so the physical weight is preserved.
     const factor = unit === 'lbs' ? 2.20462 : (1 / 2.20462);
-    ['weight', 'w_1month', 'w_3month', 'w_6month'].forEach(id => {
+    ['weight', 'w_1week', 'w_1month', 'w_3month', 'w_6month', 'w_12month'].forEach(id => {
         const el = document.getElementById(id);
         const v = parseFloat(el.value);
         if (!isNaN(v)) el.value = (v * factor).toFixed(1);
@@ -1443,8 +1649,11 @@ function getHeightCm() {
     if (heightUnit === 'cm') {
         return parseFloat(document.getElementById('height_cm').value);
     } else {
-        const ft = parseFloat(document.getElementById('height_ft').value) || 0;
-        const inches = parseFloat(document.getElementById('height_in').value) || 0;
+        const ftRaw = document.getElementById('height_ft').value.trim();
+        const inRaw = document.getElementById('height_in').value.trim();
+        if (ftRaw === '' && inRaw === '') return NaN;   // blank -> NaN, never a spurious 0
+        const ft = parseFloat(ftRaw) || 0;
+        const inches = parseFloat(inRaw) || 0;
         return (ft * 12 + inches) * 2.54;
     }
 }
@@ -1456,7 +1665,8 @@ function getWeightKg() { return toKg(parseFloat(document.getElementById('weight'
 function runPrediction() {
     if (!modelData) return;
 
-    // Sex is optional: when it is not chosen we fall back to the sex-neutral model.
+    // Sex is required (v7.4): the published model is the sex-aware one only.
+    if (!sexed()) { alert(tr('alert_sex')); return; }
     const age = parseFloat(document.getElementById('age').value);
     const heightCm = getHeightCm();
     const weightKg = getWeightKg();
@@ -1502,6 +1712,7 @@ function runPrediction() {
     document.getElementById('chartContainer').style.display = 'none';
     document.getElementById('resultsStripWrapper').style.display = 'none';
     document.getElementById('bmiRow').style.display = 'none';
+    { const w = document.getElementById('pctStripWrapper'); if (w && w.classList) w.classList.remove('ready'); }
 
     setTimeout(() => {
         const predictions = {};
@@ -1517,10 +1728,29 @@ function runPrediction() {
             const sel = selectBestModel(t, enteredPriors, fam);
             const fv = featuresFor(sel.M, base, sel.anchorWeight);
             const r = predictWithModel(sel.M, fv);
-            // Safety rail: keep the estimate and its interval inside a plausible band
-            // [25 kg, pre-op + 5 kg], then GUARANTEE lower <= point <= upper so the
-            // displayed interval can never be inverted by asymmetric clamping.
-            const FLOOR = 25, CEIL = weightKg + 5;
+            // Safety rail: keep the estimate and its interval inside a plausible band,
+            // then GUARANTEE lower <= point <= upper so the displayed interval can never
+            // be inverted by asymmetric clamping.
+            //
+            // The floor is HEIGHT-AWARE. A fixed 25 kg floor (used before 2026-07-15) is
+            // only meaningful for very short patients: at 175 cm it is BMI 8.2, so it never
+            // bound, and a validation sweep found 1,256 physiologically plausible inputs
+            // whose displayed 95% lower bound fell below BMI 12 (worst: 149 cm, 81.9 kg
+            // pre-op -> 26.3 kg = BMI 11.85). BMI 12 is about the lower limit of recorded
+            // human survival (Henry CJK, Eur J Clin Nutr 1990), so a bound beneath it is
+            // not a finding, it is the interval running off the end of physiology.
+            // Re-check with validate_webpage.py (Version 2.2.02) after any change here.
+            // Rounded UP to the displayed precision (0.1 kg): the raw BMI-12 floor can
+            // round DOWN on display and land a hundredth under the line (at 145 cm the
+            // floor is 25.23 kg, displayed 25.2 = BMI 11.99). Capped at CEIL so the rail
+            // can never inflate a bound above pre-op + 5 for an input below the training
+            // range. The invariant this buys: no displayed bound implies BMI < 12.
+            const heightM_ = heightCm / 100;
+            const CEIL = weightKg + 5;
+            const FLOOR = Math.min(
+                Math.max(25, Math.ceil(12 * heightM_ * heightM_ * 10) / 10),
+                CEIL
+            );
             let w  = Math.min(Math.max(r.pred,  FLOOR), CEIL);
             let lo = Math.min(Math.max(r.lower, FLOOR), CEIL);
             let hi = Math.min(Math.max(r.upper, FLOOR), CEIL);
@@ -1534,7 +1764,8 @@ function runPrediction() {
         const preBMI = weightKg / (heightM * heightM);
         const postBMI_12 = predictions['12_month'].weight / (heightM * heightM);
 
-        lastPrediction = { predictions, weightKg, usage, measured, preBMI, postBMI12: postBMI_12, heightCm };
+        lastPrediction = { predictions, weightKg, usage, measured, preBMI, postBMI12: postBMI_12, heightCm,
+                           pct: computePercentileLines(fam, base, heightCm, weightKg) };
 
         renderResults(predictions, weightKg, usage);
         renderChart(predictions, weightKg, measured);
@@ -1549,6 +1780,32 @@ function runPrediction() {
 }
 
 function round1(x) { return Math.round(x * 10) / 10; }
+
+// --- Start a new patient ---
+// Clears every entered value, deselects sex, drops the last prediction and
+// returns the results column to its initial placeholder. Units are left as the
+// clinician set them. The app's "New Patient" button calls this via callPage().
+function resetForm() {
+    ['age', 'height_cm', 'height_ft', 'height_in', 'weight',
+     'w_1week', 'w_1month', 'w_3month', 'w_6month', 'w_12month'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+    lastPrediction = null;
+    setSex(null);                       // deselect Female/Male/Unspecified
+    updateChartHeader();                // clears the percentile note
+    showRangeWarning(null);             // hide any out-of-range advisory
+    const ph = document.getElementById('placeholder');
+    if (ph) ph.style.display = '';      // back to the "enter details" prompt
+    ['loading', 'chartContainer', 'resultsStripWrapper', 'bmiRow'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+    });
+    { const w = document.getElementById('pctStripWrapper'); if (w && w.classList) w.classList.remove('ready'); }
+    if (modelData) renderBaselineMetrics();
+    const first = document.getElementById('age');
+    if (first) { try { first.focus(); } catch (e) {} }
+}
 
 // Show / hide the non-blocking advisory for out-of-range or implausible inputs
 function showRangeWarning(warns) {
@@ -1584,7 +1841,9 @@ function renderResults(predictions, preOpWeight, usage) {
         if (isMeasured) cls += ' measured';
         else if (isLast) cls += ' highlight';
 
-        let badge = '';
+        // Always emit a badge element: an invisible placeholder keeps unbadged
+        // cards the same height as badged ones, so the row stays aligned.
+        let badge = '<div class="result-badge placeholder">&nbsp;</div>';
         if (isMeasured) badge = `<div class="result-badge meas">${tr('card_measured')}</div>`;
         else if (u.type === 'cascade') badge = `<div class="result-badge casc">${tr('card_cascade')}</div>`;
 
@@ -1608,6 +1867,11 @@ function renderResults(predictions, preOpWeight, usage) {
 // --- Chart ---
 let chartInstance = null;
 function renderChart(predictions, preOpWeight, measured) {
+    updateChartHeader();
+    if (chartMode === 'percentile' && lastPrediction && lastPrediction.pct) {
+        renderPercentileChart(lastPrediction.pct, preOpWeight, measured);
+        return;
+    }
     const ctx = document.getElementById('predictionChart').getContext('2d');
     if (chartInstance) chartInstance.destroy();
 
@@ -1682,15 +1946,398 @@ function renderChart(predictions, preOpWeight, measured) {
     });
 }
 
+// =====================================================
+// Percentile view (7.3)
+// =====================================================
+// The percentile lines are the BASELINE (pre-op only) forecast plus leave-one-out
+// percentiles of the model's own misses, each as a % of pre-op weight:
+//     line_p = point + q_p_pct * preop / 100
+// 2.5 and 97.5 are exactly the deployed 95% interval tails; 25 / 50 / 75 come from
+// the same residuals (results/percentile_lines.csv, run_percentiles.py). Held out,
+// 2.5 / 25 / 50 / 75 / 97.5 % of patients fell below the respective lines.
+// Always the baseline model: a measured weight is placed AGAINST the forecast made
+// before surgery, never against a forecast that already used that weight.
+var chartMode = 'interval';            // var, not let: applyStaticI18n() may run first
+try { const m = localStorage.getItem('a1_chart_mode'); if (m === 'percentile') chartMode = m; } catch (e) {}
+const PCT_KEYS = ['2.5', '10', '25', '50', '75', '90', '97.5'];
+
+function setChartMode(mode) {
+    chartMode = mode === 'percentile' ? 'percentile' : 'interval';
+    try { localStorage.setItem('a1_chart_mode', chartMode); } catch (e) {}
+    updateChartHeader();
+    if (lastPrediction) renderChart(lastPrediction.predictions, lastPrediction.weightKg, lastPrediction.measured);
+}
+
+function updateChartHeader() {
+    const pct = chartMode === 'percentile';
+    const set = (id, key, attr) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (attr) el.setAttribute(attr, tr(key)); else el.textContent = tr(key);
+    };
+    const bi = document.getElementById('modeInterval'), bp = document.getElementById('modePercentile');
+    if (bi && bi.classList) { bi.classList.toggle('active', !pct); bi.setAttribute('aria-checked', pct ? 'false' : 'true'); }
+    if (bp && bp.classList) { bp.classList.toggle('active', pct); bp.setAttribute('aria-checked', pct ? 'true' : 'false'); }
+    const panel = document.getElementById('chartPanel');
+    if (panel && panel.classList) panel.classList.toggle('pct', pct);
+    if (document.body && document.body.classList) document.body.classList.toggle('pct-mode', pct);
+    set('chartTitle', pct ? 'chart_title_pct' : 'chart_title');
+    set('chartSubtitle', pct ? (sexed() ? 'chart_subtitle_pct_sex' : 'chart_subtitle_pct') : 'chart_subtitle');
+    set('chartBadge', pct ? 'chart_pct_badge' : 'chart_ci_badge');
+    set('chartBadge', pct ? 'chart_pct_badge_title' : 'chart_ci_title', 'title');
+    const note = document.getElementById('pctNote');
+    if (note && note.classList) {
+        if (!pct || !lastPrediction) { note.classList.remove('on'); note.innerHTML = ''; }
+    }
+}
+
+// Same height-aware rail as the displayed forecast (BMI-12 floor, pre-op + 5 ceiling).
+function pctRail(heightCm, weightKg) {
+    const h = heightCm / 100;
+    const CEIL = weightKg + 5;
+    const FLOOR = Math.min(Math.max(25, Math.ceil(12 * h * h * 10) / 10), CEIL);
+    return v => Math.min(Math.max(v, FLOOR), CEIL);
+}
+
+// {t: {'2.5': kg, '25': kg, '50': kg, '75': kg, '97.5': kg}} or null (older model file).
+function computePercentileLines(fam, base, heightCm, weightKg) {
+    const clamp = pctRail(heightCm, weightKg);
+    const out = {};
+    for (const t of TIME_LABELS) {
+        const entry = fam.targets && fam.targets[t];
+        const M = entry && entry.baseline;
+        if (!M || !M.percentiles || !M.percentiles.levels) return null;
+        const lv = M.percentiles.levels;
+        const r = predictWithModel(M, featuresFor(M, base, null));
+        const row = {};
+        for (const k of PCT_KEYS) {
+            if (!isFinite(lv[k])) return null;
+            row[k] = round1(clamp(r.pred + lv[k] * weightKg / 100));
+        }
+        out[t] = row;
+    }
+    return out;
+}
+
+// Which band a measured weight falls in: {i: 0..5, text, short}
+function pctBand(kg, row) {
+    const sfx = tr('pct_suffix');
+    const v = PCT_KEYS.map(k => row[k]), n = v.length;
+    if (kg < v[0]) return { i: 0, text: tr('pct_band_below'), short: '<' + sfx[0] };
+    if (kg > v[n - 1]) return { i: n, text: tr('pct_band_above'), short: '>' + sfx[n - 1] };
+    let i = 0;
+    while (i < n - 2 && kg >= v[i + 1]) i++;
+    return { i: i + 1, text: tr('pct_band_between', { a: sfx[i], b: sfx[i + 1] }),
+             short: sfx[i] + '–' + sfx[i + 1] };
+}
+
+// 7.5: real-time x-axis (weeks after surgery), 7 lines (2.5/10/25/50/75/90/97.5),
+// coloured bands, and the patient's own weights in pink (visit weights from the form,
+// weekly weigh-ins from a loaded file via window.POWP_WEEKLY). The lines are computed
+// ONCE from pre-operative information; every measured weight is placed on them.
+const PCT_WEEK = { '1_week': 1, '1_month': 52.18 / 12, '3_month': 52.18 / 4, '6_month': 52.18 / 2, '12_month': 52.18 };
+const PCT_COLORS = {
+    yellow: [250, 204, 21], green: [34, 197, 94],
+    bandYellow: 'rgba(250, 204, 21, 0.38)',
+    bandGreen: 'rgba(34, 197, 94, 0.30)',
+    bandGreenLight: 'rgba(34, 197, 94, 0.13)',
+    patient: '#ff2d95',
+    // 7.5.4: the patient's colour follows sex: hot pink for women, light blue for men.
+    patientBySex: {
+        female: { c: '#ff2d95', glow: 'rgba(255, 45, 149, 0.55)', bg1: '#fff5fa', bg2: '#ffe3f1' },
+        male:   { c: '#1ab0ff', glow: 'rgba(26, 176, 255, 0.55)', bg1: '#f3fbff', bg2: '#dcf2ff' }
+    }
+};
+
+// Monotone cubic (Fritsch-Carlson) through the knots: smooth, never overshoots.
+function monotoneCurve(xs, ys) {
+    const n = xs.length, d = [], m = new Array(n);
+    for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+    for (let i = 0; i < n - 1; i++) {
+        if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+        const a = m[i] / d[i], b = m[i + 1] / d[i], s = a * a + b * b;
+        if (s > 9) { const t = 3 / Math.sqrt(s); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; }
+    }
+    return x => {
+        if (x <= xs[0]) return ys[0];
+        if (x >= xs[n - 1]) return ys[n - 1];   // flat beyond 12 months
+        let i = 0; while (x > xs[i + 1]) i++;
+        const h = xs[i + 1] - xs[i], t = (x - xs[i]) / h, t2 = t * t, t3 = t2 * t;
+        return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i]
+             + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1];
+    };
+}
+
+// 7.5.1: show/hide the patient's weights and the percentile lines (bands always stay).
+var pctShowPatient = true, pctShowLines = true, pctLastArgs = null;
+function pctToggle(what) {
+    if (what === 'patient') pctShowPatient = !pctShowPatient;
+    if (what === 'lines') pctShowLines = !pctShowLines;
+    if (pctLastArgs) renderPercentileChart.apply(null, pctLastArgs);
+}
+
+function renderPercentileChart(pct, preOpWeight, measured) {
+    pctLastArgs = [pct, preOpWeight, measured];
+    const PAT = PCT_COLORS.patientBySex[selectedSex === 'male' ? 'male' : 'female'];
+    try {
+        const st = document.body.style;
+        st.setProperty('--pat', PAT.c); st.setProperty('--pat-bg1', PAT.bg1); st.setProperty('--pat-bg2', PAT.bg2);
+    } catch (e) {}
+    const ctx = document.getElementById('predictionChart').getContext('2d');
+    if (chartInstance) chartInstance.destroy();
+
+    const mult = weightUnit === 'lbs' ? 2.20462 : 1;
+    const unitLabel = weightUnit === 'lbs' ? 'lbs' : 'kg';
+    const sfx = tr('pct_suffix');
+    const weekly = (Array.isArray(window.POWP_WEEKLY) ? window.POWP_WEEKLY : [])
+        .filter(p => isFinite(p.week) && isFinite(p.kg) && p.week > 0).sort((a, b) => a.week - b.week);
+    const XMAX = Math.max(PCT_WEEK['12_month'], weekly.length ? weekly[weekly.length - 1].week : 0);
+
+    // One curve per percentile, evaluated on a fine weekly grid (and exactly at the visits).
+    const knotsX = [0, ...TIME_LABELS.map(t => PCT_WEEK[t])];
+    const curve = {};
+    for (const k of PCT_KEYS) curve[k] = monotoneCurve(knotsX, [preOpWeight, ...TIME_LABELS.map(t => pct[t][k])]);
+    const grid = [];
+    for (let x = 0; x < XMAX; x += 0.25) grid.push(x);
+    knotsX.forEach(x => grid.push(x)); grid.push(XMAX);
+    const xs = [...new Set(grid.map(x => Math.round(x * 1000) / 1000))].sort((a, b) => a - b);
+    const rowAt = x => { const r = {}; for (const k of PCT_KEYS) r[k] = curve[k](x); return r; };
+    const pts = f => xs.map(x => ({ x, y: f(x) * mult }));
+
+    const line = (k, opt) => Object.assign({
+        label: sfx[PCT_KEYS.indexOf(k)], pctLine: true, data: pts(curve[k]),
+        borderColor: '#94a3b8', borderWidth: 1.2, pointRadius: 0, pointHoverRadius: 0,
+        tension: 0, fill: false, backgroundColor: 'transparent'
+    }, opt, pctShowLines ? {} : { borderWidth: 0 });
+    // 75th -> 90th: yellow at the 90th line fading to green at the 75th, drawn as thin sub-bands.
+    const mix = f => {
+        const [a, b] = [PCT_COLORS.green, PCT_COLORS.yellow];
+        const c = a.map((v, i) => Math.round(v + (b[i] - v) * f));
+        return `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${(0.30 + 0.08 * f).toFixed(3)})`;
+    };
+    const STEPS = 8, sub = [];
+    for (let s = 1; s < STEPS; s++) {
+        const f = 1 - s / STEPS;                       // 1 at the 90th line, 0 at the 75th
+        sub.push({ label: '', gradientStep: true, data: pts(x => curve['75'](x) + f * (curve['90'](x) - curve['75'](x))),
+                   borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, tension: 0,
+                   fill: '+1', backgroundColor: mix(f - 0.5 / STEPS) });
+    }
+
+    // The patient: visit weights (form) as diamonds, weekly weigh-ins as a line with dots.
+    const visits = TIME_LABELS.filter(t => measured[t] != null).map(t => {
+        const b = pctBand(measured[t], pct[t]);
+        return { t, kg: measured[t], band: b, x: PCT_WEEK[t] };
+    });
+    const weeklyBands = weekly.map(p => ({ week: p.week, kg: p.kg, band: pctBand(p.kg, rowAt(p.week)) }));
+    const lastW = weeklyBands.length ? weeklyBands[weeklyBands.length - 1] : null;
+
+    const datasets = [
+        line('97.5', { fill: '+1', backgroundColor: PCT_COLORS.bandYellow }),
+        line('90', { borderDash: [5, 4], fill: '+1', backgroundColor: mix(1 - 0.5 / STEPS) }),
+        ...sub,
+        line('75', { fill: '+1', backgroundColor: PCT_COLORS.bandGreen }),
+        line('50', { borderColor: '#15803d', borderWidth: 2.5, fill: '+1', backgroundColor: PCT_COLORS.bandGreen }),
+        line('25', { fill: '+1', backgroundColor: PCT_COLORS.bandGreenLight }),
+        line('10', { borderDash: [5, 4] }),
+        line('2.5', {}),
+        { label: tr('pct_preop_point'), data: [{ x: 0, y: preOpWeight * mult }], showLine: false,
+          order: -3, pointRadius: 6, pointHoverRadius: 6, pointBackgroundColor: '#16a34a',
+          pointBorderColor: 'white', pointBorderWidth: 2.5 }
+    ];
+    if (weeklyBands.length) datasets.push({
+        label: tr('pct_weekly'), patient: 'weekly', order: -1, hidden: !pctShowPatient, data: weeklyBands.map(p => ({ x: p.week, y: p.kg * mult })),
+        borderColor: PAT.c, borderWidth: 2, tension: 0, fill: false,
+        pointRadius: 3, pointHoverRadius: 6, pointBackgroundColor: PAT.c,
+        pointBorderColor: 'white', pointBorderWidth: 1,
+        lastLabel: lastW ? lastW.band.short : null
+    });
+    if (visits.length) datasets.push({
+        label: tr('pct_measured'), patient: 'visit', order: -2, hidden: !pctShowPatient, data: visits.map(v => ({ x: v.x, y: v.kg * mult })),
+        measLabels: visits.map(v => v.band.short), showLine: false,
+        pointStyle: 'rectRot', pointRadius: 8, pointHoverRadius: 10,
+        pointBackgroundColor: PAT.c, pointBorderColor: 'white', pointBorderWidth: 2.5
+    });
+
+    // Tooltips only for the patient's own points (the bands are read from the colours).
+    if (window.Chart && Chart.Interaction && !Chart.Interaction.modes.powpPatient) {
+        Chart.Interaction.modes.powpPatient = function (chart, e) {
+            let best = null;
+            chart.data.datasets.forEach((ds, di) => {
+                if (!ds.patient) return;
+                const meta = chart.getDatasetMeta(di);
+                if (meta.hidden) return;
+                meta.data.forEach((el, index) => {
+                    const dist = Math.hypot(el.x - e.x, (el.y - e.y) * 0.35);
+                    if (dist < 40 && (!best || dist < best.dist)) best = { element: el, datasetIndex: di, index, dist };
+                });
+            });
+            return best ? [best] : [];
+        };
+    }
+
+    // Soft glow under the patient's line and points ("shiny" pink).
+    const pctGlow = {
+        id: 'pctGlow',
+        beforeDatasetDraw(chart, args) {
+            if (!chart.data.datasets[args.index].patient) return;
+            const c = chart.ctx; c.save();
+            c.shadowColor = PAT.glow; c.shadowBlur = 9;
+        },
+        afterDatasetDraw(chart, args) {
+            if (chart.data.datasets[args.index].patient) chart.ctx.restore();
+        }
+    };
+
+    const pctLabels = {
+        id: 'pctLabels',
+        afterDatasetsDraw(chart) {
+            const c = chart.ctx;
+            c.save();
+            c.font = "600 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+            c.textBaseline = 'middle';
+            chart.data.datasets.forEach((ds, di) => {
+                const meta = chart.getDatasetMeta(di);
+                if (!meta || meta.hidden) return;
+                if (ds.pctLine) {
+                    if (!pctShowLines) return;
+                    const last = meta.data[meta.data.length - 1];
+                    if (!last) return;
+                    c.fillStyle = ds.label === sfx[3] ? '#15803d' : '#64748b';
+                    c.textAlign = 'left';
+                    c.fillText(ds.label, last.x + 8, last.y);
+                } else if (ds.measLabels || ds.lastLabel) {
+                    c.fillStyle = PAT.c;
+                    c.textAlign = 'center';
+                    meta.data.forEach((pt, j) => {
+                        const txt = ds.measLabels ? ds.measLabels[j] : (j === meta.data.length - 1 ? ds.lastLabel : null);
+                        if (txt && pt) c.fillText(txt, pt.x, pt.y - 16);
+                    });
+                }
+            });
+            c.restore();
+        }
+    };
+
+    const tickLabel = { 0: tr('chart_preop') };
+    TIME_LABELS.forEach(t => { if (t !== '1_week') tickLabel[Math.round(PCT_WEEK[t] * 1000) / 1000] = disp(t); });
+    const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+
+    chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: { datasets },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            parsing: false,
+            normalized: true,
+            animation: false,
+            layout: { padding: { right: 52, top: 18 } },
+            interaction: { mode: 'powpPatient', intersect: false },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(15, 23, 42, 0.92)', titleColor: '#e2e8f0', bodyColor: '#cbd5e1',
+                    padding: 12, cornerRadius: 10,
+                    callbacks: {
+                        title: function (items) {
+                            const c = items[0]; if (!c) return '';
+                            if (c.dataset.patient === 'visit') return disp(visits[c.dataIndex].t);
+                            return tr('pct_week', { n: weeklyBands[c.dataIndex].week });
+                        },
+                        label: function (c) {
+                            const v = `${c.parsed.y.toFixed(1)} ${unitLabel}`;
+                            const b = c.dataset.patient === 'visit' ? visits[c.dataIndex].band : weeklyBands[c.dataIndex].band;
+                            return `  ${v} (${b.text})`;
+                        },
+                        labelColor: function () {
+                            return { borderColor: PAT.c, backgroundColor: PAT.c };
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    title: { display: true, text: `${tr('chart_y')} (${unitLabel})`, font: { family: FONT, size: 12, weight: '600' }, color: '#64748b' },
+                    ticks: { font: { family: "-apple-system, sans-serif", size: 11 }, color: '#94a3b8' },
+                    grid: { color: 'rgba(0,0,0,0.05)' }, border: { display: false }
+                },
+                x: {
+                    type: 'linear', min: -0.8, max: XMAX,
+                    title: { display: true, text: tr('chart_x'), font: { family: FONT, size: 12, weight: '600' }, color: '#64748b' },
+                    afterBuildTicks: axis => { axis.ticks = Object.keys(tickLabel).map(v => ({ value: +v })); },
+                    ticks: { autoSkip: false, maxRotation: 0, font: { family: "-apple-system, sans-serif", size: 11 }, color: '#94a3b8',
+                             callback: function (v) {
+                                 // Pre-op on two lines; just "0" when the first month is too narrow for it.
+                                 if (v === 0) return this.width * PCT_WEEK['1_month'] / XMAX < 75 ? '0' : tr('chart_preop').split(' ');
+                                 return tickLabel[Math.round(v * 1000) / 1000] || '';
+                             } },
+                    grid: { color: 'rgba(0,0,0,0.05)' }, border: { display: false }
+                }
+            }
+        },
+        plugins: [pctGlow, pctLabels]
+    });
+
+    // 7.5.2: kg table, 97.5th (top, as on the chart) down to 2.5th, plus the patient's weights.
+    const tbl = document.getElementById('pctTable'), wrap = document.getElementById('pctStripWrapper');
+    if (tbl) {
+        const esc2 = x => String(x).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+        const fmtKg = v => (v * mult).toFixed(1);
+        const rowSw = { '97.5': PCT_COLORS.bandYellow, '90': mix(0.95), '75': PCT_COLORS.bandGreen, '50': PCT_COLORS.bandGreen,
+                        '25': PCT_COLORS.bandGreenLight, '10': '#ffffff', '2.5': '#ffffff' };
+        let h = `<thead><tr><th>${esc2(tr('pct_table_col'))} (${unitLabel})</th>${TIME_LABELS.map(t => `<th>${esc2(disp(t))}</th>`).join('')}</tr></thead><tbody>`;
+        [...PCT_KEYS].reverse().forEach(k => {
+            h += `<tr class="${k === '50' ? 'p50' : ''}"><th><span class="pct-sw" style="background:${rowSw[k]}"></span>${esc2(sfx[PCT_KEYS.indexOf(k)])}</th>`
+               + TIME_LABELS.map(t => `<td>${fmtKg(pct[t][k])}</td>`).join('') + `</tr>`;
+        });
+        // The patient's weight at each visit: the form value, else a weekly weigh-in within a week of it.
+        const patCells = TIME_LABELS.map(t => {
+            let kg = measured[t];
+            if (kg == null && weekly.length) {
+                let best = null;
+                weekly.forEach(p => { const d = Math.abs(p.week - PCT_WEEK[t]); if (d <= 1 && (!best || d < best.d)) best = { d, kg: p.kg }; });
+                if (best) kg = best.kg;
+            }
+            return kg == null ? null : { kg, band: pctBand(kg, pct[t]) };
+        });
+        if (pctShowPatient && patCells.some(c => c)) {
+            h += `<tr class="pat"><th>${esc2(tr('pct_table_patient'))}</th>`
+               + patCells.map(c => c ? `<td>${fmtKg(c.kg)}<small>${esc2(c.band.short)}</small></td>` : `<td>&ndash;</td>`).join('') + `</tr>`;
+        }
+        tbl.innerHTML = h + `</tbody>`;
+        if (wrap && wrap.classList) wrap.classList.add('ready');
+    }
+
+    // Under the chart: colour key, then where the patient's weights fall.
+    const note = document.getElementById('pctNote');
+    if (note) {
+        const esc = x => String(x).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+        const sw = (bg, a, b) => `<span class="pct-key"><span class="pct-sw" style="background:${bg}"></span>${esc(a)}–${esc(b)}</span>`;
+        const key = `<div class="pct-keys">`
+            + sw(PCT_COLORS.bandYellow, sfx[5], sfx[6])
+            + sw(`linear-gradient(90deg, ${mix(0.05)}, ${mix(0.95)})`, sfx[4], sfx[5])
+            + sw(PCT_COLORS.bandGreen, sfx[2], sfx[4])
+            + sw(PCT_COLORS.bandGreenLight, sfx[1], sfx[2])
+            + sw('#ffffff', sfx[0], sfx[1])
+            + `<span class="pct-toggles">`
+            + `<button type="button" class="pct-tog${pctShowPatient ? ' on' : ''}" aria-pressed="${pctShowPatient}" onclick="pctToggle('patient')"><span class="pct-tog-mark pat"></span>${esc(tr('pct_toggle_patient'))}</button>`
+            + `<button type="button" class="pct-tog${pctShowLines ? ' on' : ''}" aria-pressed="${pctShowLines}" onclick="pctToggle('lines')"><span class="pct-tog-mark lin"></span>${esc(tr('pct_toggle_lines'))}</button>`
+            + `</span></div>`;
+        const lines = visits.map(b =>
+            `<div><span class="pct-meas">&#9670; ${esc(disp(b.t))}: ${(b.kg * mult).toFixed(1)} ${unitLabel}</span> &mdash; ${esc(b.band.text)}</div>`);
+        if (lastW) lines.push(`<div><span class="pct-meas">&#9679; ${esc(tr('pct_weekly_latest', { n: lastW.week }))}: ${(lastW.kg * mult).toFixed(1)} ${unitLabel}</span> &mdash; ${esc(lastW.band.text)}</div>`);
+        note.innerHTML = key + (lines.length ? lines.join('') : `<div>${esc(tr('pct_none_measured'))}</div>`)
+            + `<div class="pct-hint">${esc(tr('pct_hint'))}</div>`;
+        if (note.classList) note.classList.add('on');
+    }
+}
+
 // --- Clinical summary (sex-aware) ---
 function renderClinical(preBMI, postBMI, preWeight, postWeight, heightCm) {
     const inner = document.getElementById('bmiInner');
     const heightM = heightCm / 100;
-
-    // %EWL relative to ideal weight at BMI 25 (standard bariatric convention)
-    const idealBMI25 = 25 * heightM * heightM;
-    const ewl = (preWeight - postWeight) / (preWeight - idealBMI25) * 100;
-    const ewlDisplay = isFinite(ewl) && ewl > 0 ? ewl.toFixed(0) + '%' : tr('clin_na');
 
     // Sex-specific ideal body weight (Devine formula). Requires a chosen sex;
     // when none is given we show N/A rather than guessing.
@@ -1702,10 +2349,15 @@ function renderClinical(preBMI, postBMI, preWeight, postWeight, heightCm) {
         const ibwBase = selectedSex === 'male' ? 50 : 45.5;
         const ibw = Math.max(ibwBase + 2.3 * (heightIn - 60), 30);
         ibwValue = (ibw * mult).toFixed(0);
-        ibwSub = `${selectedSex === 'male' ? tr('clin_male') : tr('clin_female')} &middot; ${u} ${tr('clin_ibw_sub')}`;
+        ibwSub = `${selectedSex === 'male' ? tr('clin_male') : tr('clin_female')} &middot; ${u}`;
     } else {
-        ibwValue = tr('clin_na');
-        ibwSub = tr('clin_ibw_na');
+        // No sex given: Devine is sex-specific and cannot be evaluated, so fall
+        // back to a height-only ideal weight at BMI 22 (midpoint of the healthy
+        // range). Depends on height alone, which is always present here.
+        const heightM = heightCm / 100;
+        const ibw = Math.max(22 * heightM * heightM, 30);
+        ibwValue = (ibw * mult).toFixed(0);
+        ibwSub = `${tr('clin_ibw_bmi')} &middot; ${u}`;
     }
 
     inner.innerHTML = `
@@ -1718,11 +2370,6 @@ function renderClinical(preBMI, postBMI, preWeight, postWeight, heightCm) {
             <div class="bmi-item-value">${postBMI.toFixed(1)}</div>
             <div class="bmi-item-label">${tr('clin_postbmi')}</div>
             <div class="bmi-item-sub">kg/m&sup2;</div>
-        </div>
-        <div class="bmi-item">
-            <div class="bmi-item-value">${ewlDisplay}</div>
-            <div class="bmi-item-label">${tr('clin_ewl')}</div>
-            <div class="bmi-item-sub">${tr('clin_ewl_sub')}</div>
         </div>
         <div class="bmi-item" title="${tr('clin_ibw_title')}">
             <div class="bmi-item-value">${ibwValue}</div>
@@ -1781,7 +2428,7 @@ function metricRow(label, metrics, tagText, isCascade) {
         <div class="perf-row-label">${label} ${tag}</div>
         <div class="perf-row-right">
             <span class="perf-r2">R&sup2; ${metrics.r2.toFixed(2)}</span>
-            <span class="perf-mae">MAE &plusmn;${metrics.mae} kg</span>
+            <span class="perf-mae">MAE &plusmn;${Number(metrics.mae).toFixed(2)} kg</span>
             <span class="perf-n">n=${metrics.n}</span>
         </div>`;
     return row;
@@ -1794,7 +2441,7 @@ document.querySelectorAll('.form-card input').forEach(el => {
     });
 });
 
-// Initialize language (saved choice, else browser language, else English)
+// Fill in the interface text (English only)
 initLang();
 </script>
 
